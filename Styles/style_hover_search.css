@@ -1,0 +1,188 @@
+/* 1. Variáveis globais */
+
+:root {
+    --HeaderBackground: #355C4A;
+    --HeaderTitleText: #FFFFFF;
+    --NavigationText: #F3F2EC;
+
+    --CatalogBackground: #F3F2EC;
+
+    --CardBackground: #FFFFFF;
+    --CardBorderAndDivider: #DCE1DA;
+    --CardText: #202822;
+    --CardCategoryText: #58655D;
+    --CardLinkText: #202E28;
+
+    --FooterText: #546A5F;
+
+    --SiteFont: system-ui, sans-serif;
+}
+
+/* 2. Configurações gerais */
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--SiteFont);
+}
+
+
+/* 3. Cabeçalho e navegação */
+
+.SiteHeader {
+    background-color: var(--HeaderBackground);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0 20px 0 16px;
+}
+
+.SiteHeader h1 {
+    color: var(--HeaderTitleText);
+    font-size: 25px;
+}
+
+.SiteNav {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.SiteNav a {
+    text-decoration: none;
+    font-size: 12px;
+    color: var(--NavigationText);
+}
+
+
+/* 4. Catálogo */
+
+.Catalog {
+    background-color: var(--CatalogBackground);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* 5. Estrutura geral do card */
+
+.ExtraCard {
+    background-color: var(--CardBackground);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid var(--CardBorderAndDivider);
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+
+/* 6. Identificação e descrição do card */
+
+.CardHeader {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.CardLogo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.CardIdentity {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+.CardIdentity h2 {
+    color: var(--CardText);
+    font-size: 26px;
+    margin: 0;
+}
+
+.CardIdentity span {
+    font-size: 13px;
+    color: var(--CardCategoryText);
+    padding-left: 2px;
+}
+
+.CardOverview p {
+    font-size: 14px;
+    color: var(--CardText);
+}
+
+
+/* 7. Divisória */
+
+.ExtraCard hr {
+    border: none;
+    height: 1px;
+    background-color: var(--CardBorderAndDivider);
+    margin: 20px 0;
+}
+
+
+/* 8. Informações adicionais do card */
+
+.CardDetails {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.CardDetails > section {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.CardDetails h3 {
+    color: var(--CardText);
+    font-size: 16px;
+}
+
+.CardDetails ul {
+    list-style: none;
+    padding: 1px;
+}
+
+.CardDetails li {
+    font-size: 15px;
+    padding-top: 4px;
+    color: var(--CardText);
+}
+
+.CardDetails li a {
+    color: var(--CardLinkText);
+}
+
+
+/* 9. Rodapé */
+
+.SiteFooter {
+    font-size: 14px;
+    display: flex;
+    color: var(--FooterText);
+    justify-content: center;
+    align-items: center;
+    padding-top: 12px;
+}
+
+
+

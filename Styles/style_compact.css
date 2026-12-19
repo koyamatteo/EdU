@@ -1,0 +1,68 @@
+/* Variação compacta do card */
+/* Variação compacta do card */
+
+.CompactCard {
+    padding: 16px;
+    position: relative;
+}
+
+.CompactCard > .CardOverview .CardLogo {
+    width: 54px;
+    height: 54px;
+}
+
+.CompactCard > .CardOverview .CardIdentity h2 {
+    font-size: 20px;
+}
+
+.CompactCard > .CardOverview .CardIdentity span {
+    font-size: 12px;
+}
+
+.CompactCard > .CardOverview .CardChevronRight {
+    font-size: 32px;
+    color: var(--CardCategoryText);
+    transform: rotate(90deg);
+}
+
+/* Organização dos cards */
+
+.Cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* Prévia expandida */
+
+.CardPreview {
+    visibility: hidden;
+    position: absolute;
+
+    top: 100%;
+    left: -1px;
+    width: calc(100% + 2px);
+
+    padding: 0px 16px 16px;
+
+    background-color: var(--CardBackground);
+    border: 1px solid var(--CardBorderAndDivider);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+}
+
+.CardPreview > p {
+    margin-top: 0;
+}
+
+/* Interação com o mouse */
+
+.CompactCard:hover {
+    z-index: 10;
+    border-radius: 12px 12px 0 0;
+}
+
+.CompactCard:hover > .CardPreview {
+    visibility: visible;
+}

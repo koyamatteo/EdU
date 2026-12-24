@@ -1,4 +1,3 @@
-
 /* Definitions */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -21,6 +20,7 @@
     --SidebarDivider: #C5C5C5;
     --FilterActiveBackground: var(--HeaderBackground);
     --FilterActiveText: #FFFFFF;
+    --FilterHoverBackground: #DDE0DF;
 
     /* Catálogo */
 
@@ -55,15 +55,20 @@
 
     /* Tamanhos de Texto */
 
-    --HeaderTitleSize: 24px;
-    --NavigationTextSize: 14px;
-    --PageTitleSize: 28px;
+    --HeaderTitleSize: 26px;
+    --NavigationTextSize: 15px;
+    --PageTitleSize: 22px;
     --SidebarTitleSize: 16.6px;
     --FilterTextSize: 14px;
+
     --CardTitleSize: 18px;
     --CardCategorySize: 13px;
+    --CardDescriptionSize: 15px;
+    --CardDetailsTitleSize: 16px;
+    --CardDetailsTextSize: 14px;
+
     --BodyTextSize: 16px;
-    --SecondaryTextSize: 14px;
+    --SecondaryTextSize: 13.8px;
 
     /* Espessuras de Texto */
 
@@ -82,9 +87,31 @@
 body {
     margin: 0;
     font-family: var(--SiteFont);
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.SiteHeader {
+    flex-shrink: 0;
+}
+
+.ExploreLayout {
+    min-height: 0;
+}
+
+.SideBar {
+    overflow-y: auto;
+}
+
+.Catalog {
+    overflow-y: auto;
+}
+
+.SideBar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--SidebarDivider) transparent;
 }
 
 /* Cabeçalho */
@@ -96,7 +123,7 @@ body {
     flex-wrap: wrap;
     background-color: var(--HeaderBackground);
     gap: 12px;
-    padding: 10px 16px;
+    padding: 13px 20px;
 }
 
 .SiteHeader h1 {
@@ -105,6 +132,7 @@ body {
     font-family: var(--TitleFont);
     margin: 0;
     line-height: 1.2;
+    cursor: pointer;
 }
 
 .SiteNav {
@@ -112,7 +140,7 @@ body {
     align-items: baseline;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 16px;
 }
 
 .SiteNav a {
@@ -121,14 +149,38 @@ body {
     font-size: var(--NavigationTextSize);
     padding: 4px 0;
     border-bottom: 2px solid transparent;
+    cursor: pointer;
 }
 
 .SiteNav a.Active {
     color: var(--NavigationActiveText);
-    font-size: 14.4px;
+    font-size: 15.4px;
     font-weight: var(--SemiBoldWeight);
     border-bottom-color: var(--NavigationUnderline);
 }
+
+.SettingsIcon {
+    filter: brightness(0) invert(1);
+    width: 22px;
+    height: 22px;
+    align-self: center;
+    cursor: pointer;
+}
+
+/* Cabeçalho - Interações */
+
+.SiteNav a:not([aria-disabled="true"]):hover {
+    color: var(--NavigationActiveText);
+}
+
+.SettingsIcon:hover {
+    opacity: 0.7;
+}
+
+.SettingsIcon:active {
+    opacity: 0.5;
+}
+
 
 /* Estrutura da página */
 
@@ -152,6 +204,9 @@ body {
     flex-direction: column;
     flex: 1;
     min-width: 0;
+    background-color: var(--CatalogBackground);
+    padding: 20px 24px;
+    gap: 16px;
 }
 
 /* Barra lateral - Filtros */
@@ -176,6 +231,7 @@ body {
     height: 20px;
     width: 20px;
     object-fit: contain;
+    cursor: pointer;
 }
 
 
@@ -261,6 +317,17 @@ body {
 }
 
 
+/* Barra lateral - Interações */
+
+.Categories li:not(.All) button:hover {
+    background-color: var(--FilterHoverBackground);
+}
+
+.Categories button:active {
+    opacity: 0.7;
+}
+
+
 /* Barra lateral - Institutos */
 
 .InstituteGroup {
@@ -290,6 +357,251 @@ body {
     cursor: pointer;
 }
 
+.InstituteGroup select:hover {
+    border-color: var(--IconColor);
+}
+
 .InstituteGroup select:focus-visible {
     outline: 2px solid var(--HeaderBackground);
 }
+
+
+/* Catálogo - Título */
+
+.Catalog .Title {
+    color: var(--CatalogTitleText);
+    font-family: var(--TitleFont);
+    font-size: var(--PageTitleSize);
+    font-weight: var(--BoldWeight);
+    margin: 0;
+}
+
+
+/* Catálogo - Barra de pesquisa */
+
+.SearchBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--SearchBackground);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--SearchBorder);
+    width: 100%;
+}
+
+.SearchBar input {
+    all: unset;
+    flex: 1;
+    min-width: 0;
+    color: var(--SearchText);
+    font-size: var(--FilterTextSize);
+}
+
+.SearchBar input::placeholder {
+    color: var(--SearchPlaceholder);
+}
+
+.SearchBar img {
+    height: 18px;
+    width: 18px;
+    flex-shrink: 0;
+}
+
+
+/* Barra de Pesquisa - Aura */
+
+.SearchBar:focus-within {
+    outline: 2px solid var(--HeaderBackground);
+}
+
+.SearchBar input::-webkit-search-cancel-button {
+    filter: grayscale(1);
+}
+
+
+/* Catálogo - Total */
+
+.SearchVariable {
+    color: var(--CatalogSecondaryText);
+    font-size: var(--SecondaryTextSize);
+    font-weight: var(--RegularWeight);
+    margin: 0;
+}
+
+
+/* Catálogo - Organização dos cards*/
+
+    .Cards {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+
+    /* Cards - Estrutura geral */
+
+    .ExtraCard {
+        background-color: var(--CardBackground);
+        border: 1px solid var(--CardBorderAndDivider);
+        border-radius: 10px;
+        width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* Variação compacta do card */
+
+    .CompactCard {
+        position: relative;
+        padding: 14px;
+    }
+
+
+    /* Cards - Identificação */
+
+    .CardHeader {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .CardLogo {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .CardIdentity {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        gap: 4px;
+    }
+
+    /* Compatibilidade com o HTML estático e o gerador JS */
+
+    .CardIdentity h2,
+    .CardIdentity h3 {
+        color: var(--CardText);
+        font-family: var(--TitleFont);
+        font-size: var(--CardTitleSize);
+        font-weight: var(--BoldWeight);
+        margin: 0;
+    }
+
+    .CardIdentity span {
+        color: var(--CardCategoryText);
+        font-size: var(--CardCategorySize);
+    }
+
+    .CardChevronRight {
+        color: var(--IconColor);
+        font-size: 26px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+
+    /* Prévia expandida */
+
+    .CardPreview {
+        visibility: hidden;
+        position: absolute;
+
+        top: 100%;
+        left: -1px;
+        width: calc(100% + 2px);
+
+        padding: 6px 18px 20px;
+
+        background-color: var(--CardBackground);
+        border: 1px solid var(--CardBorderAndDivider);
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .CardPreview > p {
+        color: var(--CardText);
+        font-size: var(--CardDescriptionSize);
+        line-height: 1.6;
+        margin: 0;
+    }
+
+
+    /* Cards - Divisória */
+
+    .ExtraCard hr {
+        border: none;
+        height: 1px;
+        background-color: var(--CardBorderAndDivider);
+        margin: 18px 0;
+    }
+
+
+    /* Cards - Informações adicionais */
+
+    .CardDetails {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .CardDetails > section {
+        flex: 1 1 160px;
+        min-width: 0;
+    }
+
+    .CardDetails h3,
+    .CardDetails h4 {
+        color: var(--CardText);
+        font-family: var(--TitleFont);
+        font-size: var(--CardDetailsTitleSize);
+        font-weight: var(--BoldWeight);
+        margin: 0 0 10px;
+    }
+
+    .CardDetails ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .CardDetails li {
+        color: var(--CardText);
+        font-size: var(--CardDetailsTextSize);
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    .CardDetails li a {
+        color: var(--CardLinkText);
+    }
+
+    .CardDetails li a:hover {
+        opacity: 0.7;
+    }
+
+
+    /* Interação com o mouse */
+    /* Interação por teclado e dispositivos móveis ainda provisória */
+
+    .CompactCard:hover,
+    .CompactCard:focus-within {
+        z-index: 10;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .CompactCard:hover > .CardPreview,
+    .CompactCard:focus-within > .CardPreview {
+        visibility: visible;
+    }
+
+    .CompactCard:hover .CardChevronRight,
+    .CompactCard:focus-within .CardChevronRight {
+        transform: rotate(90deg);
+    }

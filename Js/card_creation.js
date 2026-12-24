@@ -43,7 +43,7 @@ function CreateCard(CardsInfo) {
 
     // Textos //
 
-    H2.textContent = `${CardsInfo.Name} - ${CardsInfo.Institute}`;
+    H2.textContent = CardsInfo.Name;
     Category.textContent = CardsInfo.Category;
     Chevron.textContent = "›";
     P.textContent = CardsInfo.Description;
@@ -93,11 +93,31 @@ function CreateCard(CardsInfo) {
     console.log(Article.outerHTML);
 }
 
-// Repetições //
+// Repetições - Integrado com Pesquisa //
 
-for (let i = 0; i < Extras.length; i++) {
-    CreateCard(Extras[i]);
+function RenderCards(Search) {
+    const TotalFound = document.querySelector(".SearchVariable");
+    const Catalog = document.querySelector(".Cards");
+    Catalog.replaceChildren();
+    let c = 0;
+
+    for (let i = 0; i < Extras.length; i++) {
+        const Test = Extras[i];
+        const FilteredCategory = Test.CategoryFilter;
+        const TestName = Test.Name.toLowerCase().trim();
+        if (FilteredCategory == Filters.Category || Filters.Category == "") {
+            if (TestName.includes(Search)){
+                CreateCard(Test);
+                c++; 
+            }
+        }
+    }
+    if (c == 1) {
+        TotalFound.textContent = `${c} Extra encontrada`;
+    } else {
+        TotalFound.textContent = `${c} Extras encontradas`; }
 }
+
 
 
 

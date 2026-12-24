@@ -169,8 +169,13 @@ body {
 
 /* Cabeçalho - Interações */
 
-.SiteNav a:not([aria-disabled="true"]):hover {
+.SiteNav a:not(.Active):hover {
     color: var(--NavigationActiveText);
+    border-bottom-color: var(--NavigationText);
+}
+
+.SiteHeader h1:hover {
+    opacity: 0.8;
 }
 
 .SettingsIcon:hover {
@@ -207,6 +212,16 @@ body {
     background-color: var(--CatalogBackground);
     padding: 20px 24px;
     gap: 16px;
+}
+
+/* Icone dos Filtro */
+
+.Filter img:hover {
+    opacity: 0.7;
+}
+
+.Filter img:active {
+    opacity: 0.5;
 }
 
 /* Barra lateral - Filtros */
@@ -291,7 +306,7 @@ body {
 }
 
 .Categories button::after {
-    content: "›";
+    content: "";
     margin-left: auto;
     font-size: 20px;
 }
@@ -300,26 +315,24 @@ body {
     outline: 2px solid var(--HeaderBackground);
 }
 
-
 /* Categoria selecionada */
 
-.Categories .All button {
+.Categories button.Active {
     background-color: var(--FilterActiveBackground);
     color: var(--FilterActiveText);
 }
 
-.Categories .All button img {
+.Categories button.Active img {
     filter: brightness(0) invert(1);
 }
 
-.Categories .All button::after {
+.Categories button.Active::after {
     content: "";
 }
 
-
 /* Barra lateral - Interações */
 
-.Categories li:not(.All) button:hover {
+.Categories button:not(.Active):hover {
     background-color: var(--FilterHoverBackground);
 }
 

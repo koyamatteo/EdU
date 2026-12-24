@@ -93,31 +93,29 @@ function CreateCard(CardsInfo) {
     console.log(Article.outerHTML);
 }
 
-// Repetições - Integrado com Pesquisa //
+// Repetições - Integrado com Pesquisa e Filtros //
 
-function RenderCards(Search) {
+function RenderCards() {
     const TotalFound = document.querySelector(".SearchVariable");
     const Catalog = document.querySelector(".Cards");
     Catalog.replaceChildren();
-    let c = 0;
-
-    for (let i = 0; i < Extras.length; i++) {
-        const Test = Extras[i];
-        const FilteredCategory = Test.CategoryFilter;
-        const TestName = Test.Name.toLowerCase().trim();
-        if (FilteredCategory == Filters.Category || Filters.Category == "") {
-            if (TestName.includes(Search)){
-                CreateCard(Test);
-                c++; 
-            }
+    let Found = 0;
+    for (const Test of Extras) {
+        const TestName = NormalizeText(Test.Name);
+        const MatchesSearch = TestName.includes(Filters.Search);
+        const MatchesCategory = Filters.Category === "" || Test.CategoryFilter === Filters.Category;
+        const MatchesInstitute = Filters.Institute === "" || Test.Institute.includes(Filters.Institute);
+        if (MatchesSearch && MatchesCategory && MatchesInstitute) {
+            CreateCard(Test);
+            Found++;
         }
     }
-    if (c == 1) {
-        TotalFound.textContent = `${c} Extra encontrada`;
+    if (Found === 1) {
+        TotalFound.textContent = `${Found} Extra encontrada`;
     } else {
-        TotalFound.textContent = `${c} Extras encontradas`; }
+        TotalFound.textContent = `${Found} Extras encontradas`;
+    }
 }
-
 
 
 

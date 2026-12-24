@@ -76,6 +76,18 @@
     --MediumWeight: 500;
     --SemiBoldWeight: 600;
     --BoldWeight: 700;
+
+    /* Tamanho Adaptativo */
+
+    --PageTitleSize: clamp(22px, 1.8vw, 26px);
+    --CardTitleSize: clamp(18px, 1.4vw, 20px);
+    --CardCategorySize: clamp(13px, 1vw, 14px);
+    --SecondaryTextSize: clamp(13.8px, 1vw, 15px);
+
+    --SearchTextSize: clamp(14px, 1.1vw, 16px);
+    --CardLogoSize: clamp(50px, 4vw, 58px);
+    --CardPadding: clamp(14px, 1.2vw, 17px);
+
 }
 
 /* Configs */
@@ -112,6 +124,21 @@ body {
 .SideBar {
     scrollbar-width: thin;
     scrollbar-color: var(--SidebarDivider) transparent;
+}
+
+/* Tamanho Adaptativo */
+
+.SearchBar input {
+    font-size: var(--SearchTextSize);
+}
+
+.CardLogo {
+    width: var(--CardLogoSize);
+    height: var(--CardLogoSize);
+}
+
+.CompactCard {
+    padding: var(--CardPadding);
 }
 
 /* Cabeçalho */

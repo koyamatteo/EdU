@@ -1,0 +1,295 @@
+
+/* Definitions */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+
+    /* Cabeçalho */
+
+    --HeaderBackground: #353C3A;
+    --HeaderTitleText: #FFFFFF;
+    --NavigationText: #E6E6E6;
+    --NavigationActiveText: #FFFFFF;
+    --NavigationUnderline: #FFFFFF;
+
+    /* Barra Lateral */
+
+    --SidebarBackground: #E8EAE9;
+    --SidebarTitleText: #222222;
+    --SidebarText: #454545;
+    --SidebarDivider: #C5C5C5;
+    --FilterActiveBackground: var(--HeaderBackground);
+    --FilterActiveText: #FFFFFF;
+
+    /* Catálogo */
+
+    --CatalogBackground: #F6F6F6;
+    --CatalogTitleText: #222222;
+    --CatalogSecondaryText: #666666;
+
+    /* Pesquisa */
+
+    --SearchBackground: #FFFFFF;
+    --SearchBorder: #DADADA;
+    --SearchText: #222222;
+    --SearchPlaceholder: #737373;
+
+    /* Cards */
+
+    --CardBackground: #FFFFFF;
+    --CardBorderAndDivider: #DEDEDE;
+    --CardText: #222222;
+    --CardCategoryText: #666666;
+    --CardLinkText: #353C3A;
+
+    /* Geral */
+
+    --IconColor: #737373;
+    --FooterText: #666666;
+
+    /* Fontes */
+
+    --TitleFont: 'Manrope', system-ui, sans-serif;
+    --SiteFont: 'Inter', system-ui, sans-serif;
+
+    /* Tamanhos de Texto */
+
+    --HeaderTitleSize: 24px;
+    --NavigationTextSize: 14px;
+    --PageTitleSize: 28px;
+    --SidebarTitleSize: 16.6px;
+    --FilterTextSize: 14px;
+    --CardTitleSize: 18px;
+    --CardCategorySize: 13px;
+    --BodyTextSize: 16px;
+    --SecondaryTextSize: 14px;
+
+    /* Espessuras de Texto */
+
+    --RegularWeight: 400;
+    --MediumWeight: 500;
+    --SemiBoldWeight: 600;
+    --BoldWeight: 700;
+}
+
+/* Configs */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--SiteFont);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho */
+
+.SiteHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: var(--HeaderBackground);
+    gap: 12px;
+    padding: 10px 16px;
+}
+
+.SiteHeader h1 {
+    color: var(--HeaderTitleText);
+    font-size: var(--HeaderTitleSize);
+    font-family: var(--TitleFont);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.SiteNav {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.SiteNav a {
+    color: var(--NavigationText);
+    text-decoration: none;
+    font-size: var(--NavigationTextSize);
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.SiteNav a.Active {
+    color: var(--NavigationActiveText);
+    font-size: 14.4px;
+    font-weight: var(--SemiBoldWeight);
+    border-bottom-color: var(--NavigationUnderline);
+}
+
+/* Estrutura da página */
+
+.ExploreLayout {
+    display: flex;
+    flex: 1;
+}
+
+.SideBar {
+    display: flex;
+    flex-direction: column;
+    width: 28%;
+    min-width: 220px;
+    flex-shrink: 0;
+    background-color: var(--SidebarBackground);
+    padding: 0 16px;
+}
+
+.Catalog {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Barra lateral - Filtros */
+
+.Filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 0 22px;
+    border-bottom: 1px solid var(--SidebarDivider);
+}
+
+.Filter h2 {
+    color: var(--SidebarTitleText);
+    font-size: var(--SidebarTitleSize);
+    font-family: var(--TitleFont);
+    margin: 0;
+}
+
+.Filter img {
+    height: 20px;
+    width: 20px;
+    object-fit: contain;
+}
+
+
+/* Barra lateral - Categorias */
+
+.Categories {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    max-height: max(380px, calc(100vh - 210px));
+    padding: 18px 0 22px;
+    border-bottom: 1px solid var(--SidebarDivider);
+}
+
+.Categories h3 {
+    color: var(--SidebarTitleText);
+    font-size: var(--SidebarTitleSize);
+    font-family: var(--TitleFont);
+    margin: 0;
+}
+
+.Categories ul {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+.Categories li {
+    display: flex;
+    flex: 1;
+    font-size: var(--FilterTextSize);
+}
+
+.Categories button {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 4%;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 4%;
+    color: var(--SidebarText);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.Categories button img {
+    order: -1;
+    height: 18px;
+    width: 18px;
+    flex-shrink: 0;
+}
+
+.Categories button::after {
+    content: "›";
+    margin-left: auto;
+    font-size: 20px;
+}
+
+.Categories button:focus-visible {
+    outline: 2px solid var(--HeaderBackground);
+}
+
+
+/* Categoria selecionada */
+
+.Categories .All button {
+    background-color: var(--FilterActiveBackground);
+    color: var(--FilterActiveText);
+}
+
+.Categories .All button img {
+    filter: brightness(0) invert(1);
+}
+
+.Categories .All button::after {
+    content: "";
+}
+
+
+/* Barra lateral - Institutos */
+
+.InstituteGroup {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 0 22px;
+    gap: 14px;
+}
+
+.InstituteGroup label {
+    color: var(--SidebarTitleText);
+    font-family: var(--TitleFont);
+    font-size: var(--SidebarTitleSize);
+    font-weight: var(--BoldWeight);
+}
+
+.InstituteGroup select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 4%;
+    background-color: var(--SearchBackground);
+    border: 1px solid var(--SearchBorder);
+    border-radius: 8px;
+    color: var(--SidebarText);
+    font-family: var(--SiteFont);
+    font-size: var(--FilterTextSize);
+    cursor: pointer;
+}
+
+.InstituteGroup select:focus-visible {
+    outline: 2px solid var(--HeaderBackground);
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>EdU - Extras da Unicamp</title>
+    <link rel="stylesheet" href="../Styles/Explore.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+
+    <header class="SiteHeader" id="Inicio">
+        <h1>EdU</h1>
+        <nav class="SiteNav">
+            <a href="#Inicio">Início</a>
+            <a href="#Catalogo" class="Active">Explorar</a>
+            <a aria-disabled="true">Sobre</a>
+        </nav>
+    </header>
+
+    <main class="ExploreLayout">
+
+        <!-- Navegação lateral -->
+
+        <aside class="SideBar">
+
+            <div class="Filter">
+                <h2>Filtros</h2>
+                <img 
+                    src="../Images/Icons/sliders-horizontal.svg"
+                     alt="">
+            </div>
+
+            <!-- Categorias -->
+
+            <section class="Categories">
+                <h3>Categorias</h3>
+
+                <ul>
+                    <li class="All">
+                        <button type="button">
+                            Todos
+                            <img src="../Images/Icons/layout-grid-circles.svg" alt="">
+                        </button>
+                    </li>
+
+                    <li class="Study">
+                        <button type="button">
+                            Estudo
+                            <img src="../Images/Icons/book-open.svg" alt="">
+                        </button>
+                    </li>
+
+                    <li class="Competition">
+                        <button type="button">
+                            Competição
+                            <img src="../Images/Icons/trophy.svg" alt="">
+                        </button>
+                    </li>
+
+                    <li class="Career">
+                        <button type="button">
+                            Carreira
+                            <img src="../Images/Icons/briefcase-business.svg" alt="">
+                        </button>
+                    </li>
+
+                    <li class="Impact">
+                        <button type="button">
+                            Impacto
+                            <img src="../Images/Icons/hand-heart.svg" alt="">
+                        </button>
+                    </li>
+
+                    <li class="Expression">
+                        <button type="button">
+                            Expressão
+                            <img src="../Images/Icons/palette.svg" alt="">
+                        </button>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Instituto -->
+
+            <div class="InstituteGroup">
+
+                <label for="InstituteFilter">Institutos</label>
+
+                <select class="InstituteFilter" id="InstituteFilter">
+                    <option value="">Todos</option>
+
+                    <optgroup label="Faculdades">
+                        <option value="FCA">FCA</option>
+                        <option value="FCF">FCF</option>
+                        <option value="FCM">FCM</option>
+                        <option value="FE">FE</option>
+                        <option value="FEA">FEA</option>
+                        <option value="FEAGRI">FEAGRI</option>
+                        <option value="FECFAU">FECFAU</option>
+                        <option value="FEEC">FEEC</option>
+                        <option value="FEF">FEF</option>
+                        <option value="FEM">FEM</option>
+                        <option value="FENF">FENF</option>
+                        <option value="FEQ">FEQ</option>
+                        <option value="FOP">FOP</option>
+                        <option value="FT">FT</option>
+                    </optgroup>
+
+                    <optgroup label="Institutos">
+                        <option value="IA">IA</option>
+                        <option value="IB">IB</option>
+                        <option value="IC">IC</option>
+                        <option value="IE">IE</option>
+                        <option value="IEL">IEL</option>
+                        <option value="IFCH">IFCH</option>
+                        <option value="IFGW">IFGW</option>
+                        <option value="IG">IG</option>
+                        <option value="IMECC">IMECC</option>
+                        <option value="IQ">IQ</option>
+                    </optgroup>
+                </select>
+
+            </div>
+
+        </aside>
+
+        <!-- Área do catálogo -->
+
+        <section class="Catalog" id="Catalogo">
+
+            <h2 class="Title">Explorar Extras</h2>
+
+            <!-- Barra de pesquisa -->
+
+            <div class="SearchBar">
+
+                <img src="../Images/Icons/search.svg" alt="">
+
+                <input type="search"
+                       id="SearchText"
+                       name="SearchText"
+                       placeholder="Pesquisar Extras..."
+                       aria-label="Pesquisar Extras">
+
+            </div>
+
+            <div class="SearchVariable">10 Extras encontradas</div>
+
+            <!-- Lista de cards -->
+
+            <div class="Cards">
+
+                <article class="ExtraCard CompactCard">
+
+                    <div class="CardOverview">
+                        <div class="CardHeader">
+
+                            <img class="CardLogo"
+                                 src="../Images/Ecocr.png"
+                                 alt="Logo da Ecocar">
+
+                            <div class="CardIdentity">
+                                <h3>Ecocar - FEM</h3>
+                                <span>Engenharia - Equipe de Competição</span>
+                            </div>
+
+                            <span class="CardChevronRight">&rsaquo;</span>
+
+                        </div>
+                    </div>
+
+                    <div class="CardPreview">
+
+                        <p>
+                            Equipe estudantil dedicada ao desenvolvimento de
+                            veículos de alta eficiência energética, com
+                            participação em competições internacionais como
+                            a Shell Eco-marathon.
+                        </p>
+
+                        <hr>
+
+                        <div class="CardDetails">
+
+                            <section>
+                                <h4>Áreas de Atuação</h4>
+                                <ul>
+                                    <li>Engenharia automotiva</li>
+                                    <li>Eficiência energética</li>
+                                    <li>Mecânica automotiva</li>
+                                </ul>
+                            </section>
+
+                            <section>
+                                <h4>Contato</h4>
+                                <ul>
+                                    <li>
+                                        <a href="https://www.instagram.com/ecocarunicamp/">
+                                            Instagram
+                                        </a>
+                                    </li>
+                                </ul>
+                            </section>
+
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
+
+
+

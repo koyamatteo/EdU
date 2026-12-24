@@ -115,5 +115,3 @@ const Extras = [
         ]
     }
 ];
-
-console.log("Extras carregados:", Extras.length);

@@ -11,155 +11,163 @@ export function NormalizeText(Text) {
         .replace(/\p{M}/gu, "");
 }
 
-// Criação de elementos (economizar umas linhas né) //
+// Criação de elementos //
 
 function CreateElement(Tag, ClassName, Text) {
     const Element = document.createElement(Tag);
-    if (ClassName) Element.className = ClassName;
-    if (Text) Element.textContent = Text;
+
+    if (ClassName) {
+        Element.className = ClassName;
+    }
+
+    if (Text) {
+        Element.textContent = Text;
+    }
+
     return Element;
 }
 
 // Logo e iniciais //
 
-function CreateLogo(Extra) {
-    const Letters = Extra.Name.trim().split(/\s+/)
-        .slice(0, 2).map(Word => Word[0]).join("").toUpperCase();
+function CreateInitials(Extra) {
+    const Words = Extra.Name.trim().split(" ");
+    let Letters = "";
 
-    function CreateInitials() {
-        const Initials = CreateElement("span", "CardLogo CardInitials", Letters);
-        Initials.setAttribute("aria-hidden", "true");
-        return Initials;
+    for (const Word of Words) {
+        if (Word) {
+            Letters = Letters + Word[0];
+        }
+
+        if (Letters.length === 2) {
+            break;
+        }
     }
 
-    if (!Extra.Logo) return CreateInitials();
+    const Initials = CreateElement("span", "CardLogo CardInitials", Letters.toUpperCase());
+    Initials.setAttribute("aria-hidden", "true");
 
-    const Img = CreateElement("img", "CardLogo");
-    Img.alt = "";
-    Img.loading = "lazy";
-    Img.addEventListener("error", () => Img.replaceWith(CreateInitials()));
-    Img.src = `../Images/${Extra.Logo}`;
-    return Img;
+    return Initials;
 }
 
-// Redes Sociais //
+function CreateLogo(Extra) {
+    if (!Extra.Logo) {
+        return CreateInitials(Extra);
+    }
 
-function CreateChannel(Contact, ExtraName) {
-    const Link = CreateElement("a");
-    const Label = Contact.Name || "Site";
+    const Logo = CreateElement("img", "CardLogo");
+    Logo.alt = "";
+    Logo.loading = "lazy";
 
-    Link.href = Contact.URL;
-    Link.textContent = Label;
-    Link.title = Label;
-    Link.setAttribute("aria-label", `${Label} de ${ExtraName}`);
+    Logo.addEventListener("error", function() {
+        Logo.replaceWith(CreateInitials(Extra));
+    });
 
-    return Link;
+    Logo.src = "../Images/" + Extra.Logo;
+
+    return Logo;
 }
+
+// Redes Sociais - Ícones //
 
 const ChannelIcons = {
     Instagram: "../Images/Icons/brand-instagram.svg",
-    YouTube: "../Images/Icons/brand-youtube.svg",
+    YouTube: "../Images/Icons/brand-youTube.svg",
     Spotify: "../Images/Icons/brand-spotify.svg",
     Website: "../Images/Icons/world.svg",
     LinkedIn: "../Images/Icons/brand-linkedin.svg"
 };
 
+function CreateChannel(Contact) {
+    const Link = CreateElement("a");
+    Link.href = Contact.URL;
+    Link.title = Contact.Name;
+
+    const Icon = CreateElement("img", "ChannelIcon");
+    Icon.src = ChannelIcons[Contact.Type];
+    Icon.alt = Contact.Name;
+    Icon.width = 20;
+    Icon.height = 20;
+
+    Link.appendChild(Icon);
+
+    return Link;
+}
+
 // Card expandido //
 
 function CreatePreview(Extra, Index) {
     const Preview = CreateElement("div", "CardPreview");
+    Preview.id = "CardPreview-" + Index;
+    Preview.hidden = true;
+
     const Details = CreateElement("div", "CardDetails");
     const Info = CreateElement("div", "CardInfo");
     const Title = CreateElement("h4", "", Extra.Name);
-    Title.id = `PreviewTitle-${Index}`;
+    const Description = CreateElement("p", "", Extra.Description);
+    const Areas = CreateElement("ul", "CardAreas");
 
-    Preview.id = `CardPreview-${Index}`;
-    Preview.hidden = true;
-    Preview.setAttribute("role", "region");
-    Preview.setAttribute("aria-labelledby", Title.id);
+    for (const Area of Extra.Areas) {
+        const Tag = CreateElement("li", "", Area);
+        Areas.appendChild(Tag);
+    }
+
     Info.appendChild(Title);
-    Details.appendChild(Info);
-
-    if (Extra.Description) {
-        Info.appendChild(CreateElement("p", "", Extra.Description));
-    }
-
-    if (Extra.Areas?.length) {
-        const Areas = CreateElement("ul", "CardAreas");
-        Areas.setAttribute("aria-label", "Áreas de atuação");
-        for (const Area of Extra.Areas) {
-            Areas.appendChild(CreateElement("li", "", Area));
-        }
-        Info.appendChild(Areas);
-    }
+    Info.appendChild(Description);
+    Info.appendChild(Areas);
 
     const Channels = CreateElement("div", "CardChannels");
-    for (const Contact of Extra.Contacts ?? []) {
-        if (/^(https?:\/\/|mailto:)/i.test(Contact.URL)) {
-            Channels.appendChild(CreateChannel(Contact, Extra.Name));
+
+    for (const Contact of Extra.Contacts) {
+        if (Channels.childElementCount === 3) {
+            break;
+        }
+
+        const ValidURL = Contact.URL.startsWith("https://") ||
+            Contact.URL.startsWith("http://");
+
+        if (Contact.Featured === true && Object.hasOwn(ChannelIcons, Contact.Type) && ValidURL) {
+            const Link = CreateChannel(Contact);
+            Channels.appendChild(Link);
         }
     }
-    if (Channels.childElementCount) Details.appendChild(Channels);
+
+    Details.appendChild(Info);
+
+    if (Channels.childElementCount > 0) {
+        Details.appendChild(Channels);
+    }
 
     Preview.appendChild(Details);
+
     return Preview;
 }
 
 // Abertura e fechamento //
 
-let OpenCard = null;
-
-function SetExpanded(Button, Preview, Expand, Animate = true) {
-    Button.setAttribute("aria-expanded", String(Expand));
-
-    // Animação anterior //
-
-    const StartHeight = Preview.offsetHeight;
-    for (const Animation of Preview.getAnimations()) Animation.cancel();
-
-    Preview.hidden = false;
-    Preview.inert = !Expand;
-    const EndHeight = Expand ? Preview.scrollHeight : 0;
-
-    function Finish() {
-        Preview.hidden = !Expand;
-        if (Expand && Preview.isConnected) {
-            Preview.scrollIntoView({ block: "nearest" });
-        }
-    }
-
-    if (!Animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        Finish();
-        return;
-    }
-
-    // Animação da prévia //
-
-    const Gap = getComputedStyle(Preview.closest(".Cards")).rowGap;
-    const Motion = Preview.animate([
-        { height: StartHeight + "px", marginTop: StartHeight ? "0px" : "-" + Gap },
-        { height: EndHeight + "px", marginTop: Expand ? "0px" : "-" + Gap }
-    ], { duration: 190, easing: "ease-out", fill: "both" });
-
-    Motion.onfinish = function() {
-        Motion.cancel();
-        Finish();
-    };
-}
-
-// Seleção do card //
+let OpenPreview = null;
+let OpenButton = null;
 
 function ToggleCard(Button, Preview) {
-    const SameCard = OpenCard?.Button === Button;
+    // Fechar a prévia
 
-    if (OpenCard) {
-        SetExpanded(OpenCard.Button, OpenCard.Preview, false, SameCard);
-        OpenCard = null;
+    if (OpenPreview) {
+        OpenPreview.hidden = true;
+        OpenButton.setAttribute("aria-expanded", "false");
     }
 
-    if (!SameCard) {
-        OpenCard = { Button, Preview };
-        SetExpanded(Button, Preview, true);
+    // Manter fechado
+
+    if (OpenPreview === Preview) {
+        OpenPreview = null;
+        OpenButton = null;
+    } else {
+        // Abrir o Outro
+
+        Preview.hidden = false;
+        Button.setAttribute("aria-expanded", "true");
+
+        OpenPreview = Preview;
+        OpenButton = Button;
     }
 }
 
@@ -169,9 +177,13 @@ function CreateCard(Extra, Index) {
     const Article = CreateElement("article", "ExtraCard CompactCard");
     const Overview = CreateElement("h3", "CardOverview");
     const Button = CreateElement("button", "CardHeader");
-    const Institute = CreateElement("span", "CardInstitute", (Extra.Institute ?? []).join(" · "));
+    const Logo = CreateLogo(Extra);
+    const Institute = CreateElement("span", "CardInstitute", Extra.Institute.join(" · "));
     const Chevron = CreateElement("span", "CardChevronRight", "›");
+
     const Identity = CreateElement("span", "CardIdentity");
+    const Title = CreateElement("span", "CardTitle", Extra.Name);
+    const Category = CreateElement("span", "CardCategory", Extra.Category);
     const Preview = CreatePreview(Extra, Index);
 
     Button.type = "button";
@@ -179,23 +191,20 @@ function CreateCard(Extra, Index) {
     Button.setAttribute("aria-controls", Preview.id);
     Chevron.setAttribute("aria-hidden", "true");
 
-    Identity.appendChild(CreateElement("span", "CardTitle", Extra.Name));
-    if (Extra.Category) {
-        Identity.appendChild(CreateElement("span", "CardCategory", Extra.Category));
-    }
+    Identity.appendChild(Title);
+    Identity.appendChild(Category);
 
-    Button.append(CreateLogo(Extra), Institute, Chevron, Identity);
+    Button.appendChild(Logo);
+    Button.appendChild(Institute);
+    Button.appendChild(Chevron);
+    Button.appendChild(Identity);
+
     Overview.appendChild(Button);
-    Article.append(Overview, Preview);
+    Article.appendChild(Overview);
+    Article.appendChild(Preview);
 
-    // Clique e teclado //
-
-    Button.addEventListener("click", () => ToggleCard(Button, Preview));
-    Article.addEventListener("keydown", function(Event) {
-        if (Event.key === "Escape" && OpenCard?.Button === Button) {
-            ToggleCard(Button, Preview);
-            Button.focus();
-        }
+    Button.addEventListener("click", function() {
+        ToggleCard(Button, Preview);
     });
 
     return Article;
@@ -206,15 +215,18 @@ function CreateCard(Extra, Index) {
 export function RenderCards(Filters) {
     const TotalFound = document.querySelector(".SearchVariable");
     const Catalog = document.querySelector(".Cards");
-    OpenCard = null;
+
+    OpenPreview = null;
+    OpenButton = null;
     Catalog.replaceChildren();
+
     let Found = 0;
 
     for (const Test of Extras) {
         const TestName = NormalizeText(Test.Name);
         const MatchesSearch = TestName.includes(Filters.Search);
         const MatchesCategory = Filters.Category === "" || Test.CategoryFilter === Filters.Category;
-        const MatchesInstitute = Filters.Institute === "" || (Test.Institute ?? []).includes(Filters.Institute);
+        const MatchesInstitute = Filters.Institute === "" || Test.Institute.includes(Filters.Institute);
 
         if (MatchesSearch && MatchesCategory && MatchesInstitute) {
             Catalog.appendChild(CreateCard(Test, Found));
@@ -223,9 +235,10 @@ export function RenderCards(Filters) {
     }
 
     TotalFound.setAttribute("aria-live", "polite");
+
     if (Found === 1) {
         TotalFound.textContent = "1 Extra encontrada";
     } else {
-        TotalFound.textContent = `${Found} Extras encontradas`;
+        TotalFound.textContent = Found + " Extras encontradas";
     }
 }

@@ -1,9 +1,10 @@
-/* Definitions */
+/* Tahoma */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root {
+/* Configs */
 
+:root {
     /* Cabeçalho */
 
     --HeaderBackground: #353C3A;
@@ -14,39 +15,38 @@
 
     /* Barra Lateral */
 
-    --SidebarBackground: #E8EAE9;
-    --SidebarTitleText: #222222;
-    --SidebarText: #454545;
-    --SidebarDivider: #C5C5C5;
-    --FilterActiveBackground: var(--HeaderBackground);
-    --FilterActiveText: #FFFFFF;
-    --FilterHoverBackground: #DDE0DF;
+    --SidebarBackground: #EDEFEC;
+    --SidebarTitleText: #141B18;
+    --SidebarText: #333D38;
+    --SidebarDivider: #CCD1CC;
+    --FilterActiveBackground: #DCE5DF;
+    --FilterActiveText: #203D31;
+    --FilterHoverBackground: #E3E8E3;
+    --Accent: #335E4A;
 
     /* Catálogo */
 
-    --CatalogBackground: #F6F6F6;
-    --CatalogTitleText: #222222;
-    --CatalogSecondaryText: #666666;
+    --CatalogBackground: #F8F8F6;
+    --CatalogTitleText: #101512;
+    --CatalogSecondaryText: #575F5A;
 
     /* Pesquisa */
 
     --SearchBackground: #FFFFFF;
-    --SearchBorder: #DADADA;
+    --SearchBorder: #DADDDA;
     --SearchText: #222222;
-    --SearchPlaceholder: #737373;
+    --SearchPlaceholder: #666C68;
 
     /* Cards */
 
     --CardBackground: #FFFFFF;
-    --CardBorderAndDivider: #DEDEDE;
-    --CardText: #222222;
-    --CardCategoryText: #666666;
-    --CardLinkText: #353C3A;
-
-    /* Geral */
-
-    --IconColor: #737373;
-    --FooterText: #666666;
+    --CardBorderAndDivider: #DCDFDB;
+    --CardText: #191F1C;
+    --CardCategoryText: #565F59;
+    --CardLinkText: #325341;
+    --CardTagBackground: #EFF3EF;
+    --CardHoverBorder: #849E8F;
+    --IconColor: #626E67;
 
     /* Fontes */
 
@@ -55,42 +55,38 @@
 
     /* Tamanhos de Texto */
 
-    --HeaderTitleSize: 26px;
-    --NavigationTextSize: 15px;
-    --PageTitleSize: 22px;
-    --SidebarTitleSize: 16.6px;
-    --FilterTextSize: 14px;
+    --HeaderTitleSize: clamp(23px, 2vw, 28px);
+    --NavigationTextSize: clamp(12px, 1.1vw, 15px);
+    --PageTitleSize: clamp(22px, 2.3vw, 34px);
+    --SidebarTitleSize: clamp(14px, 1.25vw, 17px);
+    --FilterTextSize: clamp(13px, 1.1vw, 15px);
+    --SearchTextSize: clamp(13px, 1.1vw, 16px);
+    --SecondaryTextSize: clamp(12px, 1vw, 14px);
 
-    --CardTitleSize: 18px;
-    --CardCategorySize: 13px;
-    --CardDescriptionSize: 15px;
-    --CardDetailsTitleSize: 16px;
-    --CardDetailsTextSize: 14px;
-
-    --BodyTextSize: 16px;
-    --SecondaryTextSize: 13.8px;
+    --CardTitleSize: clamp(16px, 1.4vw, 20px);
+    --CardCategorySize: clamp(12px, 1vw, 14px);
+    --CardDescriptionSize: clamp(14px, 1.1vw, 16px);
+    --CardDetailsTextSize: clamp(12px, 0.95vw, 14px);
 
     /* Espessuras de Texto */
 
     --RegularWeight: 400;
-    --MediumWeight: 500;
     --SemiBoldWeight: 600;
     --BoldWeight: 700;
+    --ExtraBoldWeight: 800;
 
-    /* Tamanho Adaptativo */
+    /* Tamanhos e espaçamentos */
 
-    --PageTitleSize: clamp(22px, 1.8vw, 26px);
-    --CardTitleSize: clamp(18px, 1.4vw, 20px);
-    --CardCategorySize: clamp(13px, 1vw, 14px);
-    --SecondaryTextSize: clamp(13.8px, 1vw, 15px);
-
-    --SearchTextSize: clamp(14px, 1.1vw, 16px);
-    --CardLogoSize: clamp(50px, 4vw, 58px);
-    --CardPadding: clamp(14px, 1.2vw, 17px);
-
+    --SidebarWidth: clamp(162px, 21.5vw, 256px);
+    --SidebarPadding: clamp(11px, 1.45vw, 20px);
+    --CatalogPadding: clamp(16px, 2.65vw, 32px);
+    --CardLogoSize: clamp(42px, 4.2vw, 60px);
+    --CardPadding: clamp(13px, 1.4vw, 21px);
+    --CardGap: clamp(10px, 1.15vw, 18px);
+    --CornerRadius: 4px;
 }
 
-/* Configs */
+/* Configurações gerais - Página */
 
 * {
     box-sizing: border-box;
@@ -103,106 +99,88 @@ body {
     flex-direction: column;
     height: 100dvh;
     overflow: hidden;
+    color: var(--CardText);
+    background-color: var(--CatalogBackground);
 }
 
-.SiteHeader {
-    flex-shrink: 0;
+button, input, select {
+    font: inherit;
 }
 
-.ExploreLayout {
-    min-height: 0;
+/* Configurações gerais - Aperta Tab */
+
+:focus-visible {
+    outline: 2px solid var(--Accent);
+    outline-offset: 3px;
 }
 
-.SideBar {
-    overflow-y: auto;
-}
-
-.Catalog {
-    overflow-y: auto;
-}
-
-.SideBar {
-    scrollbar-width: thin;
-    scrollbar-color: var(--SidebarDivider) transparent;
-}
-
-/* Tamanho Adaptativo */
-
-.SearchBar input {
-    font-size: var(--SearchTextSize);
-}
-
-.CardLogo {
-    width: var(--CardLogoSize);
-    height: var(--CardLogoSize);
-}
-
-.CompactCard {
-    padding: var(--CardPadding);
-}
-
-/* Cabeçalho */
+/* Cabeçalho - Estrutura e título */
 
 .SiteHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-shrink: 0;
     flex-wrap: wrap;
     background-color: var(--HeaderBackground);
     gap: 12px;
-    padding: 13px 20px;
+    padding: clamp(10px, 1vw, 14px) clamp(15px, 1.6vw, 24px);
 }
 
 .SiteHeader h1 {
     color: var(--HeaderTitleText);
-    font-size: var(--HeaderTitleSize);
     font-family: var(--TitleFont);
-    margin: 0;
+    font-size: var(--HeaderTitleSize);
+    font-weight: var(--ExtraBoldWeight);
     line-height: 1.2;
-    cursor: pointer;
+    letter-spacing: -0.045em;
+    margin: 0;
 }
+
+/* Cabeçalho - Navegação */
 
 .SiteNav {
     display: flex;
-    align-items: baseline;
-    justify-content: flex-end;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: clamp(12px, 1.3vw, 20px);
 }
 
 .SiteNav a {
     color: var(--NavigationText);
     text-decoration: none;
     font-size: var(--NavigationTextSize);
-    padding: 4px 0;
+    padding: 5px 0;
     border-bottom: 2px solid transparent;
     cursor: pointer;
 }
 
+/* Cabeçalho - Página (Explorar) */
+
 .SiteNav a.Active {
     color: var(--NavigationActiveText);
-    font-size: 15.4px;
-    font-weight: var(--SemiBoldWeight);
+    font-weight: var(--BoldWeight);
     border-bottom-color: var(--NavigationUnderline);
 }
 
+/* Cabeçalho - Configs (Icone) */
+
 .SettingsIcon {
     filter: brightness(0) invert(1);
-    width: 22px;
-    height: 22px;
-    align-self: center;
+    width: clamp(16px, 1.6vw, 22px);
+    height: auto;
     cursor: pointer;
 }
 
 /* Cabeçalho - Interações */
 
-.SiteNav a:not(.Active):hover {
+.SiteNav a:hover {
     color: var(--NavigationActiveText);
     border-bottom-color: var(--NavigationText);
 }
 
-.SiteHeader h1:hover {
-    opacity: 0.8;
+.SiteNav a:focus-visible {
+    outline-color: var(--NavigationActiveText);
 }
 
 .SettingsIcon:hover {
@@ -213,42 +191,69 @@ body {
     opacity: 0.5;
 }
 
-
-/* Estrutura da página */
+/* Estrutura - De td q n é o Nav */
 
 .ExploreLayout {
     display: flex;
     flex: 1;
+    min-height: 0;
+}
+
+/* Estrutura da página - Rolagem (Sliders) */
+
+.SideBar, .Catalog {
+    overflow-y: auto;
 }
 
 .SideBar {
-    display: flex;
-    flex-direction: column;
-    width: 28%;
-    min-width: 220px;
-    flex-shrink: 0;
-    background-color: var(--SidebarBackground);
-    padding: 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--SidebarDivider) transparent;
 }
 
 .Catalog {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    background-color: var(--CatalogBackground);
-    padding: 20px 24px;
-    gap: 16px;
+    scrollbar-gutter: stable;
 }
 
-/* Icone dos Filtro */
+/* Página - Forma Apertada */
 
-.Filter img:hover {
-    opacity: 0.7;
+@media (max-width: 719px) {
+    body {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .ExploreLayout {
+        display: block;
+    }
+
+    .SideBar, .Catalog {
+        scrollbar-gutter: auto;
+        overflow: visible;
+    }
 }
 
-.Filter img:active {
-    opacity: 0.5;
+/* Barra Lateral - Formato */
+
+.SideBar {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: var(--SidebarWidth);
+    padding: 0 var(--SidebarPadding);
+    background-color: var(--SidebarBackground);
+    border-right: 1px solid var(--SearchBorder);
+}
+
+/* Barra lateral - Títulos */
+
+.Filter h2, .Categories h3, .InstituteGroup label {
+    color: var(--SidebarTitleText);
+    font-family: var(--TitleFont);
+    font-size: var(--SidebarTitleSize);
+    font-weight: var(--ExtraBoldWeight);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    margin: 0;
 }
 
 /* Barra lateral - Filtros */
@@ -258,106 +263,77 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 18px 0 22px;
+    padding: clamp(16px, 1.9vw, 25px) 0;
     border-bottom: 1px solid var(--SidebarDivider);
 }
 
-.Filter h2 {
-    color: var(--SidebarTitleText);
-    font-size: var(--SidebarTitleSize);
-    font-family: var(--TitleFont);
-    margin: 0;
-}
-
 .Filter img {
-    height: 20px;
-    width: 20px;
-    object-fit: contain;
+    width: clamp(16px, 1.45vw, 20px);
+    height: auto;
     cursor: pointer;
 }
 
+/* Barra lateral - Efeitos Visuais (click e hover) */
+
+.Filter img:hover {
+    opacity: 0.7;
+}
+
+.Filter img:active {
+    opacity: 0.5;
+}
 
 /* Barra lateral - Categorias */
 
 .Categories {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    max-height: max(380px, calc(100vh - 210px));
-    padding: 18px 0 22px;
+    padding: clamp(16px, 1.7vw, 24px) 0;
     border-bottom: 1px solid var(--SidebarDivider);
-}
-
-.Categories h3 {
-    color: var(--SidebarTitleText);
-    font-size: var(--SidebarTitleSize);
-    font-family: var(--TitleFont);
-    margin: 0;
 }
 
 .Categories ul {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    gap: 6px;
+    gap: 3px;
     list-style: none;
     padding: 0;
-    margin: 16px 0 0;
+    margin: clamp(11px, 1.2vw, 17px) 0 0;
 }
 
-.Categories li {
-    display: flex;
-    flex: 1;
-    font-size: var(--FilterTextSize);
-}
+/* Barra lateral - Botões e ícones */
 
 .Categories button {
-    all: unset;
-    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 4%;
+    gap: clamp(8px, 1vw, 13px);
     width: 100%;
-    min-height: 42px;
-    padding: 10px 4%;
+    min-height: clamp(37px, 5.8vh, 49px);
+    padding: 8px 6%;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: var(--CornerRadius);
+    background-color: transparent;
     color: var(--SidebarText);
-    border-radius: 8px;
+    font-size: var(--FilterTextSize);
+    text-align: left;
     cursor: pointer;
 }
 
 .Categories button img {
     order: -1;
-    height: 18px;
-    width: 18px;
+    width: clamp(16px, 1.3vw, 19px);
+    height: auto;
     flex-shrink: 0;
+    opacity: 0.78;
 }
 
-.Categories button::after {
-    content: "";
-    margin-left: auto;
-    font-size: 20px;
-}
-
-.Categories button:focus-visible {
-    outline: 2px solid var(--HeaderBackground);
-}
-
-/* Categoria selecionada */
+/* Barra lateral - Efeitos Visuais */
 
 .Categories button.Active {
     background-color: var(--FilterActiveBackground);
+    border-left-color: var(--Accent);
     color: var(--FilterActiveText);
+    font-weight: var(--BoldWeight);
 }
-
-.Categories button.Active img {
-    filter: brightness(0) invert(1);
-}
-
-.Categories button.Active::after {
-    content: "";
-}
-
-/* Barra lateral - Interações */
 
 .Categories button:not(.Active):hover {
     background-color: var(--FilterHoverBackground);
@@ -367,75 +343,115 @@ body {
     opacity: 0.7;
 }
 
-
 /* Barra lateral - Institutos */
 
 .InstituteGroup {
     display: flex;
     flex-direction: column;
-    padding: 18px 0 22px;
-    gap: 14px;
-}
-
-.InstituteGroup label {
-    color: var(--SidebarTitleText);
-    font-family: var(--TitleFont);
-    font-size: var(--SidebarTitleSize);
-    font-weight: var(--BoldWeight);
+    padding: clamp(16px, 1.7vw, 24px) 0;
+    gap: 12px;
 }
 
 .InstituteGroup select {
-    box-sizing: border-box;
     width: 100%;
-    padding: 12px 4%;
+    min-width: 0;
+    padding: 0 4%;
+    min-height: clamp(36px, 3.35vw, 44px);
     background-color: var(--SearchBackground);
     border: 1px solid var(--SearchBorder);
-    border-radius: 8px;
+    border-radius: var(--CornerRadius);
     color: var(--SidebarText);
-    font-family: var(--SiteFont);
     font-size: var(--FilterTextSize);
     cursor: pointer;
 }
+
+/* Barra lateral - Efeitos Visuais */
 
 .InstituteGroup select:hover {
     border-color: var(--IconColor);
 }
 
-.InstituteGroup select:focus-visible {
-    outline: 2px solid var(--HeaderBackground);
+/* Barra lateral - Forma Apertada */
+
+@media (max-width: 719px) {
+    .SideBar {
+        padding: 0 var(--CatalogPadding);
+        border-right: 0;
+        border-bottom: 1px solid var(--SidebarDivider);
+    }
+
+    .Filter {
+        padding: 12px 0;
+    }
+
+    .Categories {
+        padding: 10px 0;
+    }
+
+    .Categories ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+        margin-top: 6px;
+    }
+
+    .InstituteGroup {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 0;
+    }
+
+    .Categories button {
+        min-height: 40px;
+    }
 }
 
+/* Catálogo - Estrutura */
 
-/* Catálogo - Título */
+.Catalog {
+    flex: 1;
+    min-width: 0;
+    padding: var(--CatalogPadding);
+}
+
+.Catalog > * {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Catálogo - "Explorar Extras" */
 
 .Catalog .Title {
     color: var(--CatalogTitleText);
     font-family: var(--TitleFont);
     font-size: var(--PageTitleSize);
-    font-weight: var(--BoldWeight);
-    margin: 0;
+    font-weight: var(--ExtraBoldWeight);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    margin-top: 0;
+    margin-bottom: clamp(15px, 1.45vw, 22px);
 }
-
-
-/* Catálogo - Barra de pesquisa */
 
 .SearchBar {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     background-color: var(--SearchBackground);
-    padding: 10px 12px;
-    border-radius: 8px;
+    min-height: clamp(36px, 3.35vw, 46px);
+    padding: 7px 12px;
+    border-radius: var(--CornerRadius);
     border: 1px solid var(--SearchBorder);
-    width: 100%;
 }
 
 .SearchBar input {
-    all: unset;
     flex: 1;
     min-width: 0;
     color: var(--SearchText);
-    font-size: var(--FilterTextSize);
+    font-size: var(--SearchTextSize);
+    border: 0;
+    padding: 0;
+    outline: none;
+    background-color: transparent;
 }
 
 .SearchBar input::placeholder {
@@ -443,205 +459,327 @@ body {
 }
 
 .SearchBar img {
-    height: 18px;
-    width: 18px;
+    width: clamp(16px, 1.4vw, 19px);
+    height: auto;
     flex-shrink: 0;
 }
 
-
-/* Barra de Pesquisa - Aura */
+/* Aura e Efeitos Visuais */
 
 .SearchBar:focus-within {
-    outline: 2px solid var(--HeaderBackground);
+    outline: 2px solid var(--Accent);
 }
 
 .SearchBar input::-webkit-search-cancel-button {
     filter: grayscale(1);
+    cursor: pointer;
 }
-
 
 /* Catálogo - Total */
 
 .SearchVariable {
     color: var(--CatalogSecondaryText);
     font-size: var(--SecondaryTextSize);
-    font-weight: var(--RegularWeight);
-    margin: 0;
+    line-height: 1.4;
+    margin-top: clamp(13px, 1.4vw, 20px);
+    margin-bottom: clamp(10px, 1vw, 14px);
 }
 
+/* Catálogo - Cards (Configs) */
 
-/* Catálogo - Organização dos cards*/
+.Catalog {
+    container-type: inline-size;
+}
 
+/* Formato em Grade */
+
+/* Grade - 1 coluna */
+
+.Cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    gap: var(--CardGap);
+    padding-bottom: 4px;
+}
+
+/* Grade - 2 colunas */
+
+@container (min-width: 500px) {
     .Cards {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
 
+/* Grade - 3 colunas */
 
-    /* Cards - Estrutura geral */
-
-    .ExtraCard {
-        background-color: var(--CardBackground);
-        border: 1px solid var(--CardBorderAndDivider);
-        border-radius: 10px;
-        width: 100%;
-        overflow-wrap: anywhere;
+@container (min-width: 840px) {
+    .Cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
 
+/* Grade - 4 colunas */
 
-    /* Variação compacta do card */
-
-    .CompactCard {
-        position: relative;
-        padding: 14px;
+@container (min-width: 1200px) {
+    .Cards {
+        --CardTitleSize: clamp(18px, 1.5cqi, 20px);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+}
 
+/* Cards - Formato */
 
-    /* Cards - Identificação */
+.ExtraCard {
+    display: contents;
+}
 
+.CardOverview {
+    display: flex;
+    margin: 0;
+    min-width: 0;
+}
+
+.CardHeader {
+    width: 100%;
+    min-height: clamp(147px, 13.4vw, 192px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: start;
+    gap: 10px 12px;
+    margin: 0;
+    padding: var(--CardPadding);
+    border: 1px solid var(--CardBorderAndDivider);
+    border-radius: var(--CornerRadius);
+    background-color: var(--CardBackground);
+    color: var(--CardText);
+    font-family: var(--SiteFont);
+    font-size: var(--CardCategorySize);
+    font-weight: var(--RegularWeight);
+    line-height: 1.4;
+    text-align: left;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+/* Card compacto - Logo */
+
+.CardLogo {
+    display: block;
+    width: var(--CardLogoSize);
+    height: var(--CardLogoSize);
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* Card compacto - Extras sem Logo */
+
+.CardInitials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--CardTagBackground);
+    color: var(--Accent);
+    font-family: var(--TitleFont);
+    font-size: var(--CardTitleSize);
+    font-weight: var(--ExtraBoldWeight);
+    line-height: 1;
+    border-radius: var(--CornerRadius);
+}
+
+/* Card compacto - Institutos */
+
+.CardInstitute {
+    text-align: right;
+    margin-top: 1px;
+    font-size: clamp(10px, 0.8vw, 12px);
+    font-weight: var(--SemiBoldWeight);
+    letter-spacing: 0.025em;
+    color: var(--CardCategoryText);
+}
+
+/* Card compacto - Nome e categoria */
+
+.CardIdentity {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.CardTitle {
+    font-family: var(--TitleFont);
+    font-size: var(--CardTitleSize);
+    font-weight: var(--ExtraBoldWeight);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.CardCategory {
+    color: var(--CardCategoryText);
+}
+
+/* Card compacto - Setinha */
+
+.CardChevronRight {
+    color: var(--IconColor);
+    font-size: 22px;
+    line-height: 0.8;
+}
+
+/* Card compacto - Selecionar */
+
+.CardHeader:hover {
+    border-color: var(--CardHoverBorder);
+}
+
+/* Card compacto - Aberto */
+/* ... */
+/* "Compacto - Aberto" */ 
+/* Ah, sim o nosso estado quântico de superposição... */
+/* De qlqr forma da p/ entender n? */
+
+.CardHeader[aria-expanded="true"] {
+    border-color: var(--Accent);
+    box-shadow: inset 0 -3px var(--Accent);
+}
+
+.CardHeader[aria-expanded="true"] .CardChevronRight {
+    color: var(--Accent);
+    transform: rotate(90deg);
+}
+
+/* Card compacto - Efeitos Visuais */
+
+@media (prefers-reduced-motion: no-preference) {
     .CardHeader {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .CardLogo {
-        width: 50px;
-        height: 50px;
-        object-fit: contain;
-        flex-shrink: 0;
-    }
-
-    .CardIdentity {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-width: 0;
-        gap: 4px;
-    }
-
-    /* Compatibilidade com o HTML estático e o gerador JS */
-
-    .CardIdentity h2,
-    .CardIdentity h3 {
-        color: var(--CardText);
-        font-family: var(--TitleFont);
-        font-size: var(--CardTitleSize);
-        font-weight: var(--BoldWeight);
-        margin: 0;
-    }
-
-    .CardIdentity span {
-        color: var(--CardCategoryText);
-        font-size: var(--CardCategorySize);
+        transition: border-color 150ms;
     }
 
     .CardChevronRight {
-        color: var(--IconColor);
-        font-size: 26px;
-        line-height: 1;
-        flex-shrink: 0;
+        transition: transform 180ms;
     }
+}
 
+/* Card expandido - Ganância */
+/* Basicamente ele expande a aréa toda */
 
-    /* Prévia expandida */
+.CardPreview {
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
 
-    .CardPreview {
-        visibility: hidden;
-        position: absolute;
+/* Card expandido - Formato */
 
-        top: 100%;
-        left: -1px;
-        width: calc(100% + 2px);
+.CardDetails {
+    background-color: var(--CardBackground);
+    border: 1px solid var(--CardBorderAndDivider);
+    border-left: 3px solid var(--Accent);
+    border-radius: var(--CornerRadius);
+    padding: var(--CardPadding);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+}
 
-        padding: 6px 18px 20px;
+.CardInfo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 420px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+}
 
-        background-color: var(--CardBackground);
-        border: 1px solid var(--CardBorderAndDivider);
-        border-top: none;
-        border-radius: 0 0 10px 10px;
+/* Card expandido - Título e descrição */
+
+.CardDetails h4 {
+    font-family: var(--TitleFont);
+    font-size: var(--CardTitleSize);
+    font-weight: var(--ExtraBoldWeight);
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.CardDetails p {
+    margin: 0;
+    max-width: 85ch;
+    line-height: 1.6;
+    font-size: var(--CardDescriptionSize);
+}
+
+/* Card expandido - Tags */
+
+.CardAreas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.CardAreas li {
+    background-color: var(--CardTagBackground);
+    color: var(--CardLinkText);
+    padding: 5px 9px;
+    font-size: var(--CardDetailsTextSize);
+    border-radius: var(--CornerRadius);
+}
+
+/* Card expandido - Redes Sociais */
+
+.CardChannels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.CardChannels a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--CardBorderAndDivider);
+    border-radius: var(--CornerRadius);
+    color: var(--CardLinkText);
+    font-size: var(--CardDetailsTextSize);
+    text-decoration: none;
+}
+
+/* Espaço suficiente - Redes Sociais (Icones) */
+
+@container (min-width: 700px) {
+    .CardChannels {
+        justify-content: flex-end;
+        max-width: 180px;
     }
+}
 
-    .CardPreview > p {
-        color: var(--CardText);
-        font-size: var(--CardDescriptionSize);
-        line-height: 1.6;
-        margin: 0;
+/* Card expandido - Efeitos Visuais (Icones) */
+
+.CardChannels a:hover {
+    color: var(--FilterActiveText);
+    background-color: var(--FilterActiveBackground);
+    border-color: var(--CardHoverBorder);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .CardChannels a {
+        transition: border-color 150ms, background-color 150ms;
     }
-
-
-    /* Cards - Divisória */
-
-    .ExtraCard hr {
-        border: none;
-        height: 1px;
-        background-color: var(--CardBorderAndDivider);
-        margin: 18px 0;
-    }
-
-
-    /* Cards - Informações adicionais */
-
-    .CardDetails {
-        display: flex;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .CardDetails > section {
-        flex: 1 1 160px;
-        min-width: 0;
-    }
-
-    .CardDetails h3,
-    .CardDetails h4 {
-        color: var(--CardText);
-        font-family: var(--TitleFont);
-        font-size: var(--CardDetailsTitleSize);
-        font-weight: var(--BoldWeight);
-        margin: 0 0 10px;
-    }
-
-    .CardDetails ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .CardDetails li {
-        color: var(--CardText);
-        font-size: var(--CardDetailsTextSize);
-        line-height: 1.6;
-        padding-top: 3px;
-    }
-
-    .CardDetails li a {
-        color: var(--CardLinkText);
-    }
-
-    .CardDetails li a:hover {
-        opacity: 0.7;
-    }
-
-
-    /* Interação com o mouse */
-    /* Interação por teclado e dispositivos móveis ainda provisória */
-
-    .CompactCard:hover,
-    .CompactCard:focus-within {
-        z-index: 10;
-        border-radius: 10px 10px 0 0;
-    }
-
-    .CompactCard:hover > .CardPreview,
-    .CompactCard:focus-within > .CardPreview {
-        visibility: visible;
-    }
-
-    .CompactCard:hover .CardChevronRight,
-    .CompactCard:focus-within .CardChevronRight {
-        transform: rotate(90deg);
-    }
+}

@@ -1,5 +1,8 @@
+// Dependências //
 
-// Estado dos Filtros //
+import { RenderCards, NormalizeText } from "./card_creation.js";
+
+// Filtro Neutro //
 
 const Filters = {
     Search: "",
@@ -7,22 +10,13 @@ const Filters = {
     Category: ""
 };
 
-// Normalizadora de textos //
-
-function NormalizeText(Text) {
-    return Text.toLowerCase()
-        .trim()
-        .normalize("NFD")
-        .replace(/\p{M}/gu, "");
-}
-
 // Barra de Pesquisa //
 
 const SearchInput = document.querySelector("#SearchText");
 
 SearchInput.addEventListener("input", function() {
     Filters.Search = NormalizeText(SearchInput.value);
-    RenderCards();
+    RenderCards(Filters);
 });
 
 
@@ -42,7 +36,7 @@ for (const Button of CategoryButtons) {
 
         Button.classList.add("Active");
 
-        RenderCards();
+        RenderCards(Filters);
     });
 }
 
@@ -53,10 +47,10 @@ const SelectedInstitute = document.querySelector("#InstituteFilter");
 
 SelectedInstitute.addEventListener("change", function() {
     Filters.Institute = SelectedInstitute.value;
-    RenderCards();
+    RenderCards(Filters);
 });
 
 
 // Carregamento Inicial //
 
-RenderCards();
+RenderCards(Filters);

@@ -1,4 +1,4 @@
-const Extras = [
+export const Extras = [
     {
         Name: "AntenadoHz",
         Institute: ["FEEC"],
@@ -6,9 +6,14 @@ const Extras = [
         CategoryFilter: "Expressão",
         Logo: "antenadohz.png",
         Description: "Projeto dedicado à divulgação científica dentro e fora da Unicamp, por meio de entrevistas com profissionais, divulgação de eventos e atuação conjunta com outras Extras.",
-        Areas: ["Entrevistas", "Edição de vídeo", "Networking"],
+        Areas: ["Entrevistas", "Edição", "Networking"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/antenadohz/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/antenadohz/",
+                Featured: true
+            }
         ]
     },
     {
@@ -18,9 +23,14 @@ const Extras = [
         CategoryFilter: "Competição",
         Logo: "Ecocar.png",
         Description: "Equipe estudantil dedicada ao desenvolvimento de veículos de alta eficiência energética, com participação em competições internacionais como a Shell Eco-marathon.",
-        Areas: ["Engenharia automotiva", "Eficiência energética", "Mecânica automotiva"],
+        Areas: ["Engenharia", "Eficiência", "Mecânica"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/ecocarunicamp/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/ecocarunicamp/",
+                Featured: true
+            }
         ]
     },
     {
@@ -30,10 +40,20 @@ const Extras = [
         CategoryFilter: "Carreira",
         Logo: "QuantaJr.png",
         Description: "Empresa júnior que aplica conhecimentos de física, matemática e computação ao desenvolvimento de soluções de análise de dados e automação para empresas.",
-        Areas: ["Ciência de dados", "Machine Learning", "Automação de processos"],
+        Areas: ["Dados", "Machine Learning", "Automação"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/quanta.jr/"},
-            {Name: "Site oficial", URL: "https://www.quanta.org.br/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/quanta.jr/",
+                Featured: true
+            },
+            {
+                Name: "Site oficial",
+                Type: "Website",
+                URL: "https://www.quanta.org.br/",
+                Featured: true
+            }
         ]
     },
     {
@@ -43,10 +63,20 @@ const Extras = [
         CategoryFilter: "Estudo",
         Logo: "NeurologiaUnicamp.png",
         Description: "Liga acadêmica voltada ao aprofundamento dos conhecimentos sobre o sistema nervoso, promovendo atividades de ensino, extensão e vivência clínica.",
-        Areas: ["Neurologia", "Neurocirurgia", "Educação em neurociências"],
+        Areas: ["Neurologia", "Neurocirurgia", "Neurociências"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/liganeuro_unicamp/"},
-            {Name: "Página institucional", URL: "https://portal.fcm.unicamp.br/ligas-academicas/liga-academica-de-neurologia-e-neurocirurgia/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/liganeuro_unicamp/",
+                Featured: true
+            },
+            {
+                Name: "Página institucional",
+                Type: "Website",
+                URL: "https://portal.fcm.unicamp.br/ligas-academicas/liga-academica-de-neurologia-e-neurocirurgia/",
+                Featured: true
+            }
         ]
     },
     {
@@ -56,10 +86,20 @@ const Extras = [
         CategoryFilter: "Expressão",
         Logo: "gamux.png",
         Description: "Grupo dedicado à criação e pesquisa de jogos, promovendo o aprendizado colaborativo por meio de projetos e maratonas de desenvolvimento.",
-        Areas: ["Programação de jogos", "Game Design", "Arte digital", "Game Jams"],
+        Areas: ["Programação", "Design", "Arte", "Game Jams"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/gamux.unicamp/"},
-            {Name: "Itch.io", URL: "https://gamux.itch.io/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/gamux.unicamp/",
+                Featured: true
+            },
+            {
+                Name: "Itch.io",
+                Type: "Website",
+                URL: "https://gamux.itch.io/",
+                Featured: true
+            }
         ]
     },
     {
@@ -69,10 +109,20 @@ const Extras = [
         CategoryFilter: "Carreira",
         Logo: "2tons.png",
         Description: "Empresa júnior de Midialogia que desenvolve soluções criativas de comunicação visual e produção audiovisual.",
-        Areas: ["Design gráfico", "Produção audiovisual", "Fotografia", "Cobertura de eventos"],
+        Areas: ["Design", "Audiovisual", "Fotografia", "Eventos"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/ej.2tons/"},
-            {Name: "Site oficial", URL: "https://2tons.net/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/ej.2tons/",
+                Featured: true
+            },
+            {
+                Name: "Site oficial",
+                Type: "Website",
+                URL: "https://2tons.net/",
+                Featured: true
+            }
         ]
     },
     {
@@ -82,9 +132,14 @@ const Extras = [
         CategoryFilter: "Impacto",
         Logo: "arrebol.png",
         Description: "Projeto de extensão voltado à promoção da saúde e ao desenvolvimento de crianças e adolescentes por meio de atividades esportivas e educativas.",
-        Areas: ["Educação em saúde", "Esporte", "Prevenção", "Impacto social"],
+        Areas: ["Saúde", "Esporte", "Prevenção", "Impacto social"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/arrebolprojeto/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/arrebolprojeto/",
+                Featured: true
+            }
         ]
     },
     {
@@ -94,9 +149,14 @@ const Extras = [
         CategoryFilter: "Competição",
         Logo: "lcn.png",
         Description: "Organização esportiva que reúne estudantes de Física, Química, Biologia e Farmácia, promovendo a integração universitária por meio do esporte e de eventos.",
-        Areas: ["Esporte universitário", "Competições esportivas", "Organização de eventos", "Integração estudantil"],
+        Areas: ["Esporte", "Competições", "Eventos", "Integração"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/lcn.unicamp/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/lcn.unicamp/",
+                Featured: true
+            }
         ]
     },
     {
@@ -106,10 +166,20 @@ const Extras = [
         CategoryFilter: "Competição",
         Logo: "phoenix.png",
         Description: "Equipe interdisciplinar dedicada ao desenvolvimento de robôs competitivos e à formação técnica de estudantes através de projetos de engenharia.",
-        Areas: ["Robótica", "Eletrônica", "Programação", "Competições tecnológicas"],
+        Areas: ["Robótica", "Eletrônica", "Programação", "Competições"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/phoenixunicamp/"},
-            {Name: "Site oficial", URL: "https://www.phoenixunicamp.com/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/phoenixunicamp/",
+                Featured: true
+            },
+            {
+                Name: "Site oficial",
+                Type: "Website",
+                URL: "https://www.phoenixunicamp.com/",
+                Featured: true
+            }
         ]
     },
     {
@@ -119,9 +189,14 @@ const Extras = [
         CategoryFilter: "Estudo",
         Logo: "ligapediatria.png",
         Description: "Liga acadêmica dedicada ao aprofundamento dos conhecimentos em pediatria e cirurgia pediátrica, incentivando a formação multidisciplinar no cuidado à criança e ao adolescente.",
-        Areas: ["Pediatria", "Cirurgia pediátrica", "Educação médica", "Saúde infantil"],
+        Areas: ["Pediatria", "Cirurgia", "Educação", "Saúde infantil"],
         Contacts: [
-            {Name: "Instagram", URL: "https://www.instagram.com/ligapediatriaunicamp/"}
+            {
+                Name: "Instagram",
+                Type: "Instagram",
+                URL: "https://www.instagram.com/ligapediatriaunicamp/",
+                Featured: true
+            }
         ]
     }
 ];

@@ -1,121 +1,231 @@
+// Dependências //
 
-// Função-Template //
+import { Extras } from "./extras.js";
 
-function CreateCard(CardsInfo) {
+// Normalizadora de textos //
 
-    // Atribuições Infinitas //
-
-    const Article = document.createElement("article");
-    const CardOverview = document.createElement("div");
-    const CardHeader = document.createElement("div");
-    const CardIdentity = document.createElement("div");
-    const CardPreview = document.createElement("div");
-    const CardDetails = document.createElement("div");
-    const Img = document.createElement("img");
-    const H2 = document.createElement("h2");
-    const Category = document.createElement("span");
-    const Chevron = document.createElement("span");
-    const P = document.createElement("p");
-    const Hr = document.createElement("hr");
-    const AreasSection = document.createElement("section");
-    const AreasTitle = document.createElement("h3");
-    const AreasList = document.createElement("ul");
-    const ContactSection = document.createElement("section");
-    const ContactTitle = document.createElement("h3");
-    const ContactList = document.createElement("ul");
-
-    // Classes Usadas //
-
-    Article.classList.add("ExtraCard");
-    Article.classList.add("CompactCard");
-    CardOverview.classList.add("CardOverview");
-    CardHeader.classList.add("CardHeader");
-    CardIdentity.classList.add("CardIdentity");
-    CardPreview.classList.add("CardPreview");
-    CardDetails.classList.add("CardDetails");
-    Img.classList.add("CardLogo");
-    Chevron.classList.add("CardChevronRight");
-
-    // Propriedades Utilizadas //
-
-    Img.src = `../Images/${CardsInfo.Logo}`;
-    Img.alt = `Logo de ${CardsInfo.Name}`;
-
-    // Textos //
-
-    H2.textContent = CardsInfo.Name;
-    Category.textContent = CardsInfo.Category;
-    Chevron.textContent = "›";
-    P.textContent = CardsInfo.Description;
-    AreasTitle.textContent = "Áreas de Atuação";
-    ContactTitle.textContent = "Contato";
-
-    // Inclusões - Externas //
-
-    CardIdentity.appendChild(H2);
-    CardIdentity.appendChild(Category);
-    CardHeader.appendChild(Img);
-    CardHeader.appendChild(CardIdentity);
-    CardHeader.appendChild(Chevron);
-    CardOverview.appendChild(CardHeader);
-
-    // Inclusões - Internas //
-
-    AreasSection.appendChild(AreasTitle);
-    AreasSection.appendChild(AreasList);
-    for (let i = 0; i < CardsInfo.Areas.length; i++) {
-        const Li = document.createElement("li");
-        Li.textContent = CardsInfo.Areas[i];
-        AreasList.appendChild(Li);
-    }
-    ContactSection.appendChild(ContactTitle);
-    ContactSection.appendChild(ContactList);
-    for (let i = 0; i < CardsInfo.Contacts.length; i++) {
-        const Li = document.createElement("li");
-        const A = document.createElement("a");
-        A.href = CardsInfo.Contacts[i].URL;
-        A.textContent = CardsInfo.Contacts[i].Name;
-        Li.appendChild(A);
-        ContactList.appendChild(Li);
-    }
-    CardDetails.appendChild(AreasSection);
-    CardDetails.appendChild(ContactSection);
-    CardPreview.appendChild(P);
-    CardPreview.appendChild(Hr);
-    CardPreview.appendChild(CardDetails);
-    Article.appendChild(CardOverview);
-    Article.appendChild(CardPreview);
-
-    // Encerramento //
-
-    const Catalog = document.querySelector(".Cards");
-    Catalog.appendChild(Article);
-    console.log(Article.outerHTML);
+export function NormalizeText(Text) {
+    return Text.toLowerCase()
+        .trim()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "");
 }
 
-// Repetições - Integrado com Pesquisa e Filtros //
+// Criação de elementos (economizar umas linhas né) //
 
-function RenderCards() {
+function CreateElement(Tag, ClassName, Text) {
+    const Element = document.createElement(Tag);
+    if (ClassName) Element.className = ClassName;
+    if (Text) Element.textContent = Text;
+    return Element;
+}
+
+// Logo e iniciais //
+
+function CreateLogo(Extra) {
+    const Letters = Extra.Name.trim().split(/\s+/)
+        .slice(0, 2).map(Word => Word[0]).join("").toUpperCase();
+
+    function CreateInitials() {
+        const Initials = CreateElement("span", "CardLogo CardInitials", Letters);
+        Initials.setAttribute("aria-hidden", "true");
+        return Initials;
+    }
+
+    if (!Extra.Logo) return CreateInitials();
+
+    const Img = CreateElement("img", "CardLogo");
+    Img.alt = "";
+    Img.loading = "lazy";
+    Img.addEventListener("error", () => Img.replaceWith(CreateInitials()));
+    Img.src = `../Images/${Extra.Logo}`;
+    return Img;
+}
+
+// Redes Sociais //
+
+function CreateChannel(Contact, ExtraName) {
+    const Link = CreateElement("a");
+    const Label = Contact.Name || "Site";
+
+    Link.href = Contact.URL;
+    Link.textContent = Label;
+    Link.title = Label;
+    Link.setAttribute("aria-label", `${Label} de ${ExtraName}`);
+
+    return Link;
+}
+
+const ChannelIcons = {
+    Instagram: "../Images/Icons/brand-instagram.svg",
+    YouTube: "../Images/Icons/brand-youtube.svg",
+    Spotify: "../Images/Icons/brand-spotify.svg",
+    Website: "../Images/Icons/world.svg",
+    LinkedIn: "../Images/Icons/brand-linkedin.svg"
+};
+
+// Card expandido //
+
+function CreatePreview(Extra, Index) {
+    const Preview = CreateElement("div", "CardPreview");
+    const Details = CreateElement("div", "CardDetails");
+    const Info = CreateElement("div", "CardInfo");
+    const Title = CreateElement("h4", "", Extra.Name);
+    Title.id = `PreviewTitle-${Index}`;
+
+    Preview.id = `CardPreview-${Index}`;
+    Preview.hidden = true;
+    Preview.setAttribute("role", "region");
+    Preview.setAttribute("aria-labelledby", Title.id);
+    Info.appendChild(Title);
+    Details.appendChild(Info);
+
+    if (Extra.Description) {
+        Info.appendChild(CreateElement("p", "", Extra.Description));
+    }
+
+    if (Extra.Areas?.length) {
+        const Areas = CreateElement("ul", "CardAreas");
+        Areas.setAttribute("aria-label", "Áreas de atuação");
+        for (const Area of Extra.Areas) {
+            Areas.appendChild(CreateElement("li", "", Area));
+        }
+        Info.appendChild(Areas);
+    }
+
+    const Channels = CreateElement("div", "CardChannels");
+    for (const Contact of Extra.Contacts ?? []) {
+        if (/^(https?:\/\/|mailto:)/i.test(Contact.URL)) {
+            Channels.appendChild(CreateChannel(Contact, Extra.Name));
+        }
+    }
+    if (Channels.childElementCount) Details.appendChild(Channels);
+
+    Preview.appendChild(Details);
+    return Preview;
+}
+
+// Abertura e fechamento //
+
+let OpenCard = null;
+
+function SetExpanded(Button, Preview, Expand, Animate = true) {
+    Button.setAttribute("aria-expanded", String(Expand));
+
+    // Animação anterior //
+
+    const StartHeight = Preview.offsetHeight;
+    for (const Animation of Preview.getAnimations()) Animation.cancel();
+
+    Preview.hidden = false;
+    Preview.inert = !Expand;
+    const EndHeight = Expand ? Preview.scrollHeight : 0;
+
+    function Finish() {
+        Preview.hidden = !Expand;
+        if (Expand && Preview.isConnected) {
+            Preview.scrollIntoView({ block: "nearest" });
+        }
+    }
+
+    if (!Animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        Finish();
+        return;
+    }
+
+    // Animação da prévia //
+
+    const Gap = getComputedStyle(Preview.closest(".Cards")).rowGap;
+    const Motion = Preview.animate([
+        { height: StartHeight + "px", marginTop: StartHeight ? "0px" : "-" + Gap },
+        { height: EndHeight + "px", marginTop: Expand ? "0px" : "-" + Gap }
+    ], { duration: 190, easing: "ease-out", fill: "both" });
+
+    Motion.onfinish = function() {
+        Motion.cancel();
+        Finish();
+    };
+}
+
+// Seleção do card //
+
+function ToggleCard(Button, Preview) {
+    const SameCard = OpenCard?.Button === Button;
+
+    if (OpenCard) {
+        SetExpanded(OpenCard.Button, OpenCard.Preview, false, SameCard);
+        OpenCard = null;
+    }
+
+    if (!SameCard) {
+        OpenCard = { Button, Preview };
+        SetExpanded(Button, Preview, true);
+    }
+}
+
+// Card compacto //
+
+function CreateCard(Extra, Index) {
+    const Article = CreateElement("article", "ExtraCard CompactCard");
+    const Overview = CreateElement("h3", "CardOverview");
+    const Button = CreateElement("button", "CardHeader");
+    const Institute = CreateElement("span", "CardInstitute", (Extra.Institute ?? []).join(" · "));
+    const Chevron = CreateElement("span", "CardChevronRight", "›");
+    const Identity = CreateElement("span", "CardIdentity");
+    const Preview = CreatePreview(Extra, Index);
+
+    Button.type = "button";
+    Button.setAttribute("aria-expanded", "false");
+    Button.setAttribute("aria-controls", Preview.id);
+    Chevron.setAttribute("aria-hidden", "true");
+
+    Identity.appendChild(CreateElement("span", "CardTitle", Extra.Name));
+    if (Extra.Category) {
+        Identity.appendChild(CreateElement("span", "CardCategory", Extra.Category));
+    }
+
+    Button.append(CreateLogo(Extra), Institute, Chevron, Identity);
+    Overview.appendChild(Button);
+    Article.append(Overview, Preview);
+
+    // Clique e teclado //
+
+    Button.addEventListener("click", () => ToggleCard(Button, Preview));
+    Article.addEventListener("keydown", function(Event) {
+        if (Event.key === "Escape" && OpenCard?.Button === Button) {
+            ToggleCard(Button, Preview);
+            Button.focus();
+        }
+    });
+
+    return Article;
+}
+
+// Catálogo - Pesquisa e filtros //
+
+export function RenderCards(Filters) {
     const TotalFound = document.querySelector(".SearchVariable");
     const Catalog = document.querySelector(".Cards");
+    OpenCard = null;
     Catalog.replaceChildren();
     let Found = 0;
+
     for (const Test of Extras) {
         const TestName = NormalizeText(Test.Name);
         const MatchesSearch = TestName.includes(Filters.Search);
         const MatchesCategory = Filters.Category === "" || Test.CategoryFilter === Filters.Category;
-        const MatchesInstitute = Filters.Institute === "" || Test.Institute.includes(Filters.Institute);
+        const MatchesInstitute = Filters.Institute === "" || (Test.Institute ?? []).includes(Filters.Institute);
+
         if (MatchesSearch && MatchesCategory && MatchesInstitute) {
-            CreateCard(Test);
+            Catalog.appendChild(CreateCard(Test, Found));
             Found++;
         }
     }
+
+    TotalFound.setAttribute("aria-live", "polite");
     if (Found === 1) {
-        TotalFound.textContent = `${Found} Extra encontrada`;
+        TotalFound.textContent = "1 Extra encontrada";
     } else {
         TotalFound.textContent = `${Found} Extras encontradas`;
     }
 }
-
-
-

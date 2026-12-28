@@ -20,7 +20,97 @@
             <a href="#Inicio">Início</a>
             <a href="#Catalogo" class="Active">Explorar</a>
             <a aria-disabled="true">Sobre</a>
-            <img class="SettingsIcon" src="../Images/Icons/settings.svg" alt="Configurações">
+
+            <!-- Cabeçalho - Configurações -->
+
+            <button type="button" class="SettingsButton"
+                    aria-label="Configurações"
+                    aria-expanded="false"
+                    aria-controls="SettingsPopUp">
+
+                <img class="SettingsIcon" src="../Images/Icons/settings.svg" alt="">
+
+            </button>
+
+            <!-- Configurações - Pop Up -->
+
+            <form class="SettingsPopUp" id="SettingsPopUp" hidden="Hidden">
+
+                <div class="SettingsHeader">
+                    <h2>Configurações</h2>
+
+                    <button type="button" class="CloseSettings"
+                            aria-label="Fechar configurações">
+                        <img src="../Images/Icons/x.svg" alt="">
+                    </button>
+                </div>
+
+                <!-- Configurações - Visualização -->
+
+                <fieldset>
+                    <legend>Visualização</legend>
+
+                    <div class="SettingsOptions">
+
+                        <label>
+                            <input type="radio" name="View" value="Grid" checked>
+                            <img src="../Images/Icons/layout-grid.svg" alt="">
+                            Grade
+                        </label>
+
+                        <label>
+                            <input type="radio" name="View" value="List">
+                            <img src="../Images/Icons/list.svg" alt="">
+                            Lista
+                        </label>
+
+                    </div>
+                </fieldset>
+
+                <!-- Configurações - Tema -->
+
+                <fieldset>
+                    <legend>Tema</legend>
+
+                    <div class="SettingsOptions ThemeOptions">
+
+                        <label>
+                            <input type="radio" name="Theme" value="Light">
+                            <img src="../Images/Icons/sun.svg" alt="">
+                            Claro
+                        </label>
+
+                        <label>
+                            <input type="radio" name="Theme" value="Dark">
+                            <img src="../Images/Icons/moon.svg" alt="">
+                            Escuro
+                        </label>
+
+                        <label>
+                            <input type="radio" name="Theme" value="Auto" checked>
+                            <img src="../Images/Icons/monitor.svg" alt="">
+                            Automático
+                        </label>
+
+                    </div>
+                </fieldset>
+
+                <!-- Configurações - Idioma -->
+
+                <label for="Language">Idioma</label>
+
+                <select id="Language" disabled>
+                    <option value="pt-BR">Português (BR)</option>
+                    <option value="en">English</option>
+                </select>
+
+                <!-- Configurações - Restaurar -->
+
+                <button type="button" class="ResetSettings">
+                    Restaurar padrão
+                </button>
+
+            </form>
         </nav>
     </header>
 
@@ -32,9 +122,63 @@
 
             <div class="Filter">
                 <h2>Filtros</h2>
+                <button type="button" class="FilterButton" 
+                    aria-label="Filtros adicionais"
+                    aria-expanded="false"
+                    aria-controls="FiltersPopUp">
                 <img 
                     src="../Images/Icons/sliders-horizontal.svg"
                      alt="">
+                </button>
+
+                <!-- Filtros - Pop Up -->
+
+                <div class="FiltersPopUp" id="FiltersPopUp" hidden="NotVisible">
+                    <section class="FilterHeader">
+                        <h4>Área de Interesse</h4>
+                        <button type="button" class="CloseFilters" aria-label="Fechar filtros">
+                            <img src="../Images/Icons/x.svg" alt="">
+                        </button>
+                    </section>
+                    <fieldset>
+                        <label>
+                            <input type="checkbox" value="Arte">
+                            Artes e Comunicação
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Exatas">
+                            Ciências Exatas e Naturais
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Economia">
+                            Economia e Negócios
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Educação">
+                            Educação
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Engenharia">
+                            Engenharia e Tecnologia
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Esportes">
+                            Esportes
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Saúde">
+                            Saúde
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Sociedade">
+                            Sociedade e Inclusão
+                        </label>
+                    </fieldset>
+                    <section class="FilterActions">
+                        <button type="button" class="ClearFilters">Limpar</button>
+                        <button type="button" class="ViewResults"></button>
+                    </section>
+                </div>
             </div>
 
             <!-- Categorias -->
@@ -80,7 +224,7 @@
 
                     <li class="Expression">
                         <button type="button" value="Expressão">
-                            Expressão
+                            Cultura
                             <img src="../Images/Icons/palette.svg" alt="">
                         </button>
                     </li>
@@ -151,11 +295,23 @@
 
             </div>
 
+            <!-- Variaveis da Barra de Pesquisa -->
+
+            <div class="ActiveInterestTags" hidden="TrulyHidden"></div>
+
             <div class="SearchVariable"></div>
 
             <!-- Lista de cards - Absurdamente Longa (Assuste-se) -->
 
             <div class="Cards"></div>
+
+            <!-- Caso não tenha nada -->
+
+            <div class="NoResults" hidden="NotSeem">
+                <img src="../Images/Icons/search-x.svg" alt="">
+                <h4>Nenhum resultado encontrado</h4>
+                <p>Experimente outros termos ou filtros.</p>
+            </div>
 
         </section>
 

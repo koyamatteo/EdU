@@ -148,26 +148,38 @@ let OpenPreview = null;
 let OpenButton = null;
 
 function ToggleCard(Button, Preview) {
-    // Fechar a prévia
+    // Fechar a prévia //
 
     if (OpenPreview) {
         OpenPreview.hidden = true;
         OpenButton.setAttribute("aria-expanded", "false");
     }
 
-    // Manter fechado
+    // Manter fechado //
 
     if (OpenPreview === Preview) {
         OpenPreview = null;
         OpenButton = null;
     } else {
-        // Abrir o Outro
+        // Abrir o Outro //
 
         Preview.hidden = false;
         Button.setAttribute("aria-expanded", "true");
 
         OpenPreview = Preview;
         OpenButton = Button;
+    }
+}
+
+// Cards - Fechamento da Prévia
+
+export function CloseCardPreview() {
+    if (OpenPreview) {
+        OpenPreview.hidden = true;
+        OpenButton.setAttribute("aria-expanded", "false");
+
+        OpenPreview = null;
+        OpenButton = null;
     }
 }
 
@@ -210,7 +222,31 @@ function CreateCard(Extra, Index) {
     return Article;
 }
 
-// Catálogo - Pesquisa e filtros //
+// Catálogo - Correspondência de Filtros //
+
+export function GetMatchingExtras(Filters) {
+
+    return Extras.filter(Test => {
+
+        const TestName = NormalizeText(Test.Name);
+
+        const MatchesSearch = TestName.includes(Filters.Search);
+
+        const MatchesCategory = Filters.Category === "" ||
+            Test.CategoryFilter === Filters.Category;
+
+        const MatchesInstitute = Filters.Institute === "" ||
+            Test.Institute.includes(Filters.Institute);
+
+        const MatchesInterest = Filters.Interests.length === 0 ||
+            Filters.Interests.some(Interest => Test.Interests.includes(Interest));
+
+        return MatchesSearch && MatchesCategory &&
+            MatchesInstitute && MatchesInterest;
+    });
+}
+
+// Catálogo - Pesquisa e Filtros //
 
 export function RenderCards(Filters) {
     const TotalFound = document.querySelector(".SearchVariable");
@@ -220,25 +256,25 @@ export function RenderCards(Filters) {
     OpenButton = null;
     Catalog.replaceChildren();
 
-    let Found = 0;
+    let c = 0;
 
-    for (const Test of Extras) {
-        const TestName = NormalizeText(Test.Name);
-        const MatchesSearch = TestName.includes(Filters.Search);
-        const MatchesCategory = Filters.Category === "" || Test.CategoryFilter === Filters.Category;
-        const MatchesInstitute = Filters.Institute === "" || Test.Institute.includes(Filters.Institute);
-
-        if (MatchesSearch && MatchesCategory && MatchesInstitute) {
-            Catalog.appendChild(CreateCard(Test, Found));
-            Found++;
-        }
+    for (const Test of GetMatchingExtras(Filters)) {
+        Catalog.appendChild(CreateCard(Test, c));
+        c++;
     }
 
     TotalFound.setAttribute("aria-live", "polite");
 
-    if (Found === 1) {
+    const NoResults = document.querySelector(".NoResults");
+
+    if (c === 1) {
         TotalFound.textContent = "1 Extra encontrada";
+        NoResults.hidden = true;
+    } else if (c === 0) {
+        TotalFound.textContent = c + " Extras encontradas";
+        NoResults.hidden = false;
     } else {
-        TotalFound.textContent = Found + " Extras encontradas";
+        TotalFound.textContent = c + " Extras encontradas";
+        NoResults.hidden = true;
     }
 }

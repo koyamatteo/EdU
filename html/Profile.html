@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil da Extra · EdU</title>
+    <link rel="stylesheet" href="../Styles/Profile.css">
+    <script type="module" src="../Js/profile_creation.js"></script>
+    <script type="module" src="../Js/Profile_features.js"></script>
+</head>
+
+<body id="Inicio" data-index="true">
+    <a class="Skip" href="#Perfil">Ir para o perfil</a>
+
+    <!-- Cabeçalho - Navegação -->
+    <header class="SiteHeader">
+        <div class="Wrap HeaderContent">
+            <a class="Wordmark" href="./Explore.html#Inicio" aria-label="EdU, início">EdU</a>
+            <nav class="SiteNav" aria-label="Navegação principal">
+                <a href="./Explore.html#Inicio">Início</a>
+                <a href="./Explore.html#Catalogo" aria-current="true">Explorar</a>
+                <button id="AboutButton" type="button">Sobre</button>
+
+                <!-- Cabeçalho - Configurações -->
+
+                <button type="button" class="SettingsButton" aria-label="Configurações"
+                        aria-expanded="false" aria-controls="SettingsPopUp">
+                    <img class="SettingsIcon" src="../Images/Icons/settings.svg" alt="">
+                </button>
+            </nav>
+
+            <form class="SettingsPopUp" id="SettingsPopUp" aria-label="Configurações do perfil" hidden>
+                <div class="SettingsHeader">
+                    <h2>Configurações</h2>
+                    <button class="CloseSettings" type="button" aria-label="Fechar configurações">
+                        <img src="../Images/Icons/x.svg" alt="">
+                    </button>
+                </div>
+
+                <!-- Configurações - Tamanho do texto -->
+
+                <fieldset>
+                    <legend>Tamanho do texto</legend>
+                    <div class="SettingsOptions">
+                        <label>
+                            <input type="radio" name="TextSize" value="Default" checked>
+                            <span aria-hidden="true">A</span> Padrão
+                        </label>
+                        <label>
+                            <input type="radio" name="TextSize" value="Large">
+                            <span aria-hidden="true">A</span> Ampliado
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Configurações - Tema -->
+
+                <fieldset>
+                    <legend>Tema</legend>
+                    <div class="SettingsOptions ThemeOptions">
+                        <label>
+                            <input type="radio" name="Theme" value="Light">
+                            <img src="../Images/Icons/sun.svg" alt="">
+                            Claro
+                        </label>
+                        <label>
+                            <input type="radio" name="Theme" value="Dark">
+                            <img src="../Images/Icons/moon.svg" alt="">
+                            Escuro
+                        </label>
+                        <label>
+                            <input type="radio" name="Theme" value="Auto" checked>
+                            <img src="../Images/Icons/monitor.svg" alt="">
+                            Automático
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Configurações - Idioma -->
+
+                <label for="Language">Idioma</label>
+                <select id="Language" disabled>
+                    <option>Português (BR)</option>
+                    <option>English</option>
+                </select>
+
+                <button class="ResetSettings" type="button">Restaurar padrão</button>
+            </form>
+        </div>
+    </header>
+    <main class="Wrap" id="Perfil" tabindex="-1">
+        <!-- Perfil - Ações -->
+        <div class="Tools">
+            <a href="./Explore.html#Catalogo" id="Back"><img class="Icon" src="../Images/Icons/arrow-left.svg" alt=""> Voltar ao catálogo</a>
+            <div id="Actions" hidden>
+                <button id="Save" type="button" aria-pressed="false"><img class="Icon" src="../Images/Icons/bookmark.svg" alt=""> <span>Salvar</span></button>
+                <button id="Copy" type="button"><img class="Icon" src="../Images/Icons/link-2.svg" alt=""> <span>Copiar link</span></button>
+            </div>
+        </div>
+        <p class="Notice" id="Notice" role="status"></p>
+        <!-- Perfil - Endereço inválido -->
+        <section id="Missing" hidden>
+            <h1>Extra não encontrada</h1>
+            <p>Confira o endereço ou procure a organização no catálogo.</p>
+            <a class="Primary" href="./Explore.html#Catalogo">Explorar Extras <img class="Icon" src="../Images/Icons/arrow-right.svg" alt=""></a>
+        </section>
+        <noscript>Ative o JavaScript para consultar o perfil.</noscript>
+        <div id="Loading">Carregando perfil… Se esta mensagem persistir, abra a pasta do projeto com o Live Server e confira o caminho de Js/extras.js.</div>
+
+        <!-- Perfil - Identidade -->
+        <article id="Profile" hidden aria-labelledby="Name">
+            <div class="Hero" id="Hero">
+                <div class="Logo" id="Logo" aria-hidden="true"></div>
+                <div>
+                    <h1 id="Name"></h1>
+                    <p id="Category"></p>
+                    <div class="Meta">
+                        <span id="Institute" hidden><img class="Icon" src="../Images/Icons/landmark.svg" alt=""> <span></span></span>
+                        <span id="Group" hidden></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ProfileLayout">
+                <!-- Perfil - Índice lateral -->
+                <nav id="Index" aria-label="Nesta página" hidden>
+                    <strong>Nesta página</strong>
+                </nav>
+                <div class="ProfileBody">
+                    <!-- Perfil - Resumo e tags -->
+                    <section id="Resumo" class="Summary" aria-label="Sobre a Extra">
+                        <p id="Description" hidden></p>
+                        <p id="Members" hidden></p>
+                        <div id="SimpleAreas" hidden>
+                            <h2>Áreas de atuação</h2>
+                            <ul id="Tags"></ul>
+                        </div>
+                    </section>
+
+                    <!-- Perfil - Participação e rotina -->
+                    <section class="Join" id="Participar" hidden>
+                        <div>
+                            <h2>Como participar</h2>
+                            <p id="Instructions"></p>
+                        </div>
+                        <a id="JoinLink" class="Primary" hidden><span></span> <img class="Icon" src="../Images/Icons/arrow-up-right.svg" alt=""></a>
+                    </section>
+                    <dl id="Routine" aria-label="Rotina e requisitos" hidden></dl>
+
+                    <!-- Perfil - Áreas e funções -->
+                    <section class="Section" id="Funcoes" hidden>
+                        <h2>Áreas e funções</h2>
+                        <div id="Roles"></div>
+                    </section>
+
+                    <!-- Perfil - Agenda e informações complementares -->
+                    <div class="Related">
+                        <section id="Agenda" class="Section" hidden>
+                            <h2>Agenda</h2>
+                            <div id="Events"></div>
+                        </section>
+                        <section id="Projeto" class="Section" hidden>
+                            <h2>Conheça o projeto</h2>
+                            <div id="More"></div>
+                        </section>
+                    </div>
+
+                    <!-- Perfil - Contatos -->
+                    <section class="Section" id="Contatos" hidden>
+                        <h2>Contatos</h2>
+                        <div id="Links"></div>
+                    </section>
+                </div>
+            </div>
+            <!-- Perfil - Verificação e correção -->
+            <footer>
+                <span id="Verified" hidden><img class="Icon" src="../Images/Icons/circle-check.svg" alt=""> <span></span></span>
+                <a id="Correction" hidden><img class="Icon" src="../Images/Icons/pencil-line.svg" alt=""> Sugerir correção</a>
+                <a class="Top" href="#Inicio"><img class="Icon" src="../Images/Icons/arrow-up.svg" alt=""> Voltar ao topo</a>
+            </footer>
+        </article>
+    </main>
+
+    <dialog id="About" aria-labelledby="AboutTitle">
+        <h2 id="AboutTitle">Extras da Unicamp</h2>
+        <p>O EdU é um catálogo independente de iniciativas estudantis. Consulte os canais de cada organização para confirmar horários e formas de ingresso.</p>
+        <form method="dialog"><button class="Primary">Fechar</button></form>
+    </dialog>
+</body>
+</html>

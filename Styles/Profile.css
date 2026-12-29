@@ -1,0 +1,1495 @@
+/* Fontes locais */
+@font-face {
+    font-family: Inter;
+    src: url("../Fonts/Inter_400Regular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url("../Fonts/Inter_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Manrope;
+    src: url("../Fonts/Manrope_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* Configs - Cores e fontes */
+
+:root {
+    --HeaderBackground: #353c3a;
+    --HeaderText: #fff;
+    --ProfileBackground: #fbfcfa;
+    --ProfileText: #19211e;
+    --SecondaryText: #536159;
+    --Divider: #d9dfda;
+    --Accent: #20563f;
+    --HeadingGreen: #1e513c;
+    --TagBackground: #def0e5;
+    --JoinBackground: #e1f1e7;
+    --JoinTitle: #153f30;
+    --JoinText: #25523e;
+    --JoinButton: #1d583e;
+    --JoinButtonText: #fff;
+    --GreenIcon: brightness(0) saturate(100%) invert(26%) sepia(22%) saturate(1210%) hue-rotate(100deg)
+        brightness(92%);
+    --SiteFont: Inter, system-ui, sans-serif;
+    --TitleFont: Manrope, system-ui, sans-serif;
+    scroll-padding-top: 24px;
+}
+
+/* Configs - Perfil e configurações */
+
+:root {
+    --PanelBackground: #fff;
+    --NeutralBackground: #f0f1f1;
+    --NeutralText: #353c3a;
+    --NeutralIcon: brightness(0) invert(24%);
+    --DescriptionText: #344239;
+    --JoinBorder: #b9d8c6;
+    --DetailsBackground: #eef7f1;
+    --DetailsBorder: #609e7e;
+    --DetailText: #35443b;
+    --ProjectDetails: #f7f8f8;
+    --ProjectBorder: #bfc4c2;
+    --AgendaBackground: #edf6f0;
+    --AgendaBorder: #cfe5d7;
+    --AgendaDivider: #c8dfd0;
+    --SelectedRole: #14613e;
+    --BadgeBackground: #1d583e;
+    --FocusColor: #008478;
+    --SettingsButtonBackground: #ffffff21;
+    --FilterActiveBackground: #dce5df;
+    --FilterActiveText: #203d31;
+    --FilterHoverBackground: #e3e8e3;
+    --PopUpShadow: 0 12px 36px #0f231e24;
+    --CornerRadius: 5px;
+    --BoldWeight: 700;
+    --SemiBoldWeight: 700;
+}
+
+/* Configs - Tema escuro */
+
+:root.Dark {
+    color-scheme: dark;
+    --HeaderBackground: #151716;
+    --ProfileBackground: #1c1e1d;
+    --ProfileText: #ebeEec;
+    --SecondaryText: #b3bcb7;
+    --Divider: #414744;
+    --Accent: #a2ddbd;
+    --HeadingGreen: #b2dfc4;
+    --TagBackground: #2e4237;
+    --JoinBackground: #233d30;
+    --JoinTitle: #e5f7ed;
+    --JoinText: #c5e7d3;
+    --JoinButton: #a3ddba;
+    --JoinButtonText: #123021;
+    --JoinBorder: #406550;
+    --GreenIcon: brightness(0) saturate(100%) invert(90%) sepia(22%) saturate(460%) hue-rotate(82deg);
+    --PanelBackground: #292d2b;
+    --NeutralBackground: #393e3b;
+    --NeutralText: #e2e6e4;
+    --NeutralIcon: brightness(0) invert(88%);
+    --DescriptionText: #d2dcd6;
+    --DetailsBackground: #27382f;
+    --DetailsBorder: #689d7b;
+    --DetailText: #dce6e0;
+    --ProjectDetails: #222624;
+    --ProjectBorder: #555d59;
+    --AgendaBackground: #22352b;
+    --AgendaBorder: #3d5a49;
+    --AgendaDivider: #3e5949;
+    --SelectedRole: #b9f1cb;
+    --BadgeBackground: #376849;
+    --FocusColor: #a4e4c7;
+    --FilterActiveBackground: #344e40;
+    --FilterActiveText: #d8f7e4;
+    --FilterHoverBackground: #343b37;
+    --PopUpShadow: 0 12px 38px #0006;
+}
+
+/* Configs - Leitura ampliada */
+
+:root.LargeText {
+    font-size: 118.75%;
+}
+
+/* Configurações gerais - Página */
+* {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
+}
+
+body {
+    font: 1rem/1.58 var(--SiteFont);
+    background: var(--ProfileBackground);
+    color: var(--ProfileText);
+    overflow-wrap: anywhere;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.Wrap {
+    width: min(1136px, 90%);
+    margin-inline: auto;
+}
+
+a,
+button {
+    font: inherit;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+
+a:hover,
+button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--FocusColor);
+    outline-offset: 5px;
+}
+
+.SiteHeader :focus-visible {
+    outline-color: #80cbad;
+}
+
+.Skip {
+    position: absolute;
+    left: 10px;
+    top: -70px;
+    background: var(--PanelBackground);
+    padding: 10px;
+    z-index: 1;
+}
+
+.Skip:focus {
+    top: 10px;
+}
+
+.Icon {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    filter: var(--GreenIcon);
+}
+
+.Primary .Icon {
+    filter: brightness(0) invert(1);
+}
+
+h1,
+h2 {
+    font-family: var(--TitleFont);
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2rem, 3.25vw, 2.8rem);
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(1.45rem, 2vw, 1.75rem);
+}
+
+.HeaderContent,
+.HeaderContent .SiteNav,
+.Tools,
+#Actions,
+.Tools a,
+.Tools button,
+.Hero,
+.Meta,
+#Institute,
+.Join,
+.Primary,
+.External,
+footer,
+footer > *,
+#Links {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Cabeçalho */
+.SiteHeader {
+    background: var(--HeaderBackground);
+    color: var(--HeaderText);
+}
+
+.HeaderContent {
+    min-height: 60px;
+    justify-content: space-between;
+}
+
+.Wordmark {
+    font: 700 27px var(--TitleFont);
+    letter-spacing: -1px;
+}
+
+.HeaderContent .SiteNav {
+    gap: clamp(12px, 1.3vw, 20px);
+    font-size: 14px;
+}
+
+.HeaderContent .SiteNav > * {
+    padding: 10px 0;
+}
+
+.HeaderContent [aria-current] {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 7px;
+    text-decoration-thickness: 2px;
+}
+
+/* Cabeçalho - Botões de configurações */
+
+.SettingsButton, .CloseSettings {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: var(--CornerRadius);
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.SettingsButton:hover,
+.SettingsButton[aria-expanded="true"] {
+    background-color: var(--SettingsButtonBackground);
+}
+
+.SettingsButton:focus-visible {
+    outline-color: #fff;
+}
+
+/* Configurações (Pop Up) - Estrutura */
+
+.SettingsPopUp[hidden] {
+    display: none;
+}
+
+.SettingsPopUp {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: min(310px, 90vw);
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    padding: 0 16px;
+    background-color: var(--PanelBackground);
+    border: 1px solid var(--Divider);
+    border-radius: 8px;
+    box-shadow: var(--PopUpShadow);
+    color: var(--ProfileText);
+    font-size: 13px;
+}
+
+/* Configurações (Pop Up) - Cabeçalho */
+
+.SettingsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--Divider);
+}
+
+.SettingsHeader h2 {
+    margin: 0;
+    font-family: var(--TitleFont);
+    font-size: 16px;
+    font-weight: var(--BoldWeight);
+}
+
+.CloseSettings img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+.CloseSettings:hover {
+    background-color: var(--FilterHoverBackground);
+}
+
+/* Configurações (Pop Up) - Seções */
+
+.SettingsPopUp fieldset {
+    min-width: 0;
+    border: none;
+    border-bottom: 1px solid var(--Divider);
+    margin: 14px 0;
+    padding: 0 0 14px;
+}
+
+.SettingsPopUp legend,
+.SettingsPopUp > label {
+    display: block;
+    padding: 0;
+    margin-bottom: 10px;
+    font-family: var(--TitleFont);
+    font-size: 14px;
+    font-weight: var(--BoldWeight);
+}
+
+/* Configurações (Pop Up) - Opções */
+
+.SettingsOptions {
+    display: flex;
+    gap: 8px;
+}
+
+.SettingsOptions label {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 4px;
+    border: 1px solid var(--Divider);
+    border-radius: 5px;
+    background-color: var(--PanelBackground);
+    color: var(--ProfileText);
+    cursor: pointer;
+}
+
+.SettingsOptions img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.8;
+}
+
+.SettingsOptions input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Configurações (Pop Up) - Interações */
+
+.SettingsOptions label:hover {
+    background-color: var(--FilterHoverBackground);
+}
+
+.SettingsOptions label:has(input:checked) {
+    background-color: var(--FilterActiveBackground);
+    border-color: var(--Accent);
+    color: var(--FilterActiveText);
+    font-weight: var(--SemiBoldWeight);
+}
+
+.SettingsOptions label:has(input:focus-visible) {
+    outline: 2px solid var(--Accent);
+    outline-offset: 2px;
+}
+
+/* Configurações (Pop Up) - Tema */
+
+.ThemeOptions label {
+    flex-direction: column;
+    gap: 6px;
+    min-height: 62px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.ThemeOptions img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Configurações (Pop Up) - Idioma */
+
+.SettingsPopUp select {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--Divider);
+    border-radius: var(--CornerRadius);
+    background-color: var(--PanelBackground);
+    color: var(--ProfileText);
+}
+
+.SettingsPopUp select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Configurações (Pop Up) - Restaurar */
+
+.ResetSettings {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px 0;
+    border: none;
+    border-top: 1px solid var(--Divider);
+    background-color: transparent;
+    color: var(--Accent);
+    font-weight: var(--SemiBoldWeight);
+    text-align: left;
+    cursor: pointer;
+}
+
+.ResetSettings:hover {
+    text-decoration: underline;
+}
+
+/* Configurações (Pop Up) - Telas estreitas */
+
+@media (max-width: 350px) {
+    .SettingsPopUp {
+        padding: 0 10px;
+    }
+
+    .ThemeOptions {
+        gap: 4px;
+    }
+
+    .ThemeOptions label {
+        font-size: 11px;
+    }
+}
+
+/* Configurações - Cabeçalho e opções de leitura */
+
+.HeaderContent {
+    position: relative;
+    z-index: 10;
+}
+
+.HeaderContent .SettingsButton {
+    padding: 0;
+}
+
+.SettingsIcon {
+    width: 21px;
+    filter: brightness(0) invert(1);
+}
+
+.SettingsPopUp img {
+    filter: var(--NeutralIcon);
+}
+
+.SettingsOptions span {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.SettingsOptions label:last-child span {
+    font-size: 19px;
+}
+
+.SettingsOptions label:has(input:checked) {
+    box-shadow: inset 0 0 0 1px var(--Accent);
+}
+
+.SettingsPopUp :focus-visible {
+    outline-color: var(--FocusColor);
+}
+
+.SettingsPopUp .SettingsOptions input:focus-visible {
+    outline: none;
+}
+
+.SettingsPopUp select {
+    font: inherit;
+}
+
+.SettingsButton:hover, .CloseSettings:hover {
+    text-decoration: none;
+}
+
+@media (max-width: 420px) {
+    .HeaderContent .SiteNav {
+        gap: clamp(7px, 2.6vw, 11px);
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .HeaderContent .SiteNav {
+        gap: 7px;
+    }
+    .HeaderContent .Wordmark {
+        font-size: 21px;
+    }
+}
+
+/* Perfil - Tema escuro e contraste das imagens */
+
+dialog {
+    background: var(--PanelBackground);
+    box-sizing: border-box;
+}
+
+.Dark #JoinLink .Icon {
+    filter: brightness(0) invert(14%);
+}
+
+.Dark .Logo:has(img) {
+    background: #fff;
+    padding: 6px;
+}
+
+@media (min-width: 641px) {
+    .Dark .Hero:has(.Cover)::before {
+        background: linear-gradient(90deg, #1f2923 0%, #1f2923f5 45%, #1f292326 80%);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1040px) {
+    .Dark .Hero:has(.Cover)::before {
+        background: linear-gradient(90deg, #1f2923 0%, #1f2923f0 64%, transparent 98%);
+    }
+}
+
+/* Perfil - Ações */
+
+.Tools {
+    justify-content: space-between;
+    min-height: 66px;
+    color: var(--SecondaryText);
+    font-size: 14px;
+}
+
+#Actions {
+    gap: 26px;
+}
+
+.Tools a,
+.Tools button {
+    padding-block: 9px;
+}
+
+.Tools .Icon {
+    width: 17px;
+}
+
+#Save[aria-pressed="true"] {
+    color: var(--Accent);
+    font-weight: bold;
+}
+
+.Notice:not(:empty) {
+    color: var(--Accent);
+    margin-bottom: 10px;
+    text-align: right;
+    font-size: 14px;
+}
+
+#Missing {
+    padding: 60px 0;
+}
+
+#Missing p,
+dialog p {
+    margin: 15px 0 22px;
+}
+
+#Missing .Primary,
+dialog .Primary {
+    background: var(--HeaderBackground);
+    color: white;
+    width: fit-content;
+}
+
+dialog {
+    padding: 30px;
+    border: 0;
+    border-radius: 14px;
+    max-width: min(90%, 465px);
+    color: var(--ProfileText);
+}
+
+dialog::backdrop {
+    background: #19271f99;
+}
+
+/* Perfil - Identidade e banner */
+.Hero {
+    position: relative;
+    isolation: isolate;
+    gap: 25px;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid var(--Divider);
+}
+
+.Hero:has(.Cover) {
+    padding: 34px;
+    min-height: 223px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: none;
+    background: #f9f6ed;
+}
+
+.Cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.Hero:has(.Cover)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #fbf9f1 0%, #fbf9f1ee 38%, transparent 66%);
+}
+
+.Hero:has(.Cover) > div:last-child {
+    max-width: calc(58% - 135px);
+}
+
+.Logo {
+    width: 106px;
+    aspect-ratio: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--Accent);
+    font: 700 36px var(--TitleFont);
+    background: var(--TagBackground);
+    border-radius: 16px;
+}
+
+.Logo:has(img) {
+    background: transparent;
+}
+
+.Cover + .Logo {
+    padding: 9px;
+    background: white;
+}
+
+.LogoImage {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.LogoImage + span {
+    display: none;
+}
+
+#Category:not(:empty) {
+    font-size: 1.1875rem;
+    margin-top: 4px;
+    color: var(--DescriptionText);
+}
+
+.Meta {
+    flex-wrap: wrap;
+    color: var(--SecondaryText);
+    font-size: 0.875rem;
+    gap: 7px 12px;
+}
+
+.Meta:has(> span:not([hidden])) {
+    margin-top: 9px;
+}
+
+#Institute:not([hidden]) + #Group::before {
+    content: "·";
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+/* Perfil - Resumo e tags */
+.ProfileLayout {
+    margin-top: 30px;
+}
+
+.ProfileBody {
+    min-width: 0;
+}
+
+.Summary {
+    margin-bottom: 26px;
+}
+
+#Description {
+    font-size: 1.0625rem;
+    max-width: 80ch;
+    line-height: 1.73;
+    color: var(--DescriptionText);
+}
+
+#Members {
+    margin-top: 12px;
+    color: var(--SecondaryText);
+    font-size: 0.875rem;
+}
+
+#SimpleAreas {
+    margin-top: 23px;
+}
+
+#SimpleAreas h2 {
+    font-size: 1.125rem;
+}
+
+#Tags {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+    margin-top: 10px;
+}
+
+#Tags li {
+    padding: 5px 12px;
+    border-radius: 5px;
+    color: var(--Accent);
+    background: var(--TagBackground);
+    font-size: 0.875rem;
+}
+
+/* Faixa de participação e dados comparáveis */
+.Join {
+    padding: 26px 30px;
+    gap: 26px;
+    justify-content: space-between;
+    background: var(--JoinBackground);
+    border: 1px solid var(--JoinBorder);
+    color: var(--JoinTitle);
+    border-radius: 10px;
+}
+
+.Join h2 {
+    font-size: 1.5625rem;
+}
+
+.Join p {
+    margin-top: 6px;
+    color: var(--JoinText);
+    font-size: 0.9375rem;
+    max-width: 64ch;
+}
+
+.Primary {
+    display: inline-flex;
+    min-height: 48px;
+    justify-content: center;
+    gap: 14px;
+    background: var(--JoinButton);
+    color: var(--JoinButtonText);
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-weight: bold;
+    font-size: 0.9375rem;
+}
+
+#JoinLink {
+    flex: none;
+    min-width: 208px;
+    max-width: 42%;
+}
+
+.Primary:hover {
+    text-decoration: none;
+    box-shadow: 0 0 0 3px #86b0989c;
+}
+
+#Routine {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    row-gap: 20px;
+}
+
+.Fact {
+    position: relative;
+    padding-inline: 56px 15px;
+}
+
+.Fact + .Fact {
+    border-left: 1px solid var(--Divider);
+}
+
+.Fact .Icon {
+    position: absolute;
+    top: 50%;
+    left: 19px;
+    transform: translateY(-50%);
+    width: 23px;
+    height: 23px;
+    color: var(--Accent);
+}
+
+.Fact dt {
+    color: var(--SecondaryText);
+    font-size: 0.8125rem;
+}
+
+.Fact dd {
+    font-size: 0.9375rem;
+    font-weight: bold;
+}
+
+/* Áreas, agenda e seções complementares */
+.Section {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--Divider);
+    min-width: 0;
+}
+
+#Agenda h2,
+#SimpleAreas h2 {
+    color: var(--HeadingGreen);
+}
+
+.Section h2 {
+    margin-bottom: 16px;
+}
+
+.Entry {
+    border-bottom: 1px solid var(--Divider);
+}
+
+.Row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 15px 0;
+    list-style: none;
+}
+
+summary {
+    cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:hover strong,
+details[open] strong {
+    color: var(--Accent);
+}
+
+.Badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    background: var(--TagBackground);
+    color: var(--Accent);
+    border-radius: 9px;
+}
+
+.Row > .Icon {
+    margin-left: auto;
+    color: var(--Accent);
+}
+
+details[open] > .Row > .Icon {
+    transform: rotate(180deg);
+}
+
+.Subtitle {
+    font-size: 0.9375rem;
+    color: var(--SecondaryText);
+}
+
+#Roles strong {
+    min-width: 145px;
+    flex: 0 0 20%;
+    font: 700 1.1875rem var(--TitleFont);
+    letter-spacing: -0.02em;
+}
+
+.Details {
+    background: var(--DetailsBackground);
+    border-left: 3px solid var(--DetailsBorder);
+    padding: 20px 23px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 0.9375rem;
+    color: var(--DetailText);
+}
+
+.Details p {
+    max-width: 75ch;
+    white-space: pre-line;
+}
+
+.Details p + * {
+    margin-top: 16px;
+}
+
+.RoleFacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 18px;
+}
+
+.RoleFacts dt {
+    font-weight: bold;
+    color: var(--SecondaryText);
+    font-size: 0.8125rem;
+}
+
+.RoleFacts dd {
+    margin-top: 3px;
+}
+
+.Related {
+    display: grid;
+    align-items: start;
+    column-gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.Related:has(#Agenda:not([hidden])):has(#Projeto:not([hidden])) {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+}
+
+/* A agenda e os projetos compartilham o mesmo alinhamento. */
+.Related .Section {
+    border-radius: 12px;
+    padding: 22px 23px 10px;
+    background: var(--PanelBackground);
+    border: 1px solid var(--Divider);
+}
+
+#Agenda {
+    background: var(--AgendaBackground);
+    border-color: var(--AgendaBorder);
+}
+
+.Related h2 {
+    font-size: 1.375rem;
+    margin-bottom: 8px;
+}
+
+#Agenda .Entry {
+    border-color: var(--AgendaDivider);
+}
+
+.Related .Entry:last-child {
+    border: 0;
+}
+
+.Related .Row {
+    gap: 9px;
+}
+
+.Related .Row strong {
+    font-size: 0.9375rem;
+}
+
+.Related .Details {
+    background: var(--PanelBackground);
+    padding: 14px;
+}
+
+#Projeto,
+#Contatos,
+footer {
+    --Accent: var(--NeutralText);
+    --GreenIcon: var(--NeutralIcon);
+}
+
+#Projeto .Badge {
+    background: var(--NeutralBackground);
+}
+
+#Projeto .Details {
+    background: var(--ProjectDetails);
+    border-left-color: var(--ProjectBorder);
+}
+
+#Events .Badge,
+#Roles details[open] .Badge {
+    background: var(--BadgeBackground);
+}
+
+#Events .Badge .Icon,
+#Roles details[open] .Badge .Icon {
+    filter: brightness(0) invert(1);
+}
+
+#Events .Row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 3px 13px;
+}
+
+#Events .Badge,
+#Events .Row > .Icon {
+    grid-row: 1/3;
+}
+
+#Events .Row > .Icon {
+    grid-column: 3;
+}
+
+#Events .Subtitle {
+    grid-column: 2;
+    font-size: 0.875rem;
+}
+
+#More .Badge {
+    width: 32px;
+    height: 32px;
+}
+
+#More .Row {
+    padding-block: 18px;
+}
+
+.External {
+    display: inline-flex;
+    gap: 9px;
+    font-size: 0.9375rem;
+    color: var(--Accent);
+    font-weight: bold;
+}
+
+.External .Icon:last-child {
+    width: 15px;
+}
+
+#Links a {
+    background: var(--PanelBackground);
+    border: 1px solid var(--Divider);
+    border-radius: 7px;
+    padding: 10px 14px;
+}
+
+#Links a:hover {
+    background: var(--NeutralBackground);
+}
+
+#Links {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+footer {
+    margin-top: 44px;
+    padding: 22px 0 35px;
+    gap: 22px;
+    border-top: 1px solid var(--Divider);
+    color: var(--SecondaryText);
+    font-size: 0.8125rem;
+    flex-wrap: wrap;
+}
+
+.Top {
+    margin-left: auto;
+}
+
+#Verified {
+    color: var(--SecondaryText);
+}
+
+#Correction,
+.Top {
+    color: var(--Accent);
+}
+
+#Roles .Entry[open] .Row strong,
+#Roles summary:hover strong {
+    color: var(--SelectedRole);
+}
+
+.RoleFacts dt {
+    color: var(--Accent);
+}
+
+/* Índice lateral em telas largas */
+#Index {
+    display: none;
+}
+
+@media (min-width: 1041px) {
+    .ProfileLayout:has(#Index:not([hidden])) {
+        display: grid;
+        grid-template-columns: 211px minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+    }
+    #Index:not([hidden]) {
+        position: sticky;
+        top: 24px;
+        display: grid;
+        gap: 1px;
+        max-height: calc(100vh - 48px);
+        overflow: auto;
+        padding: 15px 11px;
+        border-radius: 9px;
+        background: var(--HeaderBackground);
+        color: white;
+        font-size: 0.875rem;
+    }
+    #Index strong {
+        padding: 4px 10px 12px;
+        border-bottom: 1px solid #ffffff36;
+        margin-bottom: 6px;
+    }
+    #Index a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 10px;
+        border-radius: 5px;
+        color: #f0f4f1;
+    }
+    #Index a .Icon {
+        width: 17px;
+        height: 17px;
+        filter: brightness(0) invert(1);
+        opacity: 0.88;
+    }
+    #Index a[aria-current] {
+        background: #52665c;
+        color: white;
+    }
+    #Index a:hover,
+    #Index a:focus-visible {
+        background: #ffffff19;
+        text-decoration: none;
+        outline-color: #9ad0b1;
+    }
+}
+
+@media (min-width: 1041px) and (max-width: 1200px) {
+    .ProfileLayout:has(#Index:not([hidden])) .Related {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ProfileLayout:has(#Index:not([hidden])) #Routine {
+        grid-template-columns: 1fr 1fr;
+    }
+    .ProfileLayout:has(#Index:not([hidden])) .Fact:nth-child(odd) {
+        border: 0;
+    }
+}
+
+@media (min-width: 1201px) {
+    .ProfileLayout:has(#Index:not([hidden])) #Routine:has(.Fact:nth-child(4)) {
+        grid-template-columns: 0.9fr 1fr 1.22fr 1fr;
+    }
+}
+
+/* Perfil - Telas médias */
+@media (max-width: 1040px) {
+    .Wrap {
+        width: 92%;
+    }
+    #Routine {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .Fact {
+        padding-inline: 40px 10px;
+    }
+    .Fact .Icon {
+        left: 6px;
+    }
+    .Fact + .Fact {
+        border: 0;
+    }
+    .Related:has(#Agenda:not([hidden])):has(#Projeto:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .Hero:has(.Cover) > div:last-child {
+        max-width: calc(65% - 130px);
+    }
+    .Hero:has(.Cover)::before {
+        background: linear-gradient(90deg, #fcfaf4 0%, #fcfaf4f5 50%, transparent 78%);
+    }
+}
+
+@media (max-width: 800px) {
+    .Hero {
+        gap: 18px;
+    }
+    .Logo {
+        width: 82px;
+        font-size: 1.75rem;
+    }
+    .Hero:has(.Cover) {
+        padding: 22px;
+        min-height: 182px;
+    }
+    .Hero:has(.Cover) > div:last-child {
+        max-width: calc(73% - 100px);
+    }
+    .Hero:has(.Cover)::before {
+        background: linear-gradient(90deg, #fcfaf4 0%, #fcfaf4f2 60%, transparent 91%);
+    }
+    .Join {
+        padding: 22px;
+        gap: 16px;
+    }
+    #Description {
+        font-size: 1rem;
+    }
+    #Roles .Row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 5px 13px;
+    }
+    #Roles .Row .Badge,
+    #Roles .Row > .Icon {
+        grid-row: 1/3;
+    }
+    #Roles .Row > .Icon {
+        grid-column: 3;
+    }
+    #Roles .Subtitle {
+        grid-column: 2;
+    }
+    #Roles strong {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .HeaderContent {
+        min-height: 53px;
+    }
+    .HeaderContent .SiteNav {
+        gap: clamp(7px, 2.6vw, 16px);
+        font-size: clamp(12px, 3.4vw, 13px);
+    }
+    .Wordmark {
+        font-size: 24px;
+    }
+    .Tools {
+        min-height: 54px;
+        font-size: 0.8125rem;
+    }
+    #Actions {
+        gap: 3px;
+    }
+    #Actions button {
+        padding: 11px;
+    }
+    #Actions .Icon {
+        width: 19px;
+    }
+    #Actions span {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    .Hero,
+    .Hero:has(.Cover) {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 16px;
+        align-items: center;
+        padding: 4px 0 20px;
+        border-radius: 0;
+        background: transparent;
+        min-height: 0;
+        border-bottom: 1px solid var(--Divider);
+    }
+    .Hero:has(.Cover)::before {
+        display: none;
+    }
+    .Hero:has(.Cover) > div:last-child {
+        max-width: none;
+        min-width: 0;
+    }
+    .Cover {
+        position: static;
+        grid-column: 1/-1;
+        height: 26vw;
+        min-height: 98px;
+        border-radius: 8px;
+    }
+    .Logo,
+    .Cover + .Logo {
+        width: 74px;
+        padding: 0;
+    }
+    h1 {
+        font-size: clamp(1.5rem, 6.6vw, 2rem);
+        line-height: 1.18;
+    }
+    #Category:not(:empty) {
+        font-size: 0.9375rem;
+    }
+    .Meta {
+        font-size: 0.8125rem;
+    }
+    .Meta:has(> span:not([hidden])) {
+        margin-top: 6px;
+    }
+    .ProfileLayout {
+        margin-top: 20px;
+    }
+    .Summary {
+        margin-bottom: 21px;
+    }
+    .Join {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 20px;
+    }
+    .Join h2 {
+        font-size: 1.375rem;
+    }
+    #JoinLink {
+        max-width: none;
+        min-width: 0;
+    }
+    #Routine {
+        margin-top: 22px;
+        column-gap: 12px;
+    }
+    .Fact {
+        padding: 0;
+    }
+    .Fact dt {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+    .Fact .Icon {
+        position: static;
+        transform: none;
+        width: 17px;
+        height: 17px;
+    }
+    .Fact dd {
+        margin-top: 4px;
+        font-size: 0.875rem;
+    }
+    .Section {
+        margin-top: 26px;
+        padding-top: 22px;
+    }
+    .Section h2 {
+        margin-bottom: 9px;
+    }
+    .Details {
+        padding: 16px;
+    }
+    .RoleFacts {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .Subtitle {
+        font-size: 0.875rem;
+    }
+    footer {
+        gap: 13px;
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 30px;
+    }
+    .Top {
+        margin-left: 0;
+    }
+}
+
+/* A linha de dados usa menos recuo quando o índice está visível. */
+@media (min-width: 1041px) {
+    .ProfileLayout:has(#Index:not([hidden])) .Fact {
+        padding-inline: 41px 9px;
+    }
+    .ProfileLayout:has(#Index:not([hidden])) .Fact .Icon {
+        left: 10px;
+        width: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .Related .Section {
+        padding: 17px 13px 4px;
+        margin-top: 20px;
+    }
+    .Related h2 {
+        font-size: 1.25rem;
+    }
+    .Related .Badge {
+        width: 32px;
+        height: 32px;
+    }
+    #Events .Row {
+        gap: 4px 8px;
+    }
+    .Related .Row strong {
+        font-size: 0.875rem;
+    }
+    #Events .Subtitle {
+        font-size: 0.8125rem;
+    }
+    #More .Row {
+        padding-block: 14px;
+    }
+}
+
+/* Perfil - Texto ampliado em telas intermediárias */
+
+@media (min-width: 1041px) {
+    .LargeText .ProfileLayout:has(#Index:not([hidden])) {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1320px) {
+    .LargeText #Routine {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .LargeText .Fact:nth-child(odd) {
+        border-left: none;
+    }
+}
+
+@media (max-width: 1140px) {
+    .LargeText .ProfileBody .Related {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

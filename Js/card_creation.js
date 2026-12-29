@@ -17,10 +17,24 @@ for (let i = ShuffledExtras.length - 1; i > 0; i--) {
     ShuffledExtras[j] = Temp;
 }
 
+// Catálogo - Retorno do perfil //
+
+export function CatalogOrder() {
+    return ShuffledExtras.map(Extra => Extra.Id);
+}
+
+export function RestoreOrder(Order) {
+    const Positions = new Map(Order.map((Id, Index) => [Id, Index]));
+
+    ShuffledExtras.sort((A, B) =>
+        (Positions.get(A.Id) ?? Order.length) - (Positions.get(B.Id) ?? Order.length)
+    );
+}
+
 // Normalizadora de textos //
 
 export function NormalizeText(Text) {
-    return Text.toLowerCase()
+    return (Text ?? "").toLowerCase()
         .trim()
         .normalize("NFD")
         .replace(/\p{M}/gu, "");
@@ -34,7 +48,14 @@ const TypeWords = [
     "junior",
     "liga",
     "academica",
-    "esportiva"
+    "esportiva",
+    "equipe",
+    "competicao",
+    "grupo",
+    "projeto",
+    "extensao",
+    "divulgacao",
+    "desenvolvimento"
 ];
 
 // Pesquisa - Aproximação //
@@ -81,16 +102,18 @@ function MatchesText(Test, Terms) {
 
     const Name = NormalizeText(Test.Name);
     const Category = NormalizeText(Test.Category);
-    const Institutes = Test.Institute.map(NormalizeText);
-    const Areas = Test.Areas.map(NormalizeText);
+    const Type = NormalizeText(Test.Type);
+    const Institutes = (Test.Institute || []).map(NormalizeText);
+    const Areas = (Test.Areas || []).map(NormalizeText);
 
-    const Words = Category.split(" ").filter(Word =>
+    const Words = (Category + " " + Type).split(" ").filter(Word =>
         TypeWords.includes(Word)
     );
 
     return Terms.every(Term =>
         Name.includes(Term) ||
         Category.includes(Term) ||
+        Type.includes(Term) ||
         Institutes.includes(Term) ||
         Areas.some(Area => Area.includes(Term)) ||
         Words.some(Word => SimilarWord(Term, Word))
@@ -157,7 +180,7 @@ function CreateLogo(Extra) {
 
 const ChannelIcons = {
     Instagram: "../Images/Icons/brand-instagram.svg",
-    YouTube: "../Images/Icons/brand-youTube.svg",
+    YouTube: "../Images/Icons/brand-youtube.svg",
     Spotify: "../Images/Icons/brand-spotify.svg",
     Website: "../Images/Icons/world.svg",
     LinkedIn: "../Images/Icons/brand-linkedin.svg"
@@ -179,6 +202,12 @@ function CreateChannel(Contact) {
     return Link;
 }
 
+// Cards - Acesso ao perfil //
+
+function ProfileURL(Extra) {
+    return "./Profile.html?slug=" + encodeURIComponent(Extra.Slug);
+}
+
 // Card expandido //
 
 function CreatePreview(Extra, Index) {
@@ -192,21 +221,30 @@ function CreatePreview(Extra, Index) {
     const Description = CreateElement("p", "", Extra.Description);
     const Areas = CreateElement("ul", "CardAreas");
 
-    for (const Area of Extra.Areas) {
+    for (const Area of Extra.Areas || []) {
         const Tag = CreateElement("li", "", Area);
         Areas.appendChild(Tag);
     }
 
     Info.appendChild(Title);
-    Info.appendChild(Description);
-    Info.appendChild(Areas);
+    if (Extra.Description) Info.appendChild(Description);
+    if (Areas.childElementCount) Info.appendChild(Areas);
+
+    if (Extra.Id && Extra.Slug) {
+        const Link = CreateElement("a", "ProfileLink", "Ver perfil");
+        Link.href = ProfileURL(Extra);
+        Link.setAttribute("aria-label", "Ver perfil de " + Extra.Name);
+        Info.appendChild(Link);
+    }
 
     const Channels = CreateElement("div", "CardChannels");
 
-    for (const Contact of Extra.Contacts) {
+    for (const Contact of Extra.Contacts || []) {
         if (Channels.childElementCount === 3) {
             break;
         }
+
+        if (!Contact?.URL) continue;
 
         const ValidURL = Contact.URL.startsWith("https://") ||
             Contact.URL.startsWith("http://");
@@ -232,34 +270,38 @@ function CreatePreview(Extra, Index) {
 
 let OpenPreview = null;
 let OpenButton = null;
+let OpenByHover = false;
+let HoverTimer;
+let CloseTimer;
 
 function ToggleCard(Button, Preview) {
     // Fechar a prévia //
 
-    if (OpenPreview) {
-        OpenPreview.hidden = true;
-        OpenButton.setAttribute("aria-expanded", "false");
-    }
+    const WasOpen = OpenPreview === Preview;
+    CloseCardPreview();
 
     // Manter fechado //
 
-    if (OpenPreview === Preview) {
-        OpenPreview = null;
-        OpenButton = null;
-    } else {
-        // Abrir o Outro //
-
-        Preview.hidden = false;
-        Button.setAttribute("aria-expanded", "true");
-
-        OpenPreview = Preview;
-        OpenButton = Button;
+    if (WasOpen) {
+        return;
     }
+
+    // Abrir o Outro //
+
+    Preview.hidden = false;
+    Button.setAttribute("aria-expanded", "true");
+
+    OpenPreview = Preview;
+    OpenButton = Button;
 }
 
 // Cards - Fechamento da Prévia
 
 export function CloseCardPreview() {
+    clearTimeout(HoverTimer);
+    clearTimeout(CloseTimer);
+    OpenByHover = false;
+
     if (OpenPreview) {
         OpenPreview.hidden = true;
         OpenButton.setAttribute("aria-expanded", "false");
@@ -268,23 +310,89 @@ export function CloseCardPreview() {
         OpenButton = null;
     }
 }
+
+// Cards - Prévia ao passar o mouse //
+
+function EnableHover(Header, Button, Preview) {
+    // A setinha funciona também por toque e teclado.
+    Header.addEventListener("pointermove", function (event) {
+        if (event.pointerType !== "mouse" || event.buttons) return;
+
+        if (OpenPreview === Preview) {
+            clearTimeout(CloseTimer);
+            return;
+        }
+
+        if (OpenPreview && !OpenByHover) return;
+
+        clearTimeout(HoverTimer);
+        HoverTimer = setTimeout(function () {
+            if (!Header.isConnected || !Header.matches(":hover")) return;
+            if (Button.matches(":hover") || OpenPreview === Preview) return;
+            if (document.querySelector(".FilterButton[aria-expanded='true'], .SettingsButton[aria-expanded='true']")) return;
+
+            ToggleCard(Button, Preview);
+            OpenByHover = true;
+        }, 250);
+    });
+
+    // O intervalo permite cruzar o espaço entre o card e a prévia.
+    function LeaveCard() {
+        clearTimeout(HoverTimer);
+
+        if (OpenPreview === Preview && OpenByHover) {
+            CloseTimer = setTimeout(CloseCardPreview, 300);
+        }
+    }
+
+    Header.addEventListener("pointerleave", LeaveCard);
+    Preview.addEventListener("pointerleave", LeaveCard);
+    Preview.addEventListener("pointerenter", function () {
+        clearTimeout(CloseTimer);
+    });
+
+    Preview.addEventListener("focusin", function () {
+        clearTimeout(CloseTimer);
+        OpenByHover = false;
+    });
+}
+
+document.addEventListener("click", function (event) {
+    if (OpenPreview && !OpenPreview.contains(event.target) &&
+        !OpenButton.closest(".CardHeader").contains(event.target)) {
+        CloseCardPreview();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        if (OpenPreview?.contains(document.activeElement)) OpenButton.focus();
+        CloseCardPreview();
+    }
+});
 
 // Card compacto //
 
 function CreateCard(Extra, Index) {
     const Article = CreateElement("article", "ExtraCard CompactCard");
     const Overview = CreateElement("h3", "CardOverview");
-    const Button = CreateElement("button", "CardHeader");
+    const Header = CreateElement("span", "CardHeader");
     const Logo = CreateLogo(Extra);
-    const Institute = CreateElement("span", "CardInstitute", Extra.Institute.join(" · "));
-    const Chevron = CreateElement("span", "CardChevronRight", "›");
+    const Institute = CreateElement("span", "CardInstitute", (Extra.Institute || []).join(" · "));
+    const Button = CreateElement("button", "CardChevronRight");
+    const Chevron = CreateElement("span", "", "›");
 
     const Identity = CreateElement("span", "CardIdentity");
-    const Title = CreateElement("span", "CardTitle", Extra.Name);
+    const Title = CreateElement("a", "CardTitle", Extra.Name);
     const Category = CreateElement("span", "CardCategory", Extra.Category);
     const Preview = CreatePreview(Extra, Index);
 
+    if (Extra.Id && Extra.Slug) {
+        Title.href = ProfileURL(Extra);
+    }
+
     Button.type = "button";
+    Button.setAttribute("aria-label", "Prévia de " + Extra.Name);
     Button.setAttribute("aria-expanded", "false");
     Button.setAttribute("aria-controls", Preview.id);
     Chevron.setAttribute("aria-hidden", "true");
@@ -292,18 +400,21 @@ function CreateCard(Extra, Index) {
     Identity.appendChild(Title);
     Identity.appendChild(Category);
 
-    Button.appendChild(Logo);
-    Button.appendChild(Institute);
     Button.appendChild(Chevron);
-    Button.appendChild(Identity);
+    Header.appendChild(Logo);
+    Header.appendChild(Institute);
+    Header.appendChild(Identity);
+    Header.appendChild(Button);
 
-    Overview.appendChild(Button);
+    Overview.appendChild(Header);
     Article.appendChild(Overview);
     Article.appendChild(Preview);
 
     Button.addEventListener("click", function() {
         ToggleCard(Button, Preview);
     });
+
+    EnableHover(Header, Button, Preview);
 
     return Article;
 }
@@ -321,27 +432,33 @@ export function GetMatchingExtras(Filters) {
         const MatchesCategory = Filters.Category === "" ||
             Test.CategoryFilter === Filters.Category;
 
-        const MatchesInstitute = Filters.Institute === "" ||
-            Test.Institute.includes(Filters.Institute);
+        const MatchesType = !Filters.Type || Test.Type === Filters.Type;
 
+        const MatchesInstitute = Filters.Institute === "" ||
+            (Test.Institute || []).includes(Filters.Institute);
+
+        const Interests = Test.Interests || [];
         const MatchesInterest = Filters.Interests.length === 0 ||
             Filters.Interests.some(Interest =>
-                Test.Interests.includes(Interest)
+                Interests.includes(Interest) ||
+                (Interest === "Esportes" && Interests.includes("Integração"))
             );
 
         return MatchesSearch && MatchesCategory &&
-            MatchesInstitute && MatchesInterest;
+            MatchesType && MatchesInstitute && MatchesInterest;
     });
 }
 
 // Catálogo - Pesquisa e Filtros //
 
+const NoResults = document.querySelector(".NoResults");
+const NoResultsHidden = NoResults.getAttribute("hidden");
+
 export function RenderCards(Filters) {
     const TotalFound = document.querySelector(".SearchVariable");
     const Catalog = document.querySelector(".Cards");
 
-    OpenPreview = null;
-    OpenButton = null;
+    CloseCardPreview();
     Catalog.replaceChildren();
 
     let c = 0;
@@ -353,16 +470,14 @@ export function RenderCards(Filters) {
 
     TotalFound.setAttribute("aria-live", "polite");
 
-    const NoResults = document.querySelector(".NoResults");
-
     if (c === 1) {
         TotalFound.textContent = "1 Extra encontrada";
-        NoResults.hidden = true;
+        NoResults.setAttribute("hidden", NoResultsHidden);
     } else if (c === 0) {
         TotalFound.textContent = c + " Extras encontradas";
         NoResults.hidden = false;
     } else {
         TotalFound.textContent = c + " Extras encontradas";
-        NoResults.hidden = true;
+        NoResults.setAttribute("hidden", NoResultsHidden);
     }
 }

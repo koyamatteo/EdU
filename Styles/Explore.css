@@ -1,6 +1,46 @@
 /* Tahoma */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@font-face {
+    font-family: 'Inter';
+    src: url('../Fonts/Inter_400Regular.woff') format('woff');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../Fonts/Inter_500Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../Fonts/Inter_600SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../Fonts/Inter_700Bold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('../Fonts/Manrope_700Bold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('../Fonts/Manrope_800ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
 
 /* Configs */
 
@@ -585,7 +625,7 @@ button, input, select {
 
 /* Barra lateral - Títulos */
 
-.Filter h2, .Categories h3, .InstituteGroup label {
+.Filter h2, .Categories h3, .TypeGroup label {
     color: var(--SidebarTitleText);
     font-family: var(--TitleFont);
     font-size: var(--SidebarTitleSize);
@@ -694,7 +734,7 @@ button, input, select {
     border-bottom: 1px solid var(--CardBorderAndDivider);
 }
 
-.FiltersPopUp .FilterHeader h4 {
+.FiltersPopUp .FilterHeader h3 {
     margin: 0;
     font-family: var(--TitleFont);
     font-size: 16px;
@@ -726,7 +766,7 @@ button, input, select {
 
 /* Filtros (Pop Up) - Áreas de interesse */
 
-.FiltersPopUp label {
+.FiltersPopUp fieldset label {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -754,19 +794,38 @@ button, input, select {
 
 /* Filtros (Pop Up) - Interações das áreas de interesse */
 
-.FiltersPopUp label:hover {
+.FiltersPopUp fieldset label:hover {
     background-color: var(--FilterHoverBackground);
 }
 
-.FiltersPopUp label:has(input:checked) {
+.FiltersPopUp fieldset label:has(input:checked) {
     background-color: var(--CheckedBackground);
     color: var(--FilterActiveText);
     font-weight: 700;
 }
 
+/* Filtros (Pop Up) - Instituto */
+
+.FiltersPopUp .InstituteGroup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 12px 7px;
+    border-top: 1px solid var(--CardBorderAndDivider);
+}
+
+.FiltersPopUp .InstituteGroup label {
+    font-family: var(--TitleFont);
+    font-size: 14px;
+    font-weight: var(--BoldWeight);
+}
+
 /* Filtros (Pop Up) - Rodapé */
 
 .FiltersPopUp .FilterActions {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--PopUpBackground);
     flex-wrap: wrap;
     padding: 12px 7px;
     border-top: 1px solid var(--CardBorderAndDivider);
@@ -813,7 +872,7 @@ button, input, select {
         width: 100%;
     }
 
-    .FiltersPopUp .FilterHeader h4 {
+    .FiltersPopUp .FilterHeader h3 {
         font-size: 14px;
     }
 }
@@ -834,7 +893,7 @@ button, input, select {
         grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
     }
 
-    .FiltersPopUp label,
+    .FiltersPopUp fieldset label,
     .FiltersPopUp .FilterActions button {
         min-height: 44px;
         font-size: 14px;
@@ -916,15 +975,18 @@ button, input, select {
     opacity: 0.7;
 }
 
-/* Barra lateral - Institutos */
+/* Barra lateral - Tipo de Extra */
 
-.InstituteGroup {
+.TypeGroup {
     display: flex;
     flex-direction: column;
     padding: clamp(16px, 1.7vw, 24px) 0;
     gap: 12px;
 }
 
+/* Barra lateral - Institutos */
+
+.TypeGroup select,
 .InstituteGroup select {
     width: 100%;
     min-width: 0;
@@ -940,6 +1002,7 @@ button, input, select {
 
 /* Barra lateral - Efeitos Visuais */
 
+.TypeGroup select:hover,
 .InstituteGroup select:hover {
     border-color: var(--IconColor);
 }
@@ -967,10 +1030,14 @@ button, input, select {
         margin-top: 6px;
     }
 
-    .InstituteGroup {
+    .TypeGroup {
         flex-direction: row;
         align-items: center;
         padding: 10px 0;
+    }
+
+    .TypeGroup label {
+        flex-shrink: 0;
     }
 
     .Categories button {
@@ -1246,6 +1313,7 @@ button, input, select {
 }
 
 .CardHeader {
+    position: relative;
     width: 100%;
     min-height: clamp(147px, 13.4vw, 192px);
     display: grid;
@@ -1315,6 +1383,8 @@ button, input, select {
 }
 
 .CardTitle {
+    text-decoration: none;
+    color: inherit;
     font-family: var(--TitleFont);
     font-size: var(--CardTitleSize);
     font-weight: var(--ExtraBoldWeight);
@@ -1327,15 +1397,67 @@ button, input, select {
     color: var(--CardCategoryText);
 }
 
+/* Card compacto - Link para o perfil */
+
+.CardTitle[href]::after,
+.ProfileLink::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: var(--CornerRadius);
+}
+
+.CardTitle:focus-visible {
+    outline: none;
+}
+
+.CardTitle:focus-visible::after {
+    outline: 2px solid var(--Accent);
+    outline-offset: 2px;
+}
+
+.CardHeader:has(.CardTitle[href]:hover) .CardLogo {
+    transform: scale(1.08);
+}
+
 /* Card compacto - Setinha */
 
 .CardChevronRight {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -8px;
+    padding: 0;
+    border: 0;
+    background: var(--Transparent);
+    border-radius: var(--CornerRadius);
+    cursor: pointer;
     color: var(--IconColor);
     font-size: 22px;
     line-height: 0.8;
 }
 
+@media (pointer: coarse) {
+    .CardChevronRight {
+        width: 44px;
+        height: 44px;
+        margin: -11px;
+    }
+}
+
 /* Card compacto - Selecionar */
+
+.CardChevronRight:hover,
+.CardChevronRight:focus-visible {
+    background-color: var(--FilterActiveBackground);
+    color: var(--FilterActiveText);
+}
 
 .CardHeader:hover {
     border-color: var(--CardHoverBorder);
@@ -1347,12 +1469,12 @@ button, input, select {
 /* Ah, sim o nosso estado quântico de superposição... */
 /* De qlqr forma da p/ entender n? */
 
-.CardHeader[aria-expanded="true"] {
+.CardHeader:has(.CardChevronRight[aria-expanded="true"]) {
     border-color: var(--Accent);
     box-shadow: inset 0 -3px var(--Accent);
 }
 
-.CardHeader[aria-expanded="true"] .CardChevronRight {
+.CardChevronRight[aria-expanded="true"] {
     color: var(--Accent);
     transform: rotate(90deg);
 }
@@ -1364,6 +1486,7 @@ button, input, select {
         transition: border-color 150ms;
     }
 
+    .CardLogo,
     .CardChevronRight {
         transition: transform 180ms;
     }
@@ -1382,6 +1505,7 @@ button, input, select {
 /* Card expandido - Formato */
 
 .CardDetails {
+    position: relative;
     background-color: var(--CardBackground);
     border: 1px solid var(--CardBorderAndDivider);
     border-left: 3px solid var(--Accent);
@@ -1442,6 +1566,16 @@ button, input, select {
     border-radius: var(--CornerRadius);
 }
 
+/* Card expandido - Acesso ao perfil */
+
+.ProfileLink {
+    align-self: flex-start;
+    color: var(--CardLinkText);
+    font-size: var(--CardDetailsTextSize);
+    font-weight: var(--BoldWeight);
+    text-underline-offset: 3px;
+}
+
 /* Card expandido - Redes Sociais */
 
 .CardChannels {
@@ -1453,6 +1587,8 @@ button, input, select {
 }
 
 .CardChannels a {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;

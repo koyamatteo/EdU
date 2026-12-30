@@ -3,7 +3,7 @@
 import "server-only";
 import { GetCatalogClient } from "@/lib/supabase/catalog";
 import { ExtraListSchema, ExtraSchema } from "./schema";
-import { MapCatalogRow, MapProfileRow, type CatalogRow, type ProfileRow } from "./databaseMapper";
+import { MapCatalogRow, MapProfileRow, type CatalogRow } from "./databaseMapper";
 import { GetToday } from "./profile";
 
 // Consultas //
@@ -51,7 +51,7 @@ export async function ReadPublishedCatalog() {
 
         if (error || !data) throw new Error("Falha na consulta do catálogo ao Supabase.");
 
-        Rows.push(...(data as unknown as CatalogRow[]));
+        Rows.push(...data);
         if (data.length < PageSize) break;
     }
 
@@ -70,5 +70,5 @@ export async function ReadPublishedProfile(Slug: string) {
 
     if (error) throw new Error("Falha na consulta de perfil ao Supabase.");
     if (!data) return undefined;
-    return ExtraSchema.parse(MapProfileRow(data as unknown as ProfileRow, GetToday()));
+    return ExtraSchema.parse(MapProfileRow(data, GetToday()));
 }

@@ -2,6 +2,7 @@
 
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import type { Database } from "./database.types";
 
 // Configuração //
 
@@ -18,7 +19,7 @@ export function GetCatalogClient() {
         throw new Error("SUPABASE_URL deve ser a URL HTTPS raiz do projeto.");
     }
 
-    return createClient(Address.origin, Key, {
+    return createClient<Database>(Address.origin, Key, {
         auth: {
             persistSession: false,
             autoRefreshToken: false,

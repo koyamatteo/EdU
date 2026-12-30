@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 // Ícones //
 
 export function ProfileIcon({ Name, ClassName = "Icon" }: { Name: string; ClassName?: string }) {
-    return <img className={ClassName} src={"/legacy/Images/Icons/" + Name + ".svg"} alt="" />;
+    return <img className={ClassName} src={"/Images/Icons/" + Name + ".svg"} alt="" />;
 }
 
 // Links //

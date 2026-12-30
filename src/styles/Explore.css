@@ -4,42 +4,42 @@ body:has(> .EduExplore) { margin: 0; }
 
 @font-face {
     font-family: 'Inter';
-    src: url('/legacy/Fonts/Inter_400Regular.woff') format('woff');
+    src: url('/Fonts/Inter_400Regular.woff') format('woff');
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url('/legacy/Fonts/Inter_500Medium.woff2') format('woff2');
+    src: url('/Fonts/Inter_500Medium.woff2') format('woff2');
     font-weight: 500;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url('/legacy/Fonts/Inter_600SemiBold.woff2') format('woff2');
+    src: url('/Fonts/Inter_600SemiBold.woff2') format('woff2');
     font-weight: 600;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Inter';
-    src: url('/legacy/Fonts/Inter_700Bold.woff') format('woff');
+    src: url('/Fonts/Inter_700Bold.woff') format('woff');
     font-weight: 700;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Manrope';
-    src: url('/legacy/Fonts/Manrope_700Bold.woff') format('woff');
+    src: url('/Fonts/Manrope_700Bold.woff') format('woff');
     font-weight: 700;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Manrope';
-    src: url('/legacy/Fonts/Manrope_800ExtraBold.woff2') format('woff2');
+    src: url('/Fonts/Manrope_800ExtraBold.woff2') format('woff2');
     font-weight: 800;
     font-display: swap;
 }

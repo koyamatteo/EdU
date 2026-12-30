@@ -23,6 +23,27 @@ Meta do MVP: 15/02/2027.
 
 ## Documentação
 
-- ROADMAP.md — planejamento e cronograma.
+- docs/ROADMAP.md — planejamento e cronograma.
 - PROGRESS.md — histórico de desenvolvimento.
-- DECISIONS.md — decisões técnicas e conceituais.
+- docs/DECISIONS.md — decisões técnicas e conceituais.
+
+
+## Desenvolvimento
+
+- `npm.cmd run dev` — servidor de desenvolvimento.
+- `npm.cmd run build` — compilação de produção.
+- `npm.cmd run lint` e `npm.cmd run typecheck` — verificações.
+- `node --test scripts/test-catalog.mjs scripts/test-profile.mjs` — testes.
+
+## Estrutura
+
+- `src/app/` — rotas Next.js.
+- `src/components/` — componentes React.
+- `src/features/` — funcionalidades e contratos.
+- `src/data/` — amostra local de Extras.
+- `src/styles/` — estilos.
+- `public/Images/` e `public/Fonts/` — recursos estáticos.
+- `scripts/` — testes e automações.
+- `docs/` — decisões, planejamento e histórico.
+
+A migração preserva a amostra de dez Extras para revisão editorial. O catálogo e os perfis não dependem mais da ponte HTML/JS.

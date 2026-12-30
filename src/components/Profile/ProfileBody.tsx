@@ -20,9 +20,9 @@ function Identity({ Extra }: { Extra: Extra }) {
 
     return (
         <div className="Hero" id="Hero">
-            {Extra.Banner && !BannerFailed && <img className="Cover" alt="" src={"/legacy/Images/" + encodeURIComponent(Extra.Banner)} onError={() => SetBannerFailed(true)} />}
+            {Extra.Banner && !BannerFailed && <img className="Cover" alt="" src={"/Images/" + encodeURIComponent(Extra.Banner)} onError={() => SetBannerFailed(true)} />}
             <div className="Logo" id="Logo" aria-hidden="true">
-                {Extra.Logo && !LogoFailed ? <img className="LogoImage" alt="" src={"/legacy/Images/" + encodeURIComponent(Extra.Logo)} onError={() => SetLogoFailed(true)} /> : <span>{Initials}</span>}
+                {Extra.Logo && !LogoFailed ? <img className="LogoImage" alt="" src={"/Images/" + encodeURIComponent(Extra.Logo)} onError={() => SetLogoFailed(true)} /> : <span>{Initials}</span>}
             </div>
             <div>
                 <h1 id="Name">{Extra.Name}</h1>

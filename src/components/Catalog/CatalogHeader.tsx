@@ -8,7 +8,7 @@ export type ThemeMode = "Light" | "Dark" | "Auto";
 // Ícones //
 
 export function Icon({ Name, ClassName }: { Name: string; ClassName?: string }) {
-    return <img className={ClassName} src={`/legacy/Images/Icons/${Name}.svg`} alt="" />;
+    return <img className={ClassName} src={`/Images/Icons/${Name}.svg`} alt="" />;
 }
 
 // Cabeçalho //

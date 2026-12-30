@@ -38,7 +38,7 @@ export default function CatalogCard({ Extra, Open, Toggle, Hover, Leave, Enter, 
             <h3 className="CardOverview">
                 <span className="CardHeader" onPointerMove={Hover} onPointerLeave={Leave}>
                     {Extra.Logo && !LogoFailed
-                        ? <img className="CardLogo" alt="" loading="lazy" src={"/legacy/Images/" + Extra.Logo} onError={() => SetLogoFailed(true)} />
+                        ? <img className="CardLogo" alt="" loading="lazy" src={"/Images/" + Extra.Logo} onError={() => SetLogoFailed(true)} />
                         : <span className="CardLogo CardInitials" aria-hidden="true">{Initials}</span>}
                     <span className="CardInstitute">{Extra.Institute.join(" · ")}</span>
                     <span className="CardIdentity">
@@ -62,7 +62,7 @@ export default function CatalogCard({ Extra, Open, Toggle, Hover, Leave, Enter, 
                         <a className="ProfileLink" href={ProfileURL} aria-label={"Ver perfil de " + Extra.Name} onClick={Save}>Ver perfil</a>
                     </div>
                     {Contacts.length > 0 && <div className="CardChannels">{Contacts.map((Contact, Index) => <a key={Contact.URL + Index} href={Contact.URL} title={Contact.Name}>
-                        <img className="ChannelIcon" src={"/legacy/Images/Icons/" + ChannelIcons[Contact.Type] + ".svg"} alt={Contact.Name} width={20} height={20} />
+                        <img className="ChannelIcon" src={"/Images/Icons/" + ChannelIcons[Contact.Type] + ".svg"} alt={Contact.Name} width={20} height={20} />
                     </a>)}</div>}
                 </div>
             </div>

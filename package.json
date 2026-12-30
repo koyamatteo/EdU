@@ -7,8 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src",
-    "predev": "node scripts/sync-legacy.mjs",
-    "prebuild": "node scripts/sync-legacy.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

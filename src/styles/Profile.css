@@ -7,21 +7,21 @@ html:has(> body > .EduProfile) { scroll-padding-top: 24px; }
 /* Fontes locais */
 @font-face {
     font-family: Inter;
-    src: url("/legacy/Fonts/Inter_400Regular.woff") format("woff");
+    src: url("/Fonts/Inter_400Regular.woff") format("woff");
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: Inter;
-    src: url("/legacy/Fonts/Inter_700Bold.woff") format("woff");
+    src: url("/Fonts/Inter_700Bold.woff") format("woff");
     font-weight: 700;
     font-display: swap;
 }
 
 @font-face {
     font-family: Manrope;
-    src: url("/legacy/Fonts/Manrope_700Bold.woff") format("woff");
+    src: url("/Fonts/Manrope_700Bold.woff") format("woff");
     font-weight: 700;
     font-display: swap;
 }

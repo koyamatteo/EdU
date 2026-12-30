@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+// Metadados //
+
 export const metadata: Metadata = {
     title: {
         default: "EdU | Extras da Unicamp",
         template: "%s | EdU",
     },
     description: "Catálogo independente de atividades extracurriculares da Unicamp.",
-    // Antes da revisão dos perfis e da autorização de divulgação,
-    // a versão em migração não deve ser indexada.
+    // Indexação //
     robots: {
         index: false,
         follow: false,
     },
 };
+
+// Estrutura da página //
 
 type RootLayoutProps = {
     children: ReactNode;

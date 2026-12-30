@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
+// Configurações //
+
 const nextConfig: NextConfig = {
-    // A migração começa sem Cache Components ou outras opções experimentais.
-    // A cópia estática é uma referência temporária, não o catálogo React.
+    devIndicators: false,
+
+    // Referência estática //
     async headers() {
         return [
             {

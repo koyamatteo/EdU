@@ -28,7 +28,7 @@ export default function CatalogCard({ Extra, Open, Toggle, Hover, Leave, Enter, 
     const [LogoFailed, SetLogoFailed] = useState(false);
     const Initials = Extra.Name.trim().split(/\s+/).slice(0, 2).map(Word => Word[0]).join("").toUpperCase();
     const PreviewId = "CardPreview-" + Extra.Id;
-    const ProfileURL = "/legacy/html/Profile.html?slug=" + encodeURIComponent(Extra.Slug) + "&catalog=react";
+    const ProfileURL = "/extras/" + encodeURIComponent(Extra.Slug);
     const Contacts = Extra.Contacts.filter(Contact => Contact.Featured && Object.hasOwn(ChannelIcons, Contact.Type) && /^https?:\/\//.test(Contact.URL)).slice(0, 3);
 
     return (

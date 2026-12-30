@@ -21,3 +21,9 @@ export function GetCatalogExtras(): CatalogExtra[] {
 export function GetExtraBySlug(Slug: string) {
     return Extras.find(Extra => Extra.Slug === Slug);
 }
+
+// Slugs //
+
+export function GetExtraSlugs(): string[] {
+    return Extras.map(Extra => Extra.Slug);
+}

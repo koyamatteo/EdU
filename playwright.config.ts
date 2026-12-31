@@ -27,7 +27,7 @@ export default defineConfig({
     webServer: {
         command: "node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3101",
         url: Address + "/explorar",
-        env: { EDU_DATA_SOURCE: "local", SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "" },
+        env: { EDU_DATA_SOURCE: "local", EDU_AUTH_ENABLED: "false", SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "" },
         reuseExistingServer: false,
         timeout: 60_000,
         stdout: "ignore",

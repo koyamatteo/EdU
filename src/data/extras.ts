@@ -63,6 +63,7 @@ export const RawExtras = [
             {
                 Name: "SintonizeIC",
                 Date: "2027-06-19",
+                Visibility: "public",
                 Time: null,
                 Location: "Unicamp",
                 Description: "Evento público dedicado à iniciação científica, aproximando estudantes da pesquisa desenvolvida na universidade e das oportunidades de participação na comunidade acadêmica.",
@@ -71,6 +72,7 @@ export const RawExtras = [
             {
                 Name: "ArraianadoHz",
                 Date: "2027-07-10",
+                Visibility: "internal",
                 Time: null,
                 Location: null,
                 Description: "Evento interno de integração e confraternização dos membros após o encerramento do primeiro semestre.",
@@ -79,6 +81,7 @@ export const RawExtras = [
             {
                 Name: "NatalinoHz",
                 Date: "2027-12-18",
+                Visibility: "internal",
                 Time: null,
                 Location: null,
                 Description: "Confraternização interna de encerramento do ano, voltada à integração dos membros e à celebração das atividades desenvolvidas.",

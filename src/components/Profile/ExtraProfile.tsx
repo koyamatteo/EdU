@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import type { AccountView } from "@/features/accounts/validation";
 import type { Extra } from "@/features/extras/schema";
 import { GetToday } from "@/features/extras/profile";
 import type { ThemeMode } from "../Catalog/CatalogHeader";
@@ -29,7 +30,7 @@ function StoreSetting(Key: string, Value: string) {
 
 // Perfil //
 
-export default function ExtraProfile({ Extra, InitialDay }: { Extra: Extra; InitialDay: string }) {
+export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Extra; InitialDay: string; Account: AccountView | null }) {
 
     // Estados //
 
@@ -46,7 +47,7 @@ export default function ExtraProfile({ Extra, InitialDay }: { Extra: Extra; Init
     // Referências //
 
     const Button = useRef<HTMLButtonElement>(null);
-    const Panel = useRef<HTMLFormElement>(null);
+    const Panel = useRef<HTMLDivElement>(null);
     const About = useRef<HTMLDialogElement>(null);
     const SavedKey = "EdU:Saved:" + Extra.Id;
 
@@ -171,7 +172,7 @@ export default function ExtraProfile({ Extra, InitialDay }: { Extra: Extra; Init
     return (
         <div id="Inicio" className={"EduProfile" + (Dark ? " Dark" : "") + (Size === "Large" ? " LargeText" : "")}>
             <a className="Skip" href="#Perfil" onClick={Event => Navigate(Event, "Perfil")}>Ir para o perfil</a>
-            <ProfileHeader Open={Open} Toggle={() => Open ? CloseSettings() : SetOpen(true)} Close={CloseSettings} Theme={Theme} Size={Size}
+            <ProfileHeader Account={Account} Next={"/extras/" + Extra.Slug} Open={Open} Toggle={() => Open ? CloseSettings() : SetOpen(true)} Close={CloseSettings} Theme={Theme} Size={Size}
                 OnTheme={ChangeTheme} OnSize={ChangeSize} About={() => About.current?.showModal()} ButtonRef={Button} PanelRef={Panel} />
 
             {/* Ações e perfil */}

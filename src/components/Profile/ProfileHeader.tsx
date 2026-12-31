@@ -1,6 +1,8 @@
 // Dependências //
 
 import type { RefObject } from "react";
+import { HeaderAccount, AccountMenu } from "../Account/HeaderAccount";
+import type { AccountView } from "@/features/accounts/validation";
 import { ProfileIcon } from "./ProfileUI";
 import type { ThemeMode } from "../Catalog/CatalogHeader";
 
@@ -9,10 +11,11 @@ import type { ThemeMode } from "../Catalog/CatalogHeader";
 export type TextSize = "Default" | "Large";
 
 type Props = {
+    Account: AccountView | null; Next: string;
     Open: boolean; Toggle: () => void; Close: () => void;
     Theme: ThemeMode; Size: TextSize;
     OnTheme: (Theme: ThemeMode) => void; OnSize: (Size: TextSize) => void;
-    About: () => void; ButtonRef: RefObject<HTMLButtonElement | null>; PanelRef: RefObject<HTMLFormElement | null>;
+    About: () => void; ButtonRef: RefObject<HTMLButtonElement | null>; PanelRef: RefObject<HTMLDivElement | null>;
 };
 
 const CatalogURL = "/explorar";
@@ -25,7 +28,7 @@ const Themes = [
 
 // Cabeçalho //
 
-export default function ProfileHeader({ Open, Toggle, Close, Theme, Size, OnTheme, OnSize, About, ButtonRef, PanelRef }: Props) {
+export default function ProfileHeader({ Account, Next, Open, Toggle, Close, Theme, Size, OnTheme, OnSize, About, ButtonRef, PanelRef }: Props) {
     return (
         <header className="SiteHeader">
             <div className="Wrap HeaderContent">
@@ -34,16 +37,14 @@ export default function ProfileHeader({ Open, Toggle, Close, Theme, Size, OnThem
                     <a href={CatalogURL + "#Inicio"}>Início</a>
                     <a href={CatalogURL + "#Catalogo"} aria-current="true">Explorar</a>
                     <button id="AboutButton" type="button" onClick={About}>Sobre</button>
-                    <button ref={ButtonRef} type="button" className="SettingsButton" aria-label="Configurações" aria-expanded={Open} aria-controls="SettingsPopUp" onClick={Toggle}>
-                        <ProfileIcon Name="settings" ClassName="SettingsIcon" />
-                    </button>
+                    <HeaderAccount Account={Account} Next={Next} Open={Open} Toggle={Toggle} ButtonRef={ButtonRef} />
                 </nav>
 
                 {/* Configurações */}
 
-                <form ref={PanelRef} className="SettingsPopUp" id="SettingsPopUp" aria-label="Configurações do perfil" hidden={!Open} onSubmit={Event => Event.preventDefault()}>
+                <div ref={PanelRef} className="SettingsPopUp" id="SettingsPopUp" aria-label={Account ? "Conta e configurações" : "Configurações do perfil"} hidden={!Open}>
                     <div className="SettingsHeader">
-                        <h2>Configurações</h2>
+                        <h2>{Account ? "Conta e configurações" : "Configurações"}</h2>
                         <button className="CloseSettings" type="button" aria-label="Fechar configurações" onClick={Close}><ProfileIcon Name="x" ClassName="" /></button>
                     </div>
                     <fieldset>
@@ -64,7 +65,8 @@ export default function ProfileHeader({ Open, Toggle, Close, Theme, Size, OnThem
                     <label htmlFor="Language">Idioma</label>
                     <select id="Language" disabled><option>Português (BR)</option><option>English</option></select>
                     <button className="ResetSettings" type="button" onClick={() => { OnTheme("Auto"); OnSize("Default"); }}>Restaurar padrão</button>
-                </form>
+                <AccountMenu Account={Account} Next={Next} />
+                </div>
             </div>
         </header>
     );

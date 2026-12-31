@@ -1053,12 +1053,10 @@ html:has(> body > .EduProfile.LargeText) {
     border-left-color: var(--ProjectBorder);
 }
 
-.EduProfile #Events .Badge,
 .EduProfile #Roles details[open] .Badge {
     background: var(--BadgeBackground);
 }
 
-.EduProfile #Events .Badge .Icon,
 .EduProfile #Roles details[open] .Badge .Icon {
     filter: brightness(0) invert(1);
 }
@@ -1069,7 +1067,7 @@ html:has(> body > .EduProfile.LargeText) {
     gap: 3px 13px;
 }
 
-.EduProfile #Events .Badge,
+.EduProfile #Events .EventDate,
 .EduProfile #Events .Row > .Icon {
     grid-row: 1/3;
 }
@@ -1083,10 +1081,28 @@ html:has(> body > .EduProfile.LargeText) {
     font-size: 0.875rem;
 }
 
-.EduProfile #More .Badge {
-    width: 32px;
-    height: 32px;
+.EduProfile .EventDate {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    grid-column: 1;
+    width: 44px;
+    min-height: 48px;
+    padding: 5px 3px;
+    border-radius: 8px;
+    background: var(--BadgeBackground);
+    color: #fff;
+    font-family: var(--TitleFont);
+    line-height: 1;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
 }
+
+.EduProfile .EventDate span:first-child { font-size: 1.25rem; font-weight: 700; }
+.EduProfile .EventDate span:last-child { font-size: 0.625rem; font-weight: 700; }
+.EduProfile #Events .Row strong { grid-column: 2; }
+.EduProfile #Events .Row > .Icon { grid-row: 1 / 3; }
+.EduProfile #More .Row strong { min-width: 0; }
 
 .EduProfile #More .Row {
     padding-block: 18px;

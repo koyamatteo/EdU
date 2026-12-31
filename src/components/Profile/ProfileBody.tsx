@@ -52,7 +52,7 @@ function Roles({ Entries }: { Entries: Extra["Roles"] }) {
                     ["Competências", Role.Skills], ["Ferramentas", Role.Tools], ["Capacitação", Role.Training],
                     ["Dedicação", Role.Workload], ["Conhecimentos prévios", Role.Requirements], ["Projeto em destaque", Role.Project]
                 ].filter(([, Value]) => HasText(Value));
-                const Symbol = Role.Icon && Object.hasOwn(RoleIcons, Role.Icon) ? RoleIcons[Role.Icon] : "layers";
+                const Symbol = Role.Icon && Object.hasOwn(RoleIcons, Role.Icon) ? RoleIcons[Role.Icon] : undefined;
                 return <Disclosure key={Role.Name + Index} Title={Role.Name} Subtitle={Role.Task} Symbol={Symbol}
                     Expandable={HasText(Role.Description) || Facts.length > 0}>
                     {HasText(Role.Description) && <p>{Role.Description}</p>}
@@ -145,7 +145,8 @@ export default function ProfileBody({ Extra, Today, Active, Navigate }: { Extra:
                         <section id="Agenda" className="Section" hidden={!Events.length}>
                             <h2>Agenda</h2>
                             <div id="Events">{Events.map((Event, Index) => <Disclosure key={Event.Name + Index} Title={Event.Name}
-                                Subtitle={[DateBR(Event.Date), Event.Time, Event.Location].filter(Boolean).join(" · ")} Symbol="calendar-days"
+                                Subtitle={[Event.Visibility === "public" ? "Público" : Event.Visibility === "internal" ? "Privado" : "", Event.Time, Event.Location].filter(Boolean).join(" - ")}
+                                Leading={<time dateTime={Event.Date} className="EventDate" title={DateBR(Event.Date)} aria-label={DateBR(Event.Date)}><span>{Event.Date.slice(8, 10)}</span><span>{new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" }).format(new Date(Event.Date + "T00:00:00Z")).replace(".", "").toUpperCase()}</span></time>}
                                 Expandable={HasText(Event.Description) || ValidURL(Event.URL)}>
                                 {HasText(Event.Description) && <p>{Event.Description}</p>}
                                 {ValidURL(Event.URL) && <ExternalLink Label="Ver evento" URL={Event.URL} />}
@@ -153,7 +154,7 @@ export default function ProfileBody({ Extra, Today, Active, Navigate }: { Extra:
                         </section>
                         <section id="Projeto" className="Section" hidden={!Sections.length}>
                             <h2>Conheça o projeto</h2>
-                            <div id="More">{Sections.map((Section, Index) => <Disclosure key={Section.Title + Index} Title={Section.Title} Symbol="folder-open" Expandable>
+                            <div id="More">{Sections.map((Section, Index) => <Disclosure key={Section.Title + Index} Title={Section.Title} Expandable>
                                 {HasText(Section.Text) && <p>{Section.Text}</p>}
                                 {ValidURL(Section.URL) && <ExternalLink Label={Section.Label || "Saiba mais"} URL={Section.URL} />}
                             </Disclosure>)}</div>

@@ -8,11 +8,12 @@
     "start": "next start",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/test-catalog.mjs scripts/test-profile.mjs scripts/test-database-mapper.mjs",
+    "test": "node --test scripts/test-catalog.mjs scripts/test-profile.mjs scripts/test-database-mapper.mjs scripts/test-account-foundation.mjs scripts/test-accounts.mjs",
     "test:e2e": "playwright test",
     "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "next": "16.5.3",
     "react": "19.3.1",

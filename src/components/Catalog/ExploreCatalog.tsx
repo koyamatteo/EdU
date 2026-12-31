@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent, PointerEvent } from "react";
+import type { AccountView } from "@/features/accounts/validation";
 import type { CatalogExtra } from "@/features/extras/schema";
 import { EmptyFilters, GetMatchingExtras, type CatalogFilters as FilterState } from "@/features/extras/search";
 import CatalogHeader, { Icon, type ThemeMode, type ViewMode } from "./CatalogHeader";
@@ -38,7 +39,7 @@ function ReadTheme(): ThemeMode {
 
 // Catálogo //
 
-export default function ExploreCatalog({ Extras }: { Extras: CatalogExtra[] }) {
+export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExtra[]; Account: AccountView | null }) {
     // Estados //
 
     const [Filters, SetFilters] = useState<FilterState>(EmptyFilters);
@@ -246,7 +247,7 @@ export default function ExploreCatalog({ Extras }: { Extras: CatalogExtra[] }) {
 
     return (
         <div className={"EduExplore" + (Dark ? " Dark" : "")}>
-            <CatalogHeader Open={OpenPanel === "Settings"} Toggle={() => TogglePanel("Settings")} Close={() => SetOpenPanel(null)}
+            <CatalogHeader Account={Account} Open={OpenPanel === "Settings"} Toggle={() => TogglePanel("Settings")} Close={() => SetOpenPanel(null)}
                 View={View} Theme={Theme} SetView={SetView} SetTheme={ChangeTheme} />
             <main className="ExploreLayout">
                 <CatalogFilters Filters={Filters} Pending={Pending} Types={Types} Count={PendingCount}

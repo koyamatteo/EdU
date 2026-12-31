@@ -1,5 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 
+import { HeaderAccount, AccountMenu } from "../Account/HeaderAccount";
+import type { AccountView } from "@/features/accounts/validation";
+
 // Tipos //
 
 export type ViewMode = "Grid" | "List";
@@ -14,12 +17,13 @@ export function Icon({ Name, ClassName }: { Name: string; ClassName?: string }) 
 // Cabeçalho //
 
 type Props = {
+    Account: AccountView | null;
     Open: boolean; Toggle: () => void; Close: () => void;
     View: ViewMode; Theme: ThemeMode;
     SetView: (View: ViewMode) => void; SetTheme: (Theme: ThemeMode) => void;
 };
 
-export default function CatalogHeader({ Open, Toggle, Close, View, Theme, SetView, SetTheme }: Props) {
+export default function CatalogHeader({ Account, Open, Toggle, Close, View, Theme, SetView, SetTheme }: Props) {
     // Configurações - Opções //
 
     const Views = [{ Value: "Grid", Label: "Grade", Icon: "layout-grid" }, { Value: "List", Label: "Lista", Icon: "list" }] as const;
@@ -40,12 +44,10 @@ export default function CatalogHeader({ Open, Toggle, Close, View, Theme, SetVie
 
                 {/* Configurações */}
 
-                <button type="button" className="SettingsButton" aria-label="Configurações" aria-expanded={Open} aria-controls="SettingsPopUp" onClick={Toggle}>
-                    <Icon Name="settings" ClassName="SettingsIcon" />
-                </button>
-                <form className="SettingsPopUp" id="SettingsPopUp" hidden={!Open} onSubmit={Event => Event.preventDefault()}>
+                <HeaderAccount Account={Account} Next="/explorar" Open={Open} Toggle={Toggle} />
+                <div className="SettingsPopUp" id="SettingsPopUp" hidden={!Open}>
                     <div className="SettingsHeader">
-                        <h2>Configurações</h2>
+                        <h2>{Account ? "Conta e configurações" : "Configurações"}</h2>
                         <button type="button" className="CloseSettings" aria-label="Fechar configurações" onClick={Close}><Icon Name="x" /></button>
                     </div>
                     <fieldset>
@@ -69,7 +71,8 @@ export default function CatalogHeader({ Open, Toggle, Close, View, Theme, SetVie
                     <label htmlFor="Language">Idioma</label>
                     <select id="Language" disabled><option value="pt-BR">Português (BR)</option><option value="en">English</option></select>
                     <button type="button" className="ResetSettings" onClick={() => { SetView("Grid"); SetTheme("Auto"); }}>Restaurar padrão</button>
-                </form>
+                <AccountMenu Account={Account} Next="/explorar" />
+                </div>
             </nav>
         </header>
     );

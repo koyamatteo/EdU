@@ -36,6 +36,22 @@ export type Database = {
         }
         Relationships: []
       }
+      edu_admins: {
+        Row: {
+          granted_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          granted_at?: string
+          user_id: string
+        }
+        Update: {
+          granted_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           description: string | null
@@ -254,6 +270,33 @@ export type Database = {
             foreignKeyName: "extra_profiles_extra_id_fkey"
             columns: ["extra_id"]
             isOneToOne: true
+            referencedRelation: "extras"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      extra_representatives: {
+        Row: {
+          extra_id: string
+          granted_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          extra_id: string
+          granted_at?: string
+          user_id: string
+        }
+        Update: {
+          extra_id?: string
+          granted_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "extra_representatives_extra_id_fkey"
+            columns: ["extra_id"]
+            isOneToOne: false
             referencedRelation: "extras"
             referencedColumns: ["id"]
           },
@@ -552,6 +595,28 @@ export type Database = {
           code?: string
           kind?: string
           label?: string
+        }
+        Relationships: []
+      }
+      user_profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }

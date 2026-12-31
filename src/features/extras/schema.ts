@@ -38,7 +38,7 @@ export const ExtraSchema = z.object({
     Participation: z.object({ Text: OptionalText, Label: OptionalText, URL: OptionalURL }).nullable().optional(),
     Selection: z.object({ Start: Day, End: Day, Description: OptionalText, URL: OptionalURL }).nullable().optional(),
     Routine: z.object({ Audience: OptionalText, Workload: OptionalText, Meetings: OptionalText, Location: OptionalText }).nullable().optional(),
-    Events: z.array(z.object({ Name: Text, Date: Day, Time: OptionalText, Location: OptionalText, Description: OptionalText, URL: OptionalURL })).default([]),
+    Events: z.array(z.object({ Name: Text, Date: Day, Visibility: z.enum(["public", "internal"]).optional(), Time: OptionalText, Location: OptionalText, Description: OptionalText, URL: OptionalURL })).default([]),
     Sections: z.array(z.object({ Title: Text, Text: OptionalText, Label: OptionalText, URL: OptionalURL })).default([]),
     Areas: z.array(Text).default([]),
     Roles: z.array(z.object({ Name: Text, Icon: OptionalText, Task: OptionalText, Description: OptionalText, Skills: OptionalText, Tools: OptionalText, Training: OptionalText, Workload: OptionalText, Requirements: OptionalText, Project: OptionalText })).default([]),

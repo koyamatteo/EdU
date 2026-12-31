@@ -161,7 +161,7 @@ export function MapProfileRow(Row: ProfileRow, Today: string): Extra {
         Events: Ordered(Row.events).filter(Event =>
             Event.visibility === "public" && Event.editorial_status === "published"
         ).map(Event => ({
-            Name: Event.name, Date: EventDate(Event), Time: EventTime(Event), Location: Event.location,
+            Name: Event.name, Date: EventDate(Event), Visibility: "public" as const, Time: EventTime(Event), Location: Event.location,
             Description: Event.description, URL: Event.url
         })),
         Sections: Ordered(Row.profile_sections).map(Section => ({

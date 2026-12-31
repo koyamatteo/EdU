@@ -1,0 +1,304 @@
+/* Fontes */
+
+@font-face {
+    font-family: Inter;
+    src: url("/Fonts/Inter_400Regular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url("/Fonts/Inter_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Manrope;
+    src: url("/Fonts/Manrope_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* Conta - Cabeçalho */
+
+.EduExplore .SiteNav a.HeaderSignIn,
+.EduProfile .HeaderContent .SiteNav a.HeaderSignIn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #ffffff66;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.EduExplore .SiteNav a.HeaderSignIn:hover,
+.EduProfile .HeaderContent .SiteNav a.HeaderSignIn:hover {
+    background: var(--SettingsButtonBackground);
+    border-color: #ffffffbb;
+}
+
+.HeaderSignIn img,
+.HeaderAccountButton .AccountChevron {
+    width: 17px;
+    height: 17px;
+    filter: brightness(0) invert(1);
+    flex: none;
+}
+
+.EduExplore .SiteNav .HeaderAccountButton,
+.EduProfile .HeaderContent .SiteNav .HeaderAccountButton {
+    display: flex;
+    width: auto;
+    max-width: min(230px, 55vw);
+    height: auto;
+    min-height: 36px;
+    padding: 4px 7px;
+    gap: 9px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.86rem;
+}
+
+.AccountAvatar {
+    display: grid;
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    background: #dce9e0;
+    color: #284333;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.AccountName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.HeaderAccountButton .AccountChevron {
+    width: 14px;
+    height: 14px;
+}
+
+/* Conta - Menu */
+
+.AccountMenu {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--CardBorderAndDivider, var(--Divider));
+    padding: 12px 0;
+    display: grid;
+    gap: 10px;
+}
+
+.AccountSignOut {
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--CardBorderAndDivider, var(--Divider));
+    padding: 8px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font: inherit;
+    text-align: left;
+}
+
+.AccountSignOut:hover {
+    background: var(--CheckedBackground, var(--NeutralBackground));
+}
+
+/* Autenticação - Cores */
+
+body:has(> .EduAuth) { margin: 0; }
+
+.EduAuth {
+    --AuthBackground: #f8f8f6;
+    --AuthHeader: #353c3a;
+    --AuthPanel: #fff;
+    --AuthText: #19211e;
+    --AuthSecondary: #536159;
+    --AuthBorder: #d9dfda;
+    --AuthAccent: #20563f;
+    --AuthButton: #353c3a;
+    --AuthButtonText: #fff;
+    --AuthError: #9c332e;
+    --AuthNotice: #e7f1e9;
+    --AuthErrorBackground: #fbeeed;
+    color-scheme: light;
+    min-height: 100dvh;
+    background: var(--AuthBackground);
+    color: var(--AuthText);
+    font: 400 15px/1.5 Inter, system-ui, sans-serif;
+}
+
+.EduAuth.Dark {
+    --AuthBackground: #1c1e1d;
+    --AuthHeader: #151716;
+    --AuthPanel: #292d2b;
+    --AuthText: #ebeeec;
+    --AuthSecondary: #b3bcb7;
+    --AuthBorder: #414744;
+    --AuthAccent: #a2ddbd;
+    --AuthButton: #a2ddbd;
+    --AuthButtonText: #123021;
+    --AuthError: #ffc0bb;
+    --AuthNotice: #273c30;
+    --AuthErrorBackground: #4c2b29;
+    color-scheme: dark;
+}
+
+.EduAuth * { box-sizing: border-box; }
+
+/* Autenticação - Cabeçalho */
+
+.AuthHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px clamp(16px, 3vw, 32px);
+    min-height: 60px;
+    background: var(--AuthHeader);
+    color: #fff;
+}
+
+.AuthHeader a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.AuthWordmark {
+    font: 700 27px Manrope, system-ui, sans-serif;
+    letter-spacing: -1px;
+}
+
+.AuthBack { font-size: 13px; }
+.AuthBack:hover { text-decoration: underline; }
+
+/* Autenticação - Página */
+
+.AuthMain {
+    display: grid;
+    place-items: start center;
+    min-height: calc(100dvh - 60px);
+    padding: clamp(24px, 10vh, 100px) 16px 40px;
+}
+
+.AuthPanel {
+    width: min(100%, 410px);
+    padding: clamp(22px, 4vw, 34px);
+    background: var(--AuthPanel);
+    border: 1px solid var(--AuthBorder);
+    border-radius: 9px;
+}
+
+.AuthPanel h1 {
+    font: 700 1.65rem/1.2 Manrope, system-ui, sans-serif;
+    margin: 0 0 24px;
+    letter-spacing: -0.03em;
+}
+
+.AuthDescription { color: var(--AuthSecondary); margin: 0 0 20px; }
+
+/* Autenticação - Formulário */
+
+.AuthForm fieldset {
+    min-width: 0;
+    display: grid;
+    gap: 15px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.AuthForm label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.AuthForm input:not([type="hidden"]) {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--AuthBorder);
+    background: var(--AuthPanel);
+    color: var(--AuthText);
+    font: 400 1rem Inter, system-ui, sans-serif;
+    padding: 11px 12px;
+    border-radius: 5px;
+}
+
+.AuthSmallLink,
+.AuthAlternative a {
+    color: var(--AuthAccent);
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.AuthSmallLink:hover,
+.AuthAlternative a:hover { text-decoration: underline; }
+
+.AuthPrimary {
+    border: 0;
+    border-radius: 5px;
+    padding: 12px 14px;
+    background: var(--AuthButton);
+    color: var(--AuthButtonText);
+    font: 700 0.95rem Inter, system-ui, sans-serif;
+    cursor: pointer;
+    width: 100%;
+}
+
+.AuthPrimary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.AuthAlternative {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 23px;
+    color: var(--AuthSecondary);
+    font-size: 13px;
+}
+
+.AuthNotice {
+    border: 1px solid var(--AuthBorder);
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: var(--AuthSecondary);
+    margin: 0 0 15px;
+}
+
+.AuthForm .AuthNotice { margin: 0; }
+.AuthNotice.Success { background: var(--AuthNotice); color: var(--AuthAccent); }
+.AuthNotice.Error { background: var(--AuthErrorBackground); color: var(--AuthError); }
+
+.EduAuth :focus-visible {
+    outline: 2px solid var(--AuthAccent);
+    outline-offset: 3px;
+}
+.EduAuth .AuthHeader :focus-visible { outline-color: #fff; }
+
+/* Cabeçalho - Telas estreitas */
+
+@media (max-width: 480px) {
+    .HeaderSignIn { font-size: 12px; }
+    .EduExplore .SiteNav a.HeaderSignIn,
+    .EduProfile .HeaderContent .SiteNav a.HeaderSignIn { padding-inline: 6px; gap: 4px; }
+    .EduExplore .SiteNav .HeaderAccountButton,
+    .EduProfile .HeaderContent .SiteNav .HeaderAccountButton { gap: 5px; }
+    .AccountName { max-width: 92px; }
+}

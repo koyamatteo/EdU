@@ -2,7 +2,7 @@
 
 import "server-only";
 import { GetCatalogClient } from "@/lib/supabase/catalog";
-import { ExtraListSchema, ExtraSchema } from "./schema";
+import { ExtraListSchema, ExtraSchema, type Extra } from "./schema";
 import { MapCatalogRow, MapProfileRow, type CatalogRow } from "./databaseMapper";
 import { GetToday } from "./profile";
 
@@ -55,7 +55,18 @@ export async function ReadPublishedCatalog() {
         if (data.length < PageSize) break;
     }
 
-    return ExtraListSchema.parse(Rows.map(MapCatalogRow));
+    // Uma linha defeituosa não derruba as demais; os campos obrigatórios
+    // continuam estritos. Não disfarçar uma falha geral como catálogo vazio.
+    const Valid: Extra[] = [];
+    for (const [Index, Row] of Rows.entries()) {
+        try {
+            Valid.push(ExtraSchema.parse(MapCatalogRow(Row)));
+        } catch {
+            console.warn("[EdU] Registro publicado inválido no catálogo; posição:", Index);
+        }
+    }
+    if (Rows.length && !Valid.length) throw new Error("Nenhum registro publicado válido no catálogo.");
+    return ExtraListSchema.parse(Valid);
 }
 
 // Perfil //

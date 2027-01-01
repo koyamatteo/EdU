@@ -1,7 +1,7 @@
 // Dependências //
 
 import type { RefObject } from "react";
-import { HeaderAccount, AccountMenu } from "../Account/HeaderAccount";
+import { HeaderAccount, AccountSettingsPanel, NotificationsPanel, type HeaderPanel } from "../Account/HeaderAccount";
 import type { AccountView } from "@/features/accounts/validation";
 import { ProfileIcon } from "./ProfileUI";
 import type { ThemeMode } from "../Catalog/CatalogHeader";
@@ -12,10 +12,11 @@ export type TextSize = "Default" | "Large";
 
 type Props = {
     Account: AccountView | null; Next: string;
-    Open: boolean; Toggle: () => void; Close: () => void;
+    Open: HeaderPanel | null; Toggle: (Panel: HeaderPanel) => void; Close: () => void;
     Theme: ThemeMode; Size: TextSize;
     OnTheme: (Theme: ThemeMode) => void; OnSize: (Size: TextSize) => void;
     About: () => void; ButtonRef: RefObject<HTMLButtonElement | null>; PanelRef: RefObject<HTMLDivElement | null>;
+    NotificationButtonRef: RefObject<HTMLButtonElement | null>; NotificationPanelRef: RefObject<HTMLDivElement | null>;
 };
 
 const CatalogURL = "/explorar";
@@ -23,30 +24,26 @@ const CatalogURL = "/explorar";
 const Themes = [
     ["Light", "Claro", "sun"],
     ["Dark", "Escuro", "moon"],
-    ["Auto", "Automático", "monitor"]
+    ["Auto", "Auto", "monitor"]
 ] as const;
 
 // Cabeçalho //
 
-export default function ProfileHeader({ Account, Next, Open, Toggle, Close, Theme, Size, OnTheme, OnSize, About, ButtonRef, PanelRef }: Props) {
+export default function ProfileHeader({ Account, Next, Open, Toggle, Close, Theme, Size, OnTheme, OnSize, About, ButtonRef, PanelRef, NotificationButtonRef, NotificationPanelRef }: Props) {
     return (
         <header className="SiteHeader">
-            <div className="Wrap HeaderContent">
+            <div className="HeaderContent">
                 <a className="Wordmark" href={CatalogURL + "#Inicio"} aria-label="EdU, início">EdU</a>
                 <nav className="SiteNav" aria-label="Navegação principal">
                     <a href={CatalogURL + "#Inicio"}>Início</a>
                     <a href={CatalogURL + "#Catalogo"} aria-current="true">Explorar</a>
                     <button id="AboutButton" type="button" onClick={About}>Sobre</button>
-                    <HeaderAccount Account={Account} Next={Next} Open={Open} Toggle={Toggle} ButtonRef={ButtonRef} />
                 </nav>
+                <HeaderAccount Account={Account} Next={Next} Open={Open} Toggle={Toggle} ButtonRef={ButtonRef} NotificationButtonRef={NotificationButtonRef} />
 
                 {/* Configurações */}
 
-                <div ref={PanelRef} className="SettingsPopUp" id="SettingsPopUp" aria-label={Account ? "Conta e configurações" : "Configurações do perfil"} hidden={!Open}>
-                    <div className="SettingsHeader">
-                        <h2>{Account ? "Conta e configurações" : "Configurações"}</h2>
-                        <button className="CloseSettings" type="button" aria-label="Fechar configurações" onClick={Close}><ProfileIcon Name="x" ClassName="" /></button>
-                    </div>
+                <AccountSettingsPanel Account={Account} Next={Next} Open={Open === "Settings"} Close={Close} PanelRef={PanelRef}>
                     <fieldset>
                         <legend>Tamanho do texto</legend>
                         <div className="SettingsOptions">
@@ -62,11 +59,10 @@ export default function ProfileHeader({ Account, Next, Open, Toggle, Close, Them
                             </label>)}
                         </div>
                     </fieldset>
-                    <label htmlFor="Language">Idioma</label>
-                    <select id="Language" disabled><option>Português (BR)</option><option>English</option></select>
+                    <div className="SettingsLanguage"><span>Idioma</span><span>Português (BR)</span></div>
                     <button className="ResetSettings" type="button" onClick={() => { OnTheme("Auto"); OnSize("Default"); }}>Restaurar padrão</button>
-                <AccountMenu Account={Account} Next={Next} />
-                </div>
+                </AccountSettingsPanel>
+                <NotificationsPanel Account={Account} Open={Open === "Notifications"} Close={Close} PanelRef={NotificationPanelRef} />
             </div>
         </header>
     );

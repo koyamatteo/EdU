@@ -21,88 +21,116 @@
     font-display: swap;
 }
 
+/* Cabeçalho - Proporções */
+
+.EduExplore, .EduProfile, .EduAuth {
+    --HeaderHeight: clamp(52px, calc(41.42px + 1.29vw), 60px);
+    --HeaderPadding: clamp(12px, calc(1.42px + 1.29vw), 20px);
+    --HeaderWordmarkSize: clamp(20px, calc(9.42px + 1.29vw), 28px);
+    --HeaderNavSize: clamp(13px, calc(9.03px + .484vw), 16px);
+    --HeaderNavGap: clamp(11px, calc(-11.48px + 2.742vw), 28px);
+    --HeaderControlSize: clamp(32px, calc(26.71px + .645vw), 36px);
+    --HeaderControlGap: clamp(7px, calc(3.03px + .484vw), 10px);
+    --HeaderIconSize: clamp(19px, calc(16.35px + .3226vw), 21px);
+    --HeaderUnderline: #dceae2;
+    --AvatarSize: clamp(27px, calc(20.39px + .8065vw), 32px);
+    --AvatarBackground: #dce9e0;
+    --AvatarText: #284333;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url("/Fonts/Inter_500Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
 /* Conta - Cabeçalho */
 
-.EduExplore .SiteNav a.HeaderSignIn,
-.EduProfile .HeaderContent .SiteNav a.HeaderSignIn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 10px;
-    border: 1px solid #ffffff66;
-    border-radius: 6px;
-    color: #fff;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.EduExplore .SiteNav a.HeaderSignIn:hover,
-.EduProfile .HeaderContent .SiteNav a.HeaderSignIn:hover {
-    background: var(--SettingsButtonBackground);
-    border-color: #ffffffbb;
-}
-
-.HeaderSignIn img,
-.HeaderAccountButton .AccountChevron {
-    width: 17px;
-    height: 17px;
-    filter: brightness(0) invert(1);
-    flex: none;
-}
-
-.EduExplore .SiteNav .HeaderAccountButton,
-.EduProfile .HeaderContent .SiteNav .HeaderAccountButton {
+.HeaderActions {
     display: flex;
-    width: auto;
-    max-width: min(230px, 55vw);
-    height: auto;
-    min-height: 36px;
-    padding: 4px 7px;
-    gap: 9px;
+    align-items: center;
+    gap: var(--HeaderControlGap);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.EduExplore .HeaderActions .HeaderAction,
+.EduProfile .HeaderActions .HeaderAction {
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--HeaderControlSize);
+    width: var(--HeaderControlSize);
+    height: var(--HeaderControlSize);
+    padding: 0;
     color: #fff;
-    font-family: inherit;
-    font-size: 0.86rem;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.EduExplore .HeaderActions .HeaderAction:hover,
+.EduProfile .HeaderActions .HeaderAction:hover,
+.EduExplore .HeaderActions .HeaderAction[aria-expanded="true"],
+.EduProfile .HeaderActions .HeaderAction[aria-expanded="true"] {
+    background: var(--SettingsButtonBackground);
+    text-decoration: none;
+}
+
+.EduExplore .HeaderActions .HeaderAction:focus-visible,
+.EduProfile .HeaderActions .HeaderAction:focus-visible { outline-color: #fff; }
+
+.HeaderActions .HeaderAction img {
+    width: var(--HeaderIconSize);
+    height: var(--HeaderIconSize);
+    filter: brightness(0) invert(1);
 }
 
 .AccountAvatar {
     display: grid;
-    flex: 0 0 29px;
-    width: 29px;
-    height: 29px;
+    flex: 0 0 var(--AvatarSize);
+    width: var(--AvatarSize);
+    height: var(--AvatarSize);
     place-items: center;
-    background: #dce9e0;
-    color: #284333;
+    background: var(--AvatarBackground);
+    color: var(--AvatarText);
     border-radius: 50%;
-    font-weight: 700;
-    font-size: 11px;
-}
-
-.AccountName {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.HeaderAccountButton .AccountChevron {
-    width: 14px;
-    height: 14px;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 500;
+    font-size: clamp(11px, .85vw, 13px);
+    line-height: 1;
 }
 
 /* Conta - Menu */
 
+.AccountIdentity {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.AccountIdentity .AccountAvatar { --AvatarSize: 33px; }
+
 .AccountMenu {
     grid-column: 1 / -1;
     border-top: 1px solid var(--CardBorderAndDivider, var(--Divider));
-    padding: 12px 0;
-    display: grid;
-    gap: 10px;
+    padding: 7px 0 0;
 }
 
-.AccountSignOut {
+.EduExplore .AccountMenu .AccountSignOut,
+.EduProfile .AccountMenu .AccountSignOut {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     color: inherit;
     background: transparent;
-    border: 1px solid var(--CardBorderAndDivider, var(--Divider));
-    padding: 8px 10px;
+    border: 0;
+    padding: 9px 8px;
     border-radius: 5px;
     cursor: pointer;
     width: 100%;
@@ -110,8 +138,23 @@
     text-align: left;
 }
 
-.AccountSignOut:hover {
+.AccountSignOut img { width: 17px; height: 17px; }
+
+.EduExplore .AccountMenu .AccountSignOut:hover,
+.EduProfile .AccountMenu .AccountSignOut:hover {
     background: var(--CheckedBackground, var(--NeutralBackground));
+    text-decoration: none;
+}
+
+/* Notificações */
+
+.EduExplore .NotificationsPopUp .NotificationsEmpty,
+.EduProfile .NotificationsPopUp .NotificationsEmpty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 20px 0 24px;
+    text-align: center;
+    color: var(--CardCategoryText, var(--SecondaryText));
 }
 
 /* Autenticação - Cores */
@@ -163,8 +206,8 @@ body:has(> .EduAuth) { margin: 0; }
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 13px clamp(16px, 3vw, 32px);
-    min-height: 60px;
+    padding: 0 var(--HeaderPadding);
+    min-height: var(--HeaderHeight);
     background: var(--AuthHeader);
     color: #fff;
 }
@@ -175,19 +218,19 @@ body:has(> .EduAuth) { margin: 0; }
 }
 
 .AuthWordmark {
-    font: 700 27px Manrope, system-ui, sans-serif;
-    letter-spacing: -1px;
+    font: 700 var(--HeaderWordmarkSize) Manrope, system-ui, sans-serif;
+    letter-spacing: -0.045em;
 }
 
-.AuthBack { font-size: 13px; }
-.AuthBack:hover { text-decoration: underline; }
+.AuthBack { font-size: var(--HeaderNavSize); }
+.AuthBack:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
 /* Autenticação - Página */
 
 .AuthMain {
     display: grid;
     place-items: start center;
-    min-height: calc(100dvh - 60px);
+    min-height: calc(100dvh - var(--HeaderHeight));
     padding: clamp(24px, 10vh, 100px) 16px 40px;
 }
 
@@ -235,6 +278,41 @@ body:has(> .EduAuth) { margin: 0; }
     padding: 11px 12px;
     border-radius: 5px;
 }
+
+/* Autenticação - Senha */
+
+.AuthPasswordField {
+    display: grid;
+    gap: 6px;
+}
+
+.AuthPasswordInput {
+    position: relative;
+    display: flex;
+}
+
+.AuthForm .AuthPasswordInput input { padding-right: 46px; }
+
+.AuthPasswordToggle {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    bottom: 3px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    border: 0;
+    border-radius: 4px;
+    padding: 0;
+    color: var(--AuthSecondary);
+    background: transparent;
+    cursor: pointer;
+}
+
+.AuthPasswordToggle img { width: 19px; height: 19px; opacity: 0.7; }
+.AuthPasswordToggle:hover:not(:disabled) { background: var(--AuthNotice); }
+.AuthPasswordToggle:disabled { cursor: not-allowed; opacity: 0.5; }
+.EduAuth.Dark .AuthPasswordToggle img { filter: brightness(0) invert(1); }
 
 .AuthSmallLink,
 .AuthAlternative a {
@@ -294,11 +372,95 @@ body:has(> .EduAuth) { margin: 0; }
 
 /* Cabeçalho - Telas estreitas */
 
-@media (max-width: 480px) {
-    .HeaderSignIn { font-size: 12px; }
-    .EduExplore .SiteNav a.HeaderSignIn,
-    .EduProfile .HeaderContent .SiteNav a.HeaderSignIn { padding-inline: 6px; gap: 4px; }
-    .EduExplore .SiteNav .HeaderAccountButton,
-    .EduProfile .HeaderContent .SiteNav .HeaderAccountButton { gap: 5px; }
-    .AccountName { max-width: 92px; }
+@media (max-width: 420px) {
+    .EduExplore, .EduProfile, .EduAuth {
+        --HeaderPadding: 9px;
+        --HeaderNavSize: 12px;
+        --HeaderNavGap: 8px;
+        --HeaderControlGap: 3px;
+    }
+}
+
+@media (pointer: coarse) {
+    .EduExplore, .EduProfile { --HeaderControlSize: 40px; }
+    .EduExplore .HeaderActions .HeaderAction,
+    .EduProfile .HeaderActions .HeaderAction { height: 44px; }
+}
+
+
+/* Preferências e conta — dois níveis, sem divisores redundantes. */
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: min(clamp(270px, 22vw, 320px), calc(100vw - 20px));
+    padding: 12px 16px;
+    color: var(--CardText, var(--ProfileText));
+    font-size: clamp(13px, .95vw, 14px);
+    align-items: start;
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .SettingsHeader {
+    gap: 9px;
+    border: 0;
+    padding: 0;
+    justify-content: flex-start;
+}
+.AccountSettingsPanel .SettingsHeader h2, .AccountSettingsPanel .AccountIdentity strong {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.AccountSettingsPanel .CloseSettings { margin-left: auto; flex-shrink: 0; }
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel fieldset {
+    padding: 0;
+    border: 0;
+    margin: 0;
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel legend {
+    font-weight: 500;
+    color: var(--CardCategoryText, var(--SecondaryText));
+    margin: 0 0 7px;
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .SettingsOptions {
+    padding: 3px;
+    gap: 3px;
+    border-radius: 6px;
+    background: var(--FilterHoverBackground);
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .SettingsOptions label {
+    border: 0;
+    background: transparent;
+    min-height: 32px;
+    padding: 7px 3px;
+    border-radius: 4px;
+    gap: 5px;
+    box-shadow: none;
+    font-size: clamp(12px, .975vw, 14px);
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .SettingsOptions label:has(input:checked) {
+    background: var(--FilterActiveBackground);
+    color: var(--FilterActiveText);
+    font-weight: 600;
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .ThemeOptions label { flex-direction: row; min-height: 34px; gap: 4px; font-size: clamp(11px, .9vw, 13px); }
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .ThemeOptions img { width: 15px; height: 15px; }
+.AccountSettingsPanel .SettingsLanguage {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: var(--CardCategoryText, var(--SecondaryText)); font-size: 12px;
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .ResetSettings {
+    margin: 0; padding: 4px 0; border: 0; font-size: 12px;
+}
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .AccountMenuRow,
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .SettingsBack {
+    display: flex; align-items: center; gap: 9px; border: 0; background: transparent;
+    color: inherit; font: inherit; border-radius: 5px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.AccountMenuRow img, .SettingsBack img { width: 18px; height: 18px; flex-shrink: 0; }
+.AccountMenuChevron { margin-left: auto; font-size: 20px; line-height: 1; }
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel .SettingsBack { padding: 6px; }
+:is(.EduExplore, .EduProfile) .AccountSettingsPanel :is(.AccountMenuRow,.SettingsBack):hover { background: var(--FilterHoverBackground); }
+@media (prefers-reduced-motion: no-preference) {
+    :is(.EduExplore, .EduProfile) .AccountSettingsPanel:not([hidden]) { animation: SettingsAppear 150ms ease-out; }
+    @keyframes SettingsAppear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 }

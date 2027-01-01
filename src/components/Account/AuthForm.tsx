@@ -1,10 +1,33 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
+
 // Dependências //
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { ConfirmEmail, RecoverPassword, ResetPassword, SignIn, SignUp } from "@/features/accounts/actions";
 import { GetAuthPageURL, type AuthState } from "@/features/accounts/validation";
+
+// Senhas //
+
+function PasswordField({ Name, Label, AutoComplete, MinLength }: {
+    Name: "Password" | "ConfirmPassword"; Label: string; AutoComplete: "current-password" | "new-password"; MinLength: number;
+}) {
+    const [Visible, SetVisible] = useState(false);
+    const Id = "Auth" + Name;
+    const Description = Name === "ConfirmPassword" ? "confirmação de senha" : "senha";
+    return <div className="AuthPasswordField">
+        <label htmlFor={Id}>{Label}</label>
+        <div className="AuthPasswordInput">
+            <input id={Id} type={Visible ? "text" : "password"} name={Name} autoComplete={AutoComplete} minLength={MinLength} maxLength={128} required />
+            <button type="button" className="AuthPasswordToggle" aria-label={(Visible ? "Ocultar " : "Mostrar ") + Description}
+                data-tooltip={(Visible ? "Ocultar " : "Mostrar ") + Description}
+                aria-controls={Id} onClick={() => SetVisible(Current => !Current)}>
+                <img src={Visible ? "/Images/Icons/eye-off.svg" : "/Images/Icons/eye.svg"} alt="" />
+            </button>
+        </div>
+    </div>;
+}
 
 // Formulários //
 
@@ -37,9 +60,8 @@ export default function AuthForm({ Mode, Enabled, Next, Token, ConfirmType }: Pr
                 {(Mode === "login" || Mode === "register" || Mode === "recover") &&
                     <label>E-mail<input type="email" name="Email" autoComplete="email" placeholder="nome@exemplo.com" maxLength={254} required /></label>}
                 {(Mode === "login" || Mode === "register" || Mode === "reset") &&
-                    <label>{Mode === "reset" ? "Nova senha" : "Senha"}<input type="password" name="Password" autoComplete={Mode === "login" ? "current-password" : "new-password"}
-                        minLength={Mode === "login" ? 1 : 8} maxLength={128} required /></label>}
-                {(Mode === "register" || Mode === "reset") && <label>Confirmar senha<input type="password" name="ConfirmPassword" autoComplete="new-password" minLength={8} maxLength={128} required /></label>}
+                    <PasswordField Name="Password" Label={Mode === "reset" ? "Nova senha" : "Senha"} AutoComplete={Mode === "login" ? "current-password" : "new-password"} MinLength={Mode === "login" ? 1 : 8} />}
+                {(Mode === "register" || Mode === "reset") && <PasswordField Name="ConfirmPassword" Label="Confirmar senha" AutoComplete="new-password" MinLength={8} />}
                 {Mode === "login" && <a className="AuthSmallLink" href={GetAuthPageURL("/recuperar-senha", Next)}>Esqueci minha senha</a>}
                 {State.Message && <p className={"AuthNotice" + (State.Success ? " Success" : " Error")} role="status">{State.Message}</p>}
                 <button className="AuthPrimary" type="submit" disabled={Disabled}>{Pending ? "Aguarde..." : Labels[Mode]}</button>

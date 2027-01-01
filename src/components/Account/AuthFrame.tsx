@@ -23,7 +23,7 @@ export default function AuthFrame({ Next, children }: { Next: string; children: 
     return <div className={"EduAuth" + (Dark ? " Dark" : "")}>
         <header className="AuthHeader">
             <a href="/explorar" className="AuthWordmark" aria-label="EdU">EdU</a>
-            <a href={Next} className="AuthBack">Voltar ao EdU</a>
+            <a href={Next} className="AuthBack">Voltar</a>
         </header>
         <main className="AuthMain">
             <section className="AuthPanel">{children}</section>

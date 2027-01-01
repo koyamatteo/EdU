@@ -146,7 +146,7 @@ export default function ProfileBody({ Extra, Today, Active, Navigate }: { Extra:
                             <h2>Agenda</h2>
                             <div id="Events">{Events.map((Event, Index) => <Disclosure key={Event.Name + Index} Title={Event.Name}
                                 Subtitle={[Event.Visibility === "public" ? "Público" : Event.Visibility === "internal" ? "Privado" : "", Event.Time, Event.Location].filter(Boolean).join(" - ")}
-                                Leading={<time dateTime={Event.Date} className="EventDate" title={DateBR(Event.Date)} aria-label={DateBR(Event.Date)}><span>{Event.Date.slice(8, 10)}</span><span>{new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" }).format(new Date(Event.Date + "T00:00:00Z")).replace(".", "").toUpperCase()}</span></time>}
+                                Leading={<time dateTime={Event.Date} className="EventDate" data-tooltip={DateBR(Event.Date)} aria-label={DateBR(Event.Date)} tabIndex={0}><span>{Event.Date.slice(8, 10)}</span><span>{new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" }).format(new Date(Event.Date + "T00:00:00Z")).replace(".", "").toUpperCase()}</span></time>}
                                 Expandable={HasText(Event.Description) || ValidURL(Event.URL)}>
                                 {HasText(Event.Description) && <p>{Event.Description}</p>}
                                 {ValidURL(Event.URL) && <ExternalLink Label="Ver evento" URL={Event.URL} />}

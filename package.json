@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/test-catalog.mjs scripts/test-profile.mjs scripts/test-database-mapper.mjs scripts/test-account-foundation.mjs scripts/test-accounts.mjs",
     "test:e2e": "playwright test",
+    "test:e2e:auth": "playwright test --config=playwright.auth.config.ts",
     "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json"
   },
   "dependencies": {

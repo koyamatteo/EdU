@@ -4,6 +4,7 @@ import "server-only";
 import { cache } from "react";
 import { RawExtras } from "@/data/extras";
 import { ExtraListSchema, type CatalogExtra, type Extra } from "./schema";
+import { ValidURL } from "./profile";
 import { ReadPublishedCatalog, ReadPublishedProfile } from "./supabaseRepository";
 
 // Fonte de dados //
@@ -23,7 +24,7 @@ function LocalExtras() {
 function CatalogRecord({ Id, Slug, Name, Category, Description, Type, CategoryFilter, Institute, Interests, Logo, Areas, Contacts }: Extra): CatalogExtra {
     return {
         Id, Slug, Name, Category, Description, Type, CategoryFilter, Institute, Interests, Logo, Areas,
-        Contacts: Contacts.filter(Contact => Contact.Featured && /^https?:\/\//.test(Contact.URL))
+        Contacts: Contacts.filter(Contact => Contact.Featured && ValidURL(Contact.URL))
     };
 }
 

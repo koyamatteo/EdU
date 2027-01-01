@@ -1,7 +1,8 @@
 // Dependências //
 
 import { Icon } from "./CatalogHeader";
-import type { CatalogFilters as FilterState } from "@/features/extras/search";
+import { UnitNames, type CatalogFilters as FilterState } from "@/features/extras/search";
+import FilterSelect from "./FilterSelect";
 
 // Áreas de interesse //
 
@@ -22,10 +23,12 @@ const Categories = [
 
 // Institutos e faculdades //
 
-const Units = {
-    Faculdades: "FCA FCF FCM FE FEA FEAGRI FECFAU FEEC FEF FEM FENF FEQ FOP FT".split(" "),
-    Institutos: "IA IB IC IE IEL IFCH IFGW IG IMECC IQ".split(" ")
-};
+const Units = [
+    { Value: "", Label: "Todos" },
+    ...Object.keys(UnitNames).sort((A, B) => A.localeCompare(B, "pt-BR")).map(Unit => ({
+        Value: Unit, Label: Unit, SearchText: UnitNames[Unit]
+    }))
+];
 
 // Filtros //
 
@@ -44,11 +47,11 @@ export default function CatalogFilters({ Filters, Pending, Types, Count, Open, T
 
             <div className="Filter">
                 <h2>Filtros</h2>
-                <button type="button" className="FilterButton" aria-label="Filtros adicionais" aria-expanded={Open} aria-controls="FiltersPopUp" onClick={Toggle}><Icon Name="sliders-horizontal" /></button>
+                <button type="button" className="FilterButton" aria-label="Filtros adicionais" data-tooltip={Open ? undefined : "Filtros adicionais"} aria-expanded={Open} aria-controls="FiltersPopUp" onClick={Toggle}><Icon Name="sliders-horizontal" /></button>
                 <div className="FiltersPopUp" id="FiltersPopUp" hidden={!Open}>
                     <section className="FilterHeader">
                         <h3>Área de Interesse</h3>
-                        <button type="button" className="CloseFilters" aria-label="Fechar filtros" onClick={Close}><Icon Name="x" /></button>
+                        <button type="button" className="CloseFilters" aria-label="Fechar filtros" data-tooltip="Fechar filtros" onClick={Close}><Icon Name="x" /></button>
                     </section>
 
                     {/* Áreas de interesse */}
@@ -65,12 +68,8 @@ export default function CatalogFilters({ Filters, Pending, Types, Count, Open, T
 
                     <div className="InstituteGroup">
                         <label htmlFor="InstituteFilter">Institutos</label>
-                        <select className="InstituteFilter" id="InstituteFilter" value={Pending.Institute} onChange={Event => ChangePending({ Institute: Event.target.value })}>
-                            <option value="">Todos</option>
-                            {Object.entries(Units).map(([Label, Options]) => <optgroup key={Label} label={Label}>
-                                {Options.map(Unit => <option key={Unit} value={Unit}>{Unit}</option>)}
-                            </optgroup>)}
-                        </select>
+                        {Open && <FilterSelect Id="InstituteFilter" Label="Institutos" Value={Pending.Institute} Options={Units}
+                            Searchable Change={Institute => ChangePending({ Institute })} />}
                     </div>
 
                     {/* Rodapé */}
@@ -97,10 +96,9 @@ export default function CatalogFilters({ Filters, Pending, Types, Count, Open, T
 
             <div className="TypeGroup">
                 <label htmlFor="TypeFilter">Tipo de Extra</label>
-                <select className="TypeFilter" id="TypeFilter" value={Filters.Type} onChange={Event => Change({ Type: Event.target.value })}>
-                    <option value="">Todos</option>
-                    {Types.map(Type => <option key={Type} value={Type}>{Type}</option>)}
-                </select>
+                <FilterSelect Id="TypeFilter" Label="Tipo de Extra" Value={Filters.Type}
+                    Options={[{ Value: "", Label: "Todos" }, ...Types.map(Type => ({ Value: Type, Label: Type }))]}
+                    Change={Type => Change({ Type })} />
             </div>
         </aside>
     );

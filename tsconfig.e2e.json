@@ -3,6 +3,6 @@
     "compilerOptions": {
         "incremental": false
     },
-    "include": ["playwright.config.ts", "tests/e2e/**/*.ts"],
+    "include": ["playwright.config.ts", "playwright.auth.config.ts", "tests/e2e/**/*.ts", "tests/auth-e2e/**/*.ts"],
     "exclude": ["node_modules"]
 }

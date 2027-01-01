@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { RawExtras } from "../src/data/extras.ts";
 import { ExtraListSchema } from "../src/features/extras/schema.ts";
+import { ParseHoverPreview, ParsePreviewSpan } from "../src/features/extras/catalogPreferences.ts";
 import { EmptyFilters, GetMatchingExtras } from "../src/features/extras/search.ts";
 
 // Registros //
@@ -42,4 +43,32 @@ test("Categoria, instituto e interesses acumulam filtros", () => {
     const Expected = Extras.filter(Extra => Extra.Institute.includes("FEEC") && Extra.Interests.includes("Engenharia"));
     assert.ok(Expected.length > 0);
     assert.deepEqual(Find({ Institute: "FEEC", Interests: ["Engenharia"] }), Expected);
+});
+
+test("Pesquisa encontra nomes e siglas de unidades, interesses e áreas", () => {
+    const MatchesIC = Find({ Search: "IC" });
+    assert.deepEqual(MatchesIC.map(Extra => Extra.Slug), Extras.filter(Extra => Extra.Institute.includes("IC")).map(Extra => Extra.Slug));
+    assert.ok(Find({ Search: "Instuto de Computação" }).some(Extra => Extra.Name === "GAMUX"));
+    assert.ok(Find({ Search: "Instituto de Computação" }).some(Extra => Extra.Name === "GAMUX"));
+    assert.ok(Find({ Search: "Faculdade de Engenharia Elétrica" }).some(Extra => Extra.Name === "Phoenix"));
+    assert.ok(Find({ Search: "programacao" }).some(Extra => Extra.Name === "GAMUX"));
+    assert.ok(Find({ Search: "gamux", Institute: "FCM" }).length === 0);
+});
+
+test("Áreas específicas usam igualdade normalizada e filtros cumulativos", () => {
+    const Programming = Find({ Areas: ["programacao"] });
+    assert.deepEqual(Programming.map(Extra => Extra.Name).sort(), ["GAMUX", "Phoenix"]);
+    assert.deepEqual(Find({ Areas: ["Programação", "Game Jams"] }).map(Extra => Extra.Name), ["GAMUX"]);
+    assert.deepEqual(Find({ Areas: ["programa"] }), []);
+    assert.deepEqual(Find({ Areas: ["Programação"], Institute: "FEEC" }).map(Extra => Extra.Name), ["Phoenix"]);
+    assert.deepEqual(Find({ Areas: ["Programação"], Institute: "FCM" }), []);
+});
+
+test("Preferências de expansão padrão e valores locais inválidos", () => {
+    assert.equal(ParseHoverPreview(null), true);
+    assert.equal(ParseHoverPreview("false"), false);
+    assert.equal(ParseHoverPreview("invalid"), true);
+    assert.equal(ParsePreviewSpan(null), "All");
+    assert.equal(ParsePreviewSpan("2"), "2");
+    assert.equal(ParsePreviewSpan("5"), "All");
 });

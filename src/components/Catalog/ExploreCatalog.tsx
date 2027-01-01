@@ -3,10 +3,12 @@
 // Dependências //
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { MouseEvent, PointerEvent } from "react";
+import type { CSSProperties, MouseEvent, PointerEvent } from "react";
 import type { AccountView } from "@/features/accounts/validation";
 import type { CatalogExtra } from "@/features/extras/schema";
-import { EmptyFilters, GetMatchingExtras, type CatalogFilters as FilterState } from "@/features/extras/search";
+import { EmptyFilters, GetMatchingExtras, NormalizeText, type CatalogFilters as FilterState } from "@/features/extras/search";
+import { CatalogPreferenceKeys, ParseHoverPreview, ParsePreviewSpan, type PreviewSpan } from "@/features/extras/catalogPreferences";
+import type { HeaderPanel } from "../Account/HeaderAccount";
 import CatalogHeader, { Icon, type ThemeMode, type ViewMode } from "./CatalogHeader";
 import CatalogFilters, { InterestOptions } from "./CatalogFilters";
 import CatalogCard from "./CatalogCard";
@@ -15,7 +17,7 @@ import CatalogCard from "./CatalogCard";
 
 type PreviewState = { Id: string; Hover: boolean } | null;
 type ReturnState = { Filters: FilterState; Order: string[]; View: ViewMode; Scroll: number; PageScroll: number };
-type Panel = "Filters" | "Settings" | null;
+type Panel = "Filters" | HeaderPanel | null;
 
 // Ordenação //
 function Shuffle(IDs: string[]) {
@@ -46,6 +48,8 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
     const [Pending, SetPending] = useState<FilterState>(EmptyFilters);
     const [Order, SetOrder] = useState(() => Extras.map(Extra => Extra.Id));
     const [View, SetView] = useState<ViewMode>("Grid");
+    const [HoverEnabled, SetHoverEnabled] = useState(true);
+    const [Span, SetSpan] = useState<PreviewSpan>("All");
     const [Theme, SetTheme] = useState<ThemeMode>("Auto");
     const [SystemDark, SetSystemDark] = useState(false);
     const [OpenPanel, SetOpenPanel] = useState<Panel>(null);
@@ -54,9 +58,11 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
     // Referências //
 
     const Catalog = useRef<HTMLElement>(null);
+    const SearchInput = useRef<HTMLInputElement>(null);
     const PreviewRef = useRef<PreviewState>(null);
     const HoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const CloseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const ScrollTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     // Ordenação e filtros //
 
@@ -73,6 +79,7 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
     function ClearTimers() {
         clearTimeout(HoverTimer.current);
         clearTimeout(CloseTimer.current);
+        clearTimeout(ScrollTimer.current);
     }
 
     function UpdatePreview(Next: PreviewState) {
@@ -81,11 +88,55 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
         SetPreview(Next);
     }
 
+    function TogglePreview(Id: string) {
+        if (PreviewRef.current?.Id === Id) { UpdatePreview(null); return; }
+        UpdatePreview({ Id, Hover: false });
+        const Reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        ScrollTimer.current = setTimeout(() => {
+            if (PreviewRef.current?.Id !== Id) return;
+            const Element = document.getElementById("CardPreview-" + Id);
+            if (!Element) return;
+            const Bounds = Element.getBoundingClientRect();
+            const Container = Catalog.current?.getBoundingClientRect();
+            const Top = Math.max(0, Container?.top ?? 0);
+            const Bottom = Math.min(window.innerHeight, Container?.bottom ?? window.innerHeight);
+            if (Bounds.bottom > Bottom || Bounds.top < Top) {
+                Element.scrollIntoView({ block: "nearest", behavior: Reduced ? "instant" : "smooth" });
+            }
+        }, Reduced ? 0 : 260);
+    }
+
     // Filtros //
 
     function ChangeFilters(Update: Partial<FilterState>) {
         UpdatePreview(null);
         SetFilters(Current => ({ ...Current, ...Update }));
+    }
+
+    function ToggleArea(Area: string) {
+        const Key = NormalizeText(Area);
+        const Active = Filters.Areas.some(Value => NormalizeText(Value) === Key);
+        ChangeFilters({ Areas: Active ? Filters.Areas.filter(Value => NormalizeText(Value) !== Key) : [...Filters.Areas, Area] });
+        Catalog.current?.scrollTo({ top: 0, behavior: "instant" });
+        // No formato móvel, a página (em vez do catálogo) possui a rolagem.
+        if (window.matchMedia("(max-width: 719px)").matches) {
+            document.getElementById("SearchText")?.scrollIntoView({ block: "nearest", behavior: "instant" });
+        }
+    }
+
+    // Preferências da prévia //
+
+    function ChangeHover(Next: boolean) {
+        SetHoverEnabled(Next);
+        ClearTimers();
+        if (!Next && PreviewRef.current?.Hover) UpdatePreview(null);
+        try { localStorage.setItem(CatalogPreferenceKeys.Hover, String(Next)); } catch { return; }
+    }
+
+    function ChangeSpan(Next: PreviewSpan) {
+        SetSpan(Next);
+        UpdatePreview(null);
+        try { localStorage.setItem(CatalogPreferenceKeys.Span, Next); } catch { return; }
     }
 
     // Painéis //
@@ -120,10 +171,14 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
         let Cancelled = false;
         const Frame = requestAnimationFrame(() => {
             SetTheme(ReadTheme());
+            try {
+                SetHoverEnabled(ParseHoverPreview(localStorage.getItem(CatalogPreferenceKeys.Hover)));
+                SetSpan(ParsePreviewSpan(localStorage.getItem(CatalogPreferenceKeys.Span)));
+            } catch { /* Preferências permanecem no padrão. */ }
             SetSystemDark(System.matches);
             if (State && Array.isArray(State.Order) && State.Filters) {
-                SetFilters(State.Filters);
-                SetPending(State.Filters);
+                SetFilters({ ...EmptyFilters, ...State.Filters });
+                SetPending({ ...EmptyFilters, ...State.Filters });
                 SetOrder(State.Order);
                 SetView(State.View);
                 void document.fonts.ready.then(() => requestAnimationFrame(() => {
@@ -141,10 +196,15 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
             if (!Event.persisted) return;
             clearTimeout(HoverTimer.current);
             clearTimeout(CloseTimer.current);
+            clearTimeout(ScrollTimer.current);
             PreviewRef.current = null;
             SetPreview(null);
             SetOpenPanel(null);
             SetTheme(ReadTheme());
+            try {
+                SetHoverEnabled(ParseHoverPreview(localStorage.getItem(CatalogPreferenceKeys.Hover)));
+                SetSpan(ParsePreviewSpan(localStorage.getItem(CatalogPreferenceKeys.Span)));
+            } catch { /* Preferências permanecem no padrão. */ }
             SetSystemDark(System.matches);
         };
         System.addEventListener("change", SystemChanged);
@@ -156,6 +216,7 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
             window.removeEventListener("pageshow", PageShown);
             clearTimeout(HoverTimer.current);
             clearTimeout(CloseTimer.current);
+            clearTimeout(ScrollTimer.current);
         };
     }, [Extras]);
 
@@ -165,23 +226,29 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
         function ClosePreview() {
             clearTimeout(HoverTimer.current);
             clearTimeout(CloseTimer.current);
+            clearTimeout(ScrollTimer.current);
             PreviewRef.current = null;
             SetPreview(null);
         }
         function ClickOutside(Event: globalThis.MouseEvent) {
-            const Target = Event.target;
-            if (!(Target instanceof Element)) return;
-            if (OpenPanel === "Settings" && !Target.closest(".SettingsPopUp, .SettingsButton")) SetOpenPanel(null);
-            if (OpenPanel === "Filters" && !Target.closest(".FiltersPopUp, .FilterButton")) SetOpenPanel(null);
+            // O caminho do evento preserva o painel original mesmo quando
+            // React troca o conteúdo do menu durante o clique.
+            const Path = Event.composedPath();
+            const Within = (Selector: string) => Path.some(Item => Item instanceof Element && Item.matches(Selector));
+            if ((OpenPanel === "Settings" || OpenPanel === "Notifications") && !Within(".SettingsPopUp, .HeaderActions")) SetOpenPanel(null);
+            if (OpenPanel === "Filters" && !Within(".FiltersPopUp, .FilterButton")) SetOpenPanel(null);
             const Open = PreviewRef.current;
-            if (Open && Target.closest("[data-extra-id]")?.getAttribute("data-extra-id") !== Open.Id) {
-                if (!Target.closest(".CardChevronRight")) ClosePreview();
+            if (Open && !Within('[data-extra-id="' + CSS.escape(Open.Id) + '"]')) {
+                if (!Within(".CardChevronRight")) ClosePreview();
             }
         }
         function Escape(Event: KeyboardEvent) {
-            if (Event.key !== "Escape") return;
+            if (Event.key !== "Escape" || Event.defaultPrevented) return;
+            // O primeiro Escape pertence à lista interna, não ao painel de filtros.
+            if (Event.target instanceof Element &&
+                Event.target.closest(".FilterSelect")?.querySelector('.FilterSelectTrigger[aria-expanded="true"]')) return;
             if (OpenPanel) {
-                document.querySelector<HTMLButtonElement>(OpenPanel === "Settings" ? ".SettingsButton" : ".FilterButton")?.focus();
+                document.querySelector<HTMLButtonElement>(OpenPanel === "Settings" ? ".SettingsButton" : OpenPanel === "Notifications" ? ".NotificationsButton" : ".FilterButton")?.focus();
                 SetOpenPanel(null);
             } else if (PreviewRef.current) {
                 const Card = document.querySelector<HTMLElement>('[data-extra-id="' + CSS.escape(PreviewRef.current.Id) + '"]');
@@ -200,7 +267,7 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
     // Prévia - Mouse //
 
     function HoverCard(Id: string, Event: PointerEvent<HTMLElement>) {
-        if (Event.pointerType !== "mouse" || Event.buttons || OpenPanel) return;
+        if (!HoverEnabled || Event.pointerType !== "mouse" || Event.buttons || OpenPanel) return;
         const Current = PreviewRef.current;
         if (Current?.Id === Id) { clearTimeout(CloseTimer.current); return; }
         if (Current && !Current.Hover) return;
@@ -218,7 +285,7 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
             clearTimeout(CloseTimer.current);
             CloseTimer.current = setTimeout(() => {
                 if (PreviewRef.current?.Id === Id && PreviewRef.current.Hover) UpdatePreview(null);
-            }, 300);
+            }, 450);
         }
     }
 
@@ -240,15 +307,20 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
                 Value,
                 Label,
                 Kind: "Interest"
-            }))
+            })),
+        ...Filters.Areas.map(Area => ({ Value: Area, Label: Area, Kind: "Area" }))
     ];
 
     // Estrutura //
 
     return (
         <div className={"EduExplore" + (Dark ? " Dark" : "")}>
-            <CatalogHeader Account={Account} Open={OpenPanel === "Settings"} Toggle={() => TogglePanel("Settings")} Close={() => SetOpenPanel(null)}
-                View={View} Theme={Theme} SetView={SetView} SetTheme={ChangeTheme} />
+            <CatalogHeader Account={Account} Open={OpenPanel === "Filters" ? null : OpenPanel} Toggle={TogglePanel} Close={() => {
+                document.querySelector<HTMLButtonElement>(OpenPanel === "Notifications" ? ".NotificationsButton" : ".SettingsButton")?.focus();
+                SetOpenPanel(null);
+            }}
+                View={View} Theme={Theme} SetView={SetView} SetTheme={ChangeTheme}
+                HoverEnabled={HoverEnabled} Span={Span} SetHoverEnabled={ChangeHover} SetSpan={ChangeSpan} />
             <main className="ExploreLayout">
                 <CatalogFilters Filters={Filters} Pending={Pending} Types={Types} Count={PendingCount}
                     Open={OpenPanel === "Filters"} Toggle={() => TogglePanel("Filters")} Close={() => SetOpenPanel(null)}
@@ -261,19 +333,22 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
 
                     <div className="SearchBar">
                         <Icon Name="search" />
-                        <input type="search" id="SearchText" name="SearchText" placeholder="Pesquisar Extras..." aria-label="Pesquisar Extras"
+                        <input ref={SearchInput} type="search" id="SearchText" name="SearchText" placeholder="Pesquisar Extras..." aria-label="Pesquisar Extras"
                             value={Filters.Search} onChange={Event => ChangeFilters({ Search: Event.target.value })} />
+                        {Filters.Search && <button type="button" className="SearchClear" aria-label="Limpar pesquisa" data-tooltip="Limpar pesquisa"
+                            onClick={() => { ChangeFilters({ Search: "" }); SearchInput.current?.focus(); }}><Icon Name="x" /></button>}
                     </div>
 
                     {/* Filtros ativos */}
 
                     <div className="ActiveInterestTags" hidden={Tags.length === 0}>
-                        {Tags.map(Tag => <button key={Tag.Value} type="button" className="ActiveInterestTag" aria-label={"Remover filtro: " + Tag.Label} onClick={() => ChangeFilters(
+                        {Tags.map(Tag => <button key={Tag.Kind + ":" + Tag.Value} type="button" className={"ActiveInterestTag" + (Tag.Kind === "Area" ? " ActiveAreaTag" : "")} aria-label={"Remover filtro: " + Tag.Label} data-tooltip={"Remover filtro: " + Tag.Label} onClick={() => ChangeFilters(
                             Tag.Kind === "Institute"
                                 ? { Institute: "" }
-                                : { Interests: Filters.Interests.filter(Interest => Interest !== Tag.Value) }
+                                : Tag.Kind === "Area" ? { Areas: Filters.Areas.filter(Area => Area !== Tag.Value) }
+                                    : { Interests: Filters.Interests.filter(Interest => Interest !== Tag.Value) }
                         )}>
-                            {Tag.Label}<span aria-hidden="true">×</span>
+                            {Tag.Label}<Icon Name="x" />
                         </button>)}
                     </div>
 
@@ -283,12 +358,12 @@ export default function ExploreCatalog({ Extras, Account }: { Extras: CatalogExt
 
                     {/* Cards */}
 
-                    <div className={"Cards" + (View === "List" ? " List" : "")}>
-                        {Matching.map(Extra => <CatalogCard key={Extra.Id} Extra={Extra} Open={Preview?.Id === Extra.Id}
-                            Toggle={() => UpdatePreview(PreviewRef.current?.Id === Extra.Id ? null : { Id: Extra.Id, Hover: false })}
+                    <div className={"Cards" + (View === "List" ? " List" : "")} style={{ "--RequestedPreviewColumns": Span === "All" ? "var(--GridColumns)" : Number(Span) } as CSSProperties}>
+                        {Matching.map((Extra, Index) => <CatalogCard key={Extra.Id} Extra={Extra} Index={Index} ActiveAreas={Filters.Areas} ToggleArea={ToggleArea} Open={Preview?.Id === Extra.Id} AnotherOpen={!!Preview && Preview.Id !== Extra.Id}
+                            Toggle={() => TogglePreview(Extra.Id)}
                             Hover={Event => HoverCard(Extra.Id, Event)} Leave={() => LeaveCard(Extra.Id)}
                             Enter={() => clearTimeout(CloseTimer.current)}
-                            Pin={() => { if (PreviewRef.current?.Id === Extra.Id) UpdatePreview({ Id: Extra.Id, Hover: false }); }}
+                            Pin={() => { if (PreviewRef.current?.Id === Extra.Id && PreviewRef.current.Hover) UpdatePreview({ Id: Extra.Id, Hover: false }); }}
                             Save={SaveCatalog} />)}
                     </div>
 

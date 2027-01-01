@@ -256,18 +256,19 @@ body:has(> .EduExplore) { margin: 0; }
     z-index: 20;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     flex-shrink: 0;
     flex-wrap: wrap;
+    min-height: var(--HeaderHeight);
     background-color: var(--HeaderBackground);
-    gap: 12px;
-    padding: clamp(10px, 1vw, 14px) clamp(15px, 1.6vw, 24px);
+    gap: var(--HeaderNavGap);
+    padding: 0 var(--HeaderPadding);
 }
 
 .EduExplore .SiteHeader h1 {
     color: var(--HeaderTitleText);
     font-family: var(--TitleFont);
-    font-size: var(--HeaderTitleSize);
+    font-size: var(--HeaderWordmarkSize);
     font-weight: var(--ExtraBoldWeight);
     line-height: 1.2;
     letter-spacing: -0.045em;
@@ -280,15 +281,16 @@ body:has(> .EduExplore) { margin: 0; }
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: clamp(12px, 1.3vw, 20px);
+    gap: var(--HeaderNavGap);
 }
 
 .EduExplore .SiteNav a {
     color: var(--NavigationText);
     text-decoration: none;
-    font-size: var(--NavigationTextSize);
-    padding: 5px 0;
-    border-bottom: 2px solid var(--Transparent);
+    font-size: var(--HeaderNavSize);
+    padding: 0;
+    line-height: 1.3;
+    position: relative;
     cursor: pointer;
 }
 
@@ -296,8 +298,11 @@ body:has(> .EduExplore) { margin: 0; }
 
 .EduExplore .SiteNav a.Active {
     color: var(--NavigationActiveText);
-    font-weight: var(--BoldWeight);
-    border-bottom-color: var(--NavigationUnderline);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--HeaderUnderline);
 }
 
 /* Cabeçalho - Configs (Icone) */
@@ -313,7 +318,9 @@ body:has(> .EduExplore) { margin: 0; }
 
 .EduExplore .SiteNav a:hover {
     color: var(--NavigationActiveText);
-    border-bottom-color: var(--NavigationText);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
 }
 
 .EduExplore .SiteNav a:focus-visible {
@@ -361,7 +368,7 @@ body:has(> .EduExplore) { margin: 0; }
 .EduExplore .SettingsPopUp {
     position: absolute;
     top: calc(100% + 5px);
-    right: clamp(10px, 1.4vw, 22px);
+    right: var(--HeaderPadding);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -796,8 +803,34 @@ body:has(> .EduExplore) { margin: 0; }
     width: 16px;
     height: 16px;
     margin: 0;
+    appearance: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--IconColor);
+    border-radius: 3px;
+    background: var(--CardBackground);
     accent-color: var(--Accent);
     cursor: pointer;
+}
+
+.EduExplore .FiltersPopUp input[type="checkbox"]:checked {
+    background-color: var(--Accent);
+    border-color: var(--Accent);
+}
+
+.EduExplore .FiltersPopUp input[type="checkbox"]:checked::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 9px;
+    border: solid var(--ViewResultsText);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+@media (forced-colors: active) {
+    .EduExplore .FiltersPopUp input[type="checkbox"] { appearance: auto; }
+    .EduExplore .FiltersPopUp input[type="checkbox"]::after { display: none; }
 }
 
 /* Filtros (Pop Up) - Interações das áreas de interesse */
@@ -994,26 +1027,212 @@ body:has(> .EduExplore) { margin: 0; }
 
 /* Barra lateral - Institutos */
 
-.EduExplore .TypeGroup select,
-.EduExplore .InstituteGroup select {
-    width: 100%;
+/* Seletores customizados — mesma linguagem visual nos dois filtros */
+
+.EduExplore .FilterSelect {
+    position: relative;
+    flex: 1;
     min-width: 0;
-    padding: 0 4%;
+    width: 100%;
+}
+
+.EduExplore .FilterSelectTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
     min-height: clamp(36px, 3.35vw, 44px);
+    padding: 8px 10px;
     background-color: var(--SearchBackground);
     border: 1px solid var(--SearchBorder);
     border-radius: var(--CornerRadius);
     color: var(--SidebarText);
+    font: inherit;
     font-size: var(--FilterTextSize);
+    text-align: left;
     cursor: pointer;
 }
 
-/* Barra lateral - Efeitos Visuais */
-
-.EduExplore .TypeGroup select:hover,
-.EduExplore .InstituteGroup select:hover {
-    border-color: var(--IconColor);
+.EduExplore .FilterSelectTrigger span { min-width: 0; overflow-wrap: anywhere; }
+.EduExplore .FilterSelectTrigger img {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    filter: var(--IconFilter);
 }
+.EduExplore .FilterSelectTrigger:hover { border-color: var(--IconColor); }
+.EduExplore .FilterSelectTrigger[aria-expanded="true"] { border-color: var(--Accent); }
+.EduExplore .FilterSelectTrigger[aria-expanded="true"] img { transform: rotate(180deg); }
+
+.EduExplore .FilterSelectMenu {
+    margin-top: 4px;
+    padding: 4px;
+    background: var(--PopUpBackground);
+    border: 1px solid var(--PopUpBorder);
+    border-radius: 6px;
+    box-shadow: var(--PopUpShadow);
+}
+
+.EduExplore .FilterSelectMenu.Floating {
+    position: absolute;
+    z-index: 9;
+    top: 100%;
+    left: 0;
+    right: 0;
+}
+.EduExplore .FilterSelectMenu.Floating.Above {
+    top: auto;
+    bottom: calc(100% + 4px);
+    margin-top: 0;
+}
+.EduExplore .FilterSelectOptions {
+    display: grid;
+    gap: 2px;
+    max-height: min(290px, 38vh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--SidebarDivider) transparent;
+}
+
+.EduExplore .FilterSelectMenu.Floating .FilterSelectOptions { max-height: var(--FilterSelectHeight, 320px); }
+.EduExplore .InstituteGroup .FilterSelectOptions { max-height: min(176px, 28vh); }
+
+.EduExplore .FilterSelectOptions button {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 32px;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: var(--CornerRadius);
+    background: transparent;
+    color: var(--SidebarText);
+    font: inherit;
+    font-size: var(--FilterTextSize);
+    line-height: 1.3;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.EduExplore .FilterSelectOptions button:hover { background: var(--FilterHoverBackground); }
+.EduExplore .FilterSelectOptions button[aria-selected="true"] {
+    background: var(--FilterActiveBackground);
+    color: var(--FilterActiveText);
+    font-weight: 600;
+}
+
+.EduExplore .FilterSelectCheck {
+    flex-shrink: 0;
+    width: 7px;
+    height: 11px;
+    margin-right: 3px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+.EduExplore .FilterSelectSearch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    padding: 7px 8px;
+    background: var(--SearchBackground);
+    border: 1px solid var(--SearchBorder);
+    border-radius: var(--CornerRadius);
+}
+
+.EduExplore .FilterSelectSearch img { width: 14px; height: 14px; flex-shrink: 0; }
+.EduExplore .FilterSelectSearch input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    color: var(--SearchText);
+    border: 0;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    padding: 0;
+}
+.EduExplore .FilterSelectSearch:focus-within { border-color: var(--Accent); }
+.EduExplore .FiltersPopUp .FilterSelectSearch input:focus-visible { outline: none; }
+.EduExplore .FilterSelectEmpty { margin: 8px; color: var(--CatalogSecondaryText); font-size: 12px; }
+.EduExplore .FilterSelect button:focus-visible { outline: 2px solid var(--Accent); outline-offset: -2px; }
+
+/* Preferências — expansão dos cards */
+
+.EduExplore .PreviewPreferences .HoverPreference {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 32px;
+    cursor: pointer;
+}
+.EduExplore .HoverPreference input {
+    appearance: none;
+    position: relative;
+    width: 34px;
+    height: 19px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--SidebarDivider);
+    background: var(--FilterHoverBackground);
+    cursor: pointer;
+}
+.EduExplore .HoverPreference input::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--IconColor);
+}
+.EduExplore .HoverPreference input:checked { background: var(--Accent); border-color: var(--Accent); }
+.EduExplore .HoverPreference input:checked::after { left: 17px; background: var(--CardBackground); }
+.EduExplore .HoverPreference input:focus-visible { outline: 2px solid var(--Accent); outline-offset: 2px; }
+.EduExplore .PreviewWidth { display: grid; gap: 6px; margin-top: 6px; }
+.EduExplore .PreviewWidthOptions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+    padding: 3px;
+    gap: 2px;
+    border-radius: 6px;
+    background: var(--FilterHoverBackground);
+}
+.EduExplore .PreviewWidthOptions label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 30px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.EduExplore .PreviewWidthOptions input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.EduExplore .PreviewWidthOptions label:has(input:checked) {
+    background: var(--CardBackground);
+    border-color: var(--SearchBorder);
+    color: var(--FilterActiveText);
+    font-weight: 600;
+}
+.EduExplore .PreviewWidthOptions label:has(input:focus-visible) { outline: 2px solid var(--Accent); }
 
 /* Barra lateral - Forma Apertada */
 
@@ -1118,10 +1337,38 @@ body:has(> .EduExplore) { margin: 0; }
     outline: 2px solid var(--Accent);
 }
 
-.EduExplore .SearchBar input::-webkit-search-cancel-button {
-    filter: grayscale(1);
+/* Botão de limpar compartilhado pelas duas pesquisas, independente do navegador. */
+.EduExplore :is(.SearchBar, .FilterSelectSearch) input::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+}
+
+.EduExplore .SearchClear {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin: -4px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: var(--CornerRadius);
+    background: transparent;
+    color: var(--CardText);
     cursor: pointer;
 }
+
+.EduExplore .SearchClear img {
+    width: 15px;
+    height: 15px;
+    opacity: .7;
+    filter: var(--IconFilter);
+}
+
+.EduExplore .SearchClear:hover { background: var(--FilterHoverBackground); }
+.EduExplore .SearchClear:focus-visible { outline: 2px solid var(--Accent); outline-offset: -2px; }
+.EduExplore .FilterSelectSearch .SearchClear { width: 22px; height: 22px; }
+
 
 /* Catálogo - Filtros Ativos */
 
@@ -1173,10 +1420,24 @@ body:has(> .EduExplore) { margin: 0; }
 
 /* Filtros Ativos - Remoção */
 
-.EduExplore .ActiveInterestTag span {
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1;
+.EduExplore .ActiveInterestTag img {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    filter: var(--IconFilter);
+}
+
+/* Áreas específicas — cápsula neutra (não confundir com filtros gerais). */
+.EduExplore .ActiveAreaTag {
+    border-radius: 999px;
+    background: var(--CardTagBackground);
+    border-color: var(--CardBorderAndDivider);
+    color: var(--CardText);
+}
+.EduExplore .ActiveAreaTag:hover {
+    background: var(--FilterHoverBackground);
+    border-color: var(--CardHoverBorder);
 }
 
 /* Catálogo - Total */
@@ -1200,6 +1461,7 @@ body:has(> .EduExplore) { margin: 0; }
 /* Grade - 1 coluna */
 
 .EduExplore .Cards {
+    --GridColumns: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: row dense;
@@ -1211,6 +1473,7 @@ body:has(> .EduExplore) { margin: 0; }
 
 @container (min-width: 500px) {
     .EduExplore .Cards {
+        --GridColumns: 2;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -1219,6 +1482,7 @@ body:has(> .EduExplore) { margin: 0; }
 
 @container (min-width: 840px) {
     .EduExplore .Cards {
+        --GridColumns: 3;
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
@@ -1228,6 +1492,7 @@ body:has(> .EduExplore) { margin: 0; }
 @container (min-width: 1200px) {
     .EduExplore .Cards {
         --CardTitleSize: clamp(18px, 1.5cqi, 20px);
+        --GridColumns: 4;
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
@@ -1235,8 +1500,10 @@ body:has(> .EduExplore) { margin: 0; }
 /* Formato em Lista */
 
 .EduExplore .Cards.List {
+    --GridColumns: 1;
+    --CardGap: 10px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: var(--CardGap);
 }
 
 /* Lista - Estrutura dos Cards */
@@ -1407,8 +1674,7 @@ body:has(> .EduExplore) { margin: 0; }
 
 /* Card compacto - Link para o perfil */
 
-.EduExplore .CardTitle[href]::after,
-.EduExplore .ProfileLink::after {
+.EduExplore .CardTitle[href]::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -1505,6 +1771,45 @@ body:has(> .EduExplore) { margin: 0; }
     overflow-wrap: anywhere;
 }
 
+/* Altura intrínseca: transição sem cortar descrições longas.
+   O gap negativo compensa a linha vazia até remover a prévia do fluxo. */
+.EduExplore .CardPreview { display: grid; grid-template-rows: 1fr; opacity: 1; margin-top: 0; }
+.EduExplore .CardPreviewInner {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    /* A linha continua exclusiva para a expansão. A largura visual usa os mesmos
+       limites e gutters das colunas compactas; sem reordenar os próximos cards. */
+    --PreviewColumns: min(var(--GridColumns), var(--RequestedPreviewColumns, var(--GridColumns)));
+    --GridColumnWidth: calc((100% - (var(--GridColumns) - 1) * var(--CardGap)) / var(--GridColumns));
+    --PreviewStart: 0;
+    width: calc(var(--PreviewColumns) * var(--GridColumnWidth) + (var(--PreviewColumns) - 1) * var(--CardGap));
+    margin-inline-start: calc(var(--PreviewStart) * (var(--GridColumnWidth) + var(--CardGap)));
+}
+@supports (width: calc(mod(3, 2) * 1px)) {
+    .EduExplore .CardPreviewInner {
+        --PreviewStart: min(mod(var(--CardIndex), var(--GridColumns)), var(--GridColumns) - var(--PreviewColumns));
+    }
+}
+.EduExplore .CardPreview[hidden] {
+    display: none;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: calc(-1 * var(--CardGap));
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    @supports (transition-behavior: allow-discrete) {
+        .EduExplore .CardPreview {
+            transition: grid-template-rows 230ms ease, opacity 160ms ease, margin-top 230ms ease, display 230ms allow-discrete;
+        }
+        .EduExplore .CardPreview[data-skip-close="true"] { transition: none; }
+        @starting-style {
+            .EduExplore .CardPreview:not([hidden]) { grid-template-rows: 0fr; opacity: 0; margin-top: calc(-1 * var(--CardGap)); }
+        }
+    }
+}
+
 /* Card expandido - Formato */
 
 .EduExplore .CardDetails {
@@ -1515,15 +1820,12 @@ body:has(> .EduExplore) { margin: 0; }
     border-radius: var(--CornerRadius);
     padding: var(--CardPadding);
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
 }
 
 .EduExplore .CardInfo {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 420px;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -1561,71 +1863,63 @@ body:has(> .EduExplore) { margin: 0; }
     min-width: 0;
 }
 
-.EduExplore .CardAreas li {
+/* Tags discretas; a ação específica só ganha aparência de filtro acima da grade. */
+.EduExplore .CardAreas button {
     background-color: var(--CardTagBackground);
     color: var(--CardLinkText);
     padding: 5px 9px;
+    font: inherit;
     font-size: var(--CardDetailsTextSize);
+    border: 0;
     border-radius: var(--CornerRadius);
+    text-align: left;
+    cursor: pointer;
 }
+.EduExplore .CardAreas button:hover { background: var(--FilterHoverBackground); }
+.EduExplore .CardAreas button:focus-visible { outline: 2px solid var(--Accent); outline-offset: 2px; }
 
-/* Card expandido - Acesso ao perfil */
+/* Rodapé horizontal — perfil à esquerda, canais à direita */
 
+.EduExplore .CardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
 .EduExplore .ProfileLink {
-    align-self: flex-start;
     color: var(--CardLinkText);
     font-size: var(--CardDetailsTextSize);
     font-weight: var(--BoldWeight);
     text-underline-offset: 3px;
+    border-radius: 2px;
 }
-
-/* Card expandido - Redes Sociais */
-
 .EduExplore .CardChannels {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 7px;
+    gap: clamp(4px, 0.6vw, 10px);
     min-width: 0;
+    margin-inline-start: auto;
 }
-
 .EduExplore .CardChannels a {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 100%;
-    min-height: 40px;
-    padding: 8px 12px;
-    border: 1px solid var(--CardBorderAndDivider);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
     border-radius: var(--CornerRadius);
     color: var(--CardLinkText);
-    font-size: var(--CardDetailsTextSize);
     text-decoration: none;
 }
-
-/* Espaço suficiente - Redes Sociais (Icones) */
-
-@container (min-width: 700px) {
-    .EduExplore .CardChannels {
-        justify-content: flex-end;
-        max-width: 180px;
-    }
-}
-
-/* Card expandido - Efeitos Visuais (Icones) */
-
-.EduExplore .CardChannels a:hover {
-    color: var(--FilterActiveText);
-    background-color: var(--FilterActiveBackground);
-    border-color: var(--CardHoverBorder);
-}
-
+.EduExplore .ChannelIcon { width: 20px; height: 20px; }
+.EduExplore .CardChannels a:hover { color: var(--FilterActiveText); }
+.EduExplore :is(.ProfileLink, .CardChannels a):focus-visible { outline: 2px solid var(--Accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
-    .EduExplore .CardChannels a {
-        transition: border-color 150ms, background-color 150ms;
-    }
+    .EduExplore .CardChannels img { transition: transform 150ms ease; }
+    .EduExplore .CardChannels a:hover img { transform: scale(1.13); }
+}
+@media (pointer: coarse) {
+    .EduExplore .CardChannels a { width: 44px; height: 44px; }
+    .EduExplore .FilterSelectOptions button { min-height: 44px; }
 }
 
 /* Busca - Não Encontrada */

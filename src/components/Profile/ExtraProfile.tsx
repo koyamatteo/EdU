@@ -8,6 +8,7 @@ import type { AccountView } from "@/features/accounts/validation";
 import type { Extra } from "@/features/extras/schema";
 import { GetToday } from "@/features/extras/profile";
 import type { ThemeMode } from "../Catalog/CatalogHeader";
+import type { HeaderPanel } from "../Account/HeaderAccount";
 import ProfileHeader, { type TextSize } from "./ProfileHeader";
 import ProfileBody from "./ProfileBody";
 import { ProfileIcon } from "./ProfileUI";
@@ -38,7 +39,7 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
     const [Theme, SetTheme] = useState<ThemeMode>("Auto");
     const [Size, SetSize] = useState<TextSize>("Default");
     const [SystemDark, SetSystemDark] = useState(false);
-    const [Open, SetOpen] = useState(false);
+    const [Open, SetOpen] = useState<HeaderPanel | null>(null);
     const [Saved, SetSaved] = useState(false);
     const [CanSave, SetCanSave] = useState(true);
     const [Notice, SetNotice] = useState("");
@@ -48,6 +49,8 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
 
     const Button = useRef<HTMLButtonElement>(null);
     const Panel = useRef<HTMLDivElement>(null);
+    const NotificationButton = useRef<HTMLButtonElement>(null);
+    const NotificationPanel = useRef<HTMLDivElement>(null);
     const About = useRef<HTMLDialogElement>(null);
     const SavedKey = "EdU:Saved:" + Extra.Id;
 
@@ -67,7 +70,7 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
         }
         const Frame = requestAnimationFrame(ReadPreferences);
         const SystemChanged = (Event: MediaQueryListEvent) => SetSystemDark(Event.matches);
-        const PageShown = (Event: PageTransitionEvent) => { if (Event.persisted) { ReadPreferences(); SetOpen(false); } };
+        const PageShown = (Event: PageTransitionEvent) => { if (Event.persisted) { ReadPreferences(); SetOpen(null); } };
         function Visibility() { if (document.visibilityState === "visible") SetToday(GetToday()); }
         System.addEventListener("change", SystemChanged);
         window.addEventListener("pageshow", PageShown);
@@ -84,15 +87,18 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
 
     useEffect(() => {
         if (!Open) return;
+        const CurrentPanel = Open === "Notifications" ? NotificationPanel : Panel;
+        const CurrentButton = Open === "Notifications" ? NotificationButton : Button;
         const Frame = requestAnimationFrame(() => {
-            if (Panel.current) Panel.current.scrollTop = 0;
-            Panel.current?.querySelector<HTMLButtonElement>(".CloseSettings")?.focus({ preventScroll: true });
+            if (CurrentPanel.current) CurrentPanel.current.scrollTop = 0;
+            CurrentPanel.current?.querySelector<HTMLButtonElement>(".CloseSettings")?.focus({ preventScroll: true });
         });
         function CloseOutside(Event: Event) {
-            if (Event.target instanceof Node && !Panel.current?.contains(Event.target) && !Button.current?.contains(Event.target)) SetOpen(false);
+            const Path = Event.composedPath();
+            if (![CurrentPanel.current, Button.current, NotificationButton.current].some(Node => Node && Path.includes(Node))) SetOpen(null);
         }
         function Escape(Event: KeyboardEvent) {
-            if (Event.key === "Escape") { SetOpen(false); Button.current?.focus(); }
+            if (Event.key === "Escape") { SetOpen(null); CurrentButton.current?.focus(); }
         }
         document.addEventListener("click", CloseOutside);
         document.addEventListener("focusin", CloseOutside);
@@ -106,8 +112,8 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
     }, [Open]);
 
     function CloseSettings() {
-        SetOpen(false);
-        Button.current?.focus();
+        SetOpen(null);
+        (Open === "Notifications" ? NotificationButton : Button).current?.focus();
     }
 
     // Configurações - Tema e leitura //
@@ -172,8 +178,8 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
     return (
         <div id="Inicio" className={"EduProfile" + (Dark ? " Dark" : "") + (Size === "Large" ? " LargeText" : "")}>
             <a className="Skip" href="#Perfil" onClick={Event => Navigate(Event, "Perfil")}>Ir para o perfil</a>
-            <ProfileHeader Account={Account} Next={"/extras/" + Extra.Slug} Open={Open} Toggle={() => Open ? CloseSettings() : SetOpen(true)} Close={CloseSettings} Theme={Theme} Size={Size}
-                OnTheme={ChangeTheme} OnSize={ChangeSize} About={() => About.current?.showModal()} ButtonRef={Button} PanelRef={Panel} />
+            <ProfileHeader Account={Account} Next={"/extras/" + Extra.Slug} Open={Open} Toggle={Next => Open === Next ? CloseSettings() : SetOpen(Next)} Close={CloseSettings} Theme={Theme} Size={Size}
+                OnTheme={ChangeTheme} OnSize={ChangeSize} About={() => About.current?.showModal()} ButtonRef={Button} PanelRef={Panel} NotificationButtonRef={NotificationButton} NotificationPanelRef={NotificationPanel} />
 
             {/* Ações e perfil */}
 
@@ -181,10 +187,10 @@ export default function ExtraProfile({ Extra, InitialDay, Account }: { Extra: Ex
                 <div className="Tools">
                     <a href={CatalogURL + "#Catalogo"} id="Back" onClick={BackToCatalog}><ProfileIcon Name="arrow-left" /> Voltar ao catálogo</a>
                     <div id="Actions">
-                        <button id="Save" type="button" aria-pressed={Saved} hidden={!CanSave} onClick={ToggleSaved}>
+                        <button id="Save" type="button" data-tooltip={Saved ? "Remover dos salvos" : "Salvar"} data-tooltip-compact="" aria-pressed={Saved} hidden={!CanSave} onClick={ToggleSaved}>
                             <ProfileIcon Name={Saved ? "bookmark-check" : "bookmark"} /> <span>{Saved ? "Salvo" : "Salvar"}</span>
                         </button>
-                        <button id="Copy" type="button" onClick={CopyLink}><ProfileIcon Name="link-2" /> <span>Copiar link</span></button>
+                        <button id="Copy" type="button" data-tooltip="Copiar link" data-tooltip-compact="" onClick={CopyLink}><ProfileIcon Name="link-2" /> <span>Copiar link</span></button>
                     </div>
                 </div>
                 <p className="Notice" id="Notice" role="status">{Notice}</p>

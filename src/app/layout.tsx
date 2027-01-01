@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { EdUFavicon } from "@/features/extras/favicon";
 import "@/styles/Account.css";
+import "@/styles/Tooltip.css";
+import EduTooltip from "@/components/UI/EduTooltip";
 
 // Metadados //
 
@@ -28,7 +30,7 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
     return (
         <html lang="pt-BR">
-            <body>{children}</body>
+            <body>{children}<EduTooltip /></body>
         </html>
     );
 }
